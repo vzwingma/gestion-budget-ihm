@@ -11,6 +11,7 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 | # | Plan | Statut | Emplacement |
 |---|---|---|---|
 | 005 | Refonte panneau gauche écran Opérations (5 phases : correctifs, lisibilité lignes, repérage « À valider », filtre puces, en-tête) | 🟡 En cours — Phases 1–3/5 clôturées, 4–5 à venir | [`005_refonte_liste_operations.plan.md`](./005_refonte_liste_operations.plan.md) |
+| 008 | IHM : gérer le 401 du backend après bascule `quarkus-oidc` (401 traité comme 403 → déconnexion) — issu du plan serverless 004 | ⏳ Planifié — non démarré, à livrer avant la PROD du Lot 0 serverless | [`008_gestion_401_auth_oidc_backend.plan.md`](./008_gestion_401_auth_oidc_backend.plan.md) |
 | 006 | Revue qualité/architecture React (mutualisation, état, perf, data-fetching, tests) | ✅ Lot 1 livré (reste T2/T6/T11-adoption/T16/T20/T12) — Gate #4 validé 👤 | [`006_revue_architecture_react.plan.md`](./006_revue_architecture_react.plan.md) |
 
 ADR associé (plan 006) : [`docs/adr/002-tanstack-query-data-fetching.md`](../../docs/adr/002-tanstack-query-data-fetching.md) (Proposée — item T12 uniquement)
