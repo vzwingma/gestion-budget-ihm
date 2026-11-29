@@ -87,6 +87,118 @@ describe('ClientHTTP.service', () => {
         expect(headers.get('Authorization')).toBe('Bearer ' + tokenValide);
     });
 
+    describe('contrat enum à la frontière fetch', () => {
+        test.each([
+            new Date('2026-11-29T17:24:39.513Z'),
+            '2026-11-29T17:24:39.513Z'
+        ])('POST : normalise le payload problématique avant stringify, date %j sans mutation', async (dateOperation) => {
+            const payload = {
+                id: 'operation-regression',
+                libelle: 'Achat',
+                valeur: -42.5,
+                typeOperation: '-',
+                etat: 'REALISEE',
+                mensualite: {periode: 'PONCTUELLE'},
+                ssCategorie: {id: 'courses', libelle: 'Courses', type: 'ESSENTIEL'},
+                autresInfos: {dateMaj: '2026-11-29T17:24:39.513Z', dateOperation},
+                statuts: []
+            };
+            const avant = JSON.stringify(payload);
+            (globalThis.fetch as Mock).mockResolvedValue({
+                status: 200,
+                json: vi.fn().mockResolvedValue({ok: true})
+            });
+
+            await expect(call('POST', 'https://api.exemple.fr', '/operations', undefined, payload))
+                .resolves.toEqual({ok: true});
+
+            expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+            const options = (globalThis.fetch as Mock).mock.calls[0][1] as RequestInit;
+            expect(typeof options.body).toBe('string');
+            expect(JSON.parse(options.body as string)).toEqual({
+                ...payload,
+                typeOperation: 'DEPENSE',
+                autresInfos: {
+                    dateMaj: '2026-11-29T17:24:39.513Z',
+                    dateOperation: '2026-11-29T17:24:39.513Z'
+                }
+            });
+            expect(JSON.stringify(payload)).toBe(avant);
+            expect(payload.typeOperation).toBe('-');
+            expect(payload.autresInfos.dateOperation).toBe(dateOperation);
+        });
+
+        test('GET budget : normalise JSON legacy, y compris récurrentes et statuts, sans muter la réponse', async () => {
+            const budget = {
+                listeOperations: [{
+                    typeOperation: '-', etat: 'Réalisée',
+                    mensualite: {periode: 'Ponctuelle'},
+                    ssCategorie: {type: 'ESSENTIEL'},
+                    statuts: ['[En Retard]', 'Dernière échéance']
+                }],
+                recurrentes: [{
+                    listeOperations: [{
+                        typeOperation: '+', etat: 'Prévue',
+                        mensualite: {periode: 'Mensuelle'}, statuts: ['En retard']
+                    }]
+                }]
+            };
+            const avant = JSON.stringify(budget);
+            const json = vi.fn().mockResolvedValue(budget);
+            (globalThis.fetch as Mock).mockResolvedValue({status: 200, json});
+
+            await expect(call('GET', 'https://api.exemple.fr', '/budget')).resolves.toEqual({
+                listeOperations: [{
+                    typeOperation: 'DEPENSE', etat: 'REALISEE',
+                    mensualite: {periode: 'PONCTUELLE'},
+                    ssCategorie: {type: 'ESSENTIEL'},
+                    statuts: ['EN_RETARD', 'DERNIERE_ECHEANCE']
+                }],
+                recurrentes: [{
+                    listeOperations: [{
+                        typeOperation: 'CREDIT', etat: 'PREVUE',
+                        mensualite: {periode: 'MENSUELLE'}, statuts: ['EN_RETARD']
+                    }]
+                }]
+            });
+            expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+            expect(json).toHaveBeenCalledTimes(1);
+            expect(JSON.stringify(budget)).toBe(avant);
+        });
+
+        test.each([
+            [{typeOperation: 'INCONNU'}, 'typeOperation'],
+            [{typeOperation: '-', etat: 'INCONNU'}, 'etat'],
+            [{typeOperation: '-', statuts: ['INCONNU']}, 'statuts']
+        ] as const)('POST invalide %j : rejette la promesse avant tout fetch', async (operation, champ) => {
+            await expect(call('POST', 'https://api.exemple.fr', '/operations', undefined, operation))
+                .rejects.toThrow(champ);
+
+            expect(globalThis.fetch).not.toHaveBeenCalled();
+            expect(removeTokenFromStorage).not.toHaveBeenCalled();
+        });
+
+        test('GET avec enum inconnue : rejette HttpError avec cause au lieu de retourner un budget corrompu', async () => {
+            // Erreur attendue : neutralise uniquement son log, avec restauration dans afterEach.
+            const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+            (globalThis.fetch as Mock).mockResolvedValue({
+                status: 200, statusText: 'OK',
+                json: vi.fn().mockResolvedValue({
+                    listeOperations: [{typeOperation: '-', mensualite: {periode: 'INCONNU'}}]
+                })
+            });
+
+            await expect(call('GET', 'https://api.exemple.fr', '/budget')).rejects.toMatchObject({
+                name: 'HttpError',
+                status: 200,
+                cause: {message: 'Valeur inconnue pour mensualite.periode'}
+            });
+            expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+            expect(log).toHaveBeenCalledTimes(1);
+            expect(removeTokenFromStorage).not.toHaveBeenCalled();
+        });
+    });
+
     test('jette une erreur sur un statut non 2xx et différent de 403', async () => {
         (globalThis.fetch as Mock).mockResolvedValue({
             status: 500,

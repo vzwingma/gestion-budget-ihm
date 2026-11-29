@@ -70,6 +70,12 @@ npm run lint
 npm run build
 ```
 
+Voir le [contrat API des enums](docs/ARCHITECTURE.md#contrat-api-des-enums) :
+normalisation des valeurs legacy en requêtes/réponses, sans mutation, valeurs inconnues rejetées.
+Déploiement coordonné recommandé **serveur puis IHM** : la nouvelle IHM n'est pas compatible
+avec l'ancien backend Jackson 3.
+Les tests de régression sont dans `OperationEnumContract.test.ts` et `ClientHTTP.service.test.ts`.
+
 ---
 
 ## Variables d'environnement

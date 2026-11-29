@@ -4,6 +4,7 @@ import {API_GW_ENUM, METHODE_HTTP, SERVICES_URL} from '../Utils/AppTechEnums.con
 import {debug, isDebugEnabled} from '../Utils/Debug.utils.ts';
 import {estTokenExpire, getOAuthToken, marquerSessionExpiree, removeTokenFromStorage} from './Auth.service.ts'
 import {HttpError} from './HttpError.ts';
+import {normaliserOperationsApi} from './OperationEnumContract.ts';
 
 let alreadyTraced: boolean = false;
 /**
@@ -88,7 +89,7 @@ function evaluateURL(uri: string, path: string, params?: string[]): string {
 function evaluateBody(body?: any): string|null {
     let jsonBody = null
     if (body !== undefined && body !== null) {
-        jsonBody = JSON.stringify(body)
+        jsonBody = JSON.stringify(normaliserOperationsApi(body))
         if (isDebugEnabled()) {
             debug("[WS] > Body: ", jsonBody);
         }
@@ -185,7 +186,7 @@ export async function call(httpMethod: string, uri: string, path: string, params
 
     if (res.status >= 200 && res.status < 300) {
         try {
-            return await res.json();
+            return normaliserOperationsApi(await res.json());
         } catch (e) {
             console.error("Réponse JSON invalide [" + fullURL + "]", e);
             throw new HttpError(res.status, res.statusText, undefined, {cause: e});
