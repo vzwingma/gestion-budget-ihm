@@ -87,7 +87,7 @@ export async function rechargerVirement(etat: VirementIncertain): Promise<[Budge
         for (const [index, budget] of budgets.entries()) {
             const compte = index === 0 ? etat.source : etat.cible;
             const match = typeof budget?.id === "string" ? /^(.+)_(\d{4})_(\d{1,2})$/.exec(budget.id) : null;
-            if (!match || match[1] !== compte || Number(match[2]) !== etat.annee || Number(match[3]) !== etat.mois
+            if (match?.[1] !== compte || Number(match[2]) !== etat.annee || Number(match[3]) !== etat.mois
                 || !Array.isArray(budget.listeOperations)) {
                 throw new Error("Le budget rechargé ne correspond pas au virement");
             }
