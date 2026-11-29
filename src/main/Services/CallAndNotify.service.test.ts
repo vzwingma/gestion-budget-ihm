@@ -165,6 +165,16 @@ describe('notifierErreur', () => {
 
 describe('messageErreurHttp (IHM AP011 T2.1 : réutilisé hors toast, ex. écran d\'erreur budget)', () => {
 
+    test('distingue concurrence, collision et conflit inconnu sans exposer le corps', () => {
+        expect(messageErreurHttp(new HttpError(409, '', 'Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer.'), 'erreur'))
+            .toContain('modifié par ailleurs');
+        expect(messageErreurHttp(new HttpError(409, '', "Virement interne impossible : l'id d'opération secret existe déjà sur le compte de destination"), 'erreur'))
+            .toContain("identifiant");
+        expect(messageErreurHttp(new HttpError(409, '', 'détail confidentiel'), 'erreur'))
+            .toBe("Conflit lors de l'opération : rechargez le budget avant de continuer");
+        expect(messageErreurHttp(new HttpError(409), 'erreur')).toContain('Conflit');
+    });
+
     test('HttpError 503 : message technique, distinct du message générique (404)', () => {
         expect(messageErreurHttp(new HttpError(503, 'Service Unavailable'), 'Impossible de charger le budget'))
             .toBe('Service momentanément indisponible, réessayez');

@@ -56,7 +56,7 @@ export const BudgetPage: React.FC<BudgetPageProps> = ({ onOpenMenu }: BudgetPage
     const {
         selectedCompte, selectedDate, currentBudget, currentOperation, setCurrentOperation,
         operationsGroupees: operationsGroupedByDateOperation, userDroits, handleBudgetUpdate,
-        budgetError, refetchBudget
+        budgetError, refetchBudget, conflitBudget, rechargementConflit, rechargerBudgetEnConflit
     } = useBudgetPageData({ groupOperations: groupOperationsByDate, prepareBudget: prepareBudgetOperations });
 
     /** Message d'erreur du budget (IHM AP011 T2.1) : 503 distinct du message générique (404…) */
@@ -119,6 +119,10 @@ export const BudgetPage: React.FC<BudgetPageProps> = ({ onOpenMenu }: BudgetPage
             isLoading={currentBudget == null}
             errorMessage={budgetErrorMessage}
             onRetry={refetchBudget}
+            conflitBudget={conflitBudget}
+            rechargementConflit={rechargementConflit}
+            onRechargerConflit={rechargerBudgetEnConflit}
+            onBudgetsExamines={refetchBudget}
             onOpenMenu={onOpenMenu}
             filterOperations={filtreOperations.texte}
             onFilterChange={handleFilterTexteChange}

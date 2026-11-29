@@ -8,6 +8,8 @@ import {call} from "../../../../../Services/ClientHTTP.service.ts";
 import {callAndNotify, MessagesParStatut} from "../../../../../Services/CallAndNotify.service.ts";
 import LibelleCategorieOperationModel from "../../../../../Models/budgets/LibelleCategorieOperation.model.ts";
 import { debug } from "../../../../../Utils/Debug.utils.ts";
+import { signalerConflitBudget } from "../../../../../Services/BudgetConflict.service.ts";
+import { lancerVirementProtege } from "../../../../../Services/TransferRecovery.service.ts";
 
 
 /**
@@ -30,7 +32,10 @@ export function saveOperation(operation: OperationModel, budget: BudgetMensuelMo
         callAndNotify(
             call(operation.etat === OPERATION_ETATS_ENUM.SUPPRIMEE ? METHODE_HTTP.DELETE : METHODE_HTTP.POST,
                 BACKEND_ENUM.URL_OPERATIONS, isCreation ? SERVICES_URL.OPERATIONS.CREATE : SERVICES_URL.OPERATIONS.UPDATE,
-                [budget.id, isCreation ? "" : operation.id], operation),
+                [budget.id, isCreation ? "" : operation.id], operation).catch((e) => {
+                    signalerConflitBudget(e, budget.id);
+                    throw e;
+                }),
             (data: BudgetMensuelModel) => {
                 // Update du budget global (parent)
                 onOperationUpdate(data);
@@ -73,10 +78,13 @@ export function saveOperationIntercompte(operation: OperationModel, budget: Budg
     debug("Création d'une opération intercompte sur le budget [" + budget.id + "] vers le compte [" + idCompteCible + "]")
 
     callAndNotify(
-        call(METHODE_HTTP.POST,
+        lancerVirementProtege(budget.id, idCompteCible, () => call(METHODE_HTTP.POST,
             BACKEND_ENUM.URL_OPERATIONS, SERVICES_URL.OPERATIONS.INTERCOMPTE,
             [budget.id, idCompteCible],
-            operation),
+            operation)).catch((e) => {
+                signalerConflitBudget(e, budget.id);
+                throw e;
+            }),
         (budgetUpdated: BudgetMensuelModel) => {
             onOperationUpdate(budgetUpdated);
             toast.success("Création de l'opération inter-comptes correctement effectuée")

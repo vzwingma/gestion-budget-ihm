@@ -3,6 +3,8 @@ import { Alert, Backdrop, Box, Button, CircularProgress, Divider, Grid, useMedia
 import CompteBancaireModel from "../../../Models/budgets/CompteBancaire.model.ts";
 import BudgetPageHeader from "./BudgetPageHeader.component.tsx";
 import { FILTER_BAR_HEIGHT, getHeightList } from "../../../Utils/renderers/ListData.renderer.utils.tsx";
+import BudgetMensuelModel from "../../../Models/budgets/BudgetMensuel.model.ts";
+import VirementRecovery from "./VirementRecovery.component.tsx";
 
 interface BudgetPageShellProps {
     className: string;
@@ -27,6 +29,10 @@ interface BudgetPageShellProps {
      */
     errorMessage?: string;
     onRetry?: () => void;
+    conflitBudget?: boolean;
+    rechargementConflit?: boolean;
+    onRechargerConflit?: () => void;
+    onBudgetsExamines?: (budgets: [BudgetMensuelModel, BudgetMensuelModel]) => void;
 }
 
 /**
@@ -56,7 +62,11 @@ const BudgetPageShell: React.FC<BudgetPageShellProps> = ({
     leftContent,
     rightContent,
     errorMessage,
-    onRetry
+    onRetry,
+    conflitBudget,
+    rechargementConflit,
+    onRechargerConflit,
+    onBudgetsExamines
 }: BudgetPageShellProps): JSX.Element => {
 
     const isMobile = useMediaQuery(useTheme().breakpoints.down('lg'));
@@ -64,6 +74,10 @@ const BudgetPageShell: React.FC<BudgetPageShellProps> = ({
 
     return (
         <Box className={className}>
+            <VirementRecovery onBudgetsExamines={onBudgetsExamines} />
+            {conflitBudget && <Alert severity="warning" action={
+                <Button onClick={onRechargerConflit} disabled={rechargementConflit}>Recharger</Button>
+            }>Le budget a été modifié par ailleurs, rechargez puis réessayez.</Alert>}
 
             <Backdrop
                 sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}

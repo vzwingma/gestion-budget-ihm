@@ -33,3 +33,25 @@ export class HttpError extends Error {
 export function isSessionInvalide(e: unknown): boolean {
     return e instanceof HttpError && e.isSessionInvalide;
 }
+
+export type ConflitBudget = "concurrent" | "collision" | "inconnu";
+
+export class ProtectionVirementError extends Error {
+    constructor(message: string, options?: { cause?: unknown }) {
+        super(message, options);
+        this.name = "ProtectionVirementError";
+    }
+}
+
+/** Le backend ne fournit pas encore de code métier distinct pour les deux réponses 409. */
+export function classifierConflitBudget(e: unknown): ConflitBudget | undefined {
+    if (!(e instanceof HttpError) || e.status !== 409) return undefined;
+    if (e.body?.trim() === "Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer.") {
+        return "concurrent";
+    }
+    if (e.body?.startsWith("Virement interne impossible : l'id d'opération ")
+        && e.body.endsWith(" existe déjà sur le compte de destination")) {
+        return "collision";
+    }
+    return "inconnu";
+}

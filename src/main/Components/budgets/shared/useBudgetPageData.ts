@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BudgetMensuelModel from "../../../Models/budgets/BudgetMensuel.model.ts";
 import OperationModel from "../../../Models/budgets/Operation.model.ts";
 import { UTILISATEUR_DROITS } from "../../../Utils/AppBusinessEnums.constants.ts";
@@ -7,6 +7,8 @@ import { getLabelFRFromDate } from "../../../Utils/Date.utils.ts";
 import { useBudgetSelection, useCurrentBudget } from "../../../hooks/useBudgetContext.ts";
 import { useFetch } from "../../../hooks/useFetch.ts";
 import { fetchBudget, fetchPreferenceUtilisateur } from "../budget/Budget.extservices.ts";
+import { BUDGET_CONFLICT_CHANGED, budgetEnConflit, effacerConflitBudget, versionConflitBudget } from "../../../Services/BudgetConflict.service.ts";
+import { notifierErreur } from "../../../Services/CallAndNotify.service.ts";
 
 /** Opérations regroupées (par date, par périodicité…) */
 export type OperationsGroupees = { [key: string]: OperationModel[] };
@@ -38,6 +40,10 @@ export interface UseBudgetPageDataOptions {
 export function useBudgetPageData({ groupOperations, prepareBudget }: UseBudgetPageDataOptions) {
     const { selectedCompte, selectedDate } = useBudgetSelection();
     const { currentBudget, setCurrentBudget, currentOperation, setCurrentOperation } = useCurrentBudget();
+    const [conflitBudget, setConflitBudget] = useState(false);
+    const [rechargementConflit, setRechargementConflit] = useState(false);
+    const selectionRef = useRef({ selectedCompte, selectedDate, currentBudget });
+    selectionRef.current = { selectedCompte, selectedDate, currentBudget };
 
     /** Préférences utilisateur au 1er démarrage **/
     const { data: userDroitsCharges } = useFetch(() => fetchPreferenceUtilisateur(), []);
@@ -58,6 +64,40 @@ export function useBudgetPageData({ groupOperations, prepareBudget }: UseBudgetP
 
     /** Rechargement du budget si changement de compte ou de date **/
     const { data: budgetCharge, error: budgetError, refetch: refetchBudget } = useFetch(() => fetchBudget(selectedCompte, selectedDate), [selectedCompte, selectedDate]);
+
+    useEffect(() => {
+        const actualiser = () => setConflitBudget(currentBudget != null && budgetEnConflit(currentBudget.id));
+        actualiser();
+        window.addEventListener(BUDGET_CONFLICT_CHANGED, actualiser);
+        return () => window.removeEventListener(BUDGET_CONFLICT_CHANGED, actualiser);
+    }, [currentBudget]);
+
+    const rechargerBudgetEnConflit = useCallback(async () => {
+        if (!selectedCompte || !selectedDate || !currentBudget) return;
+        const compte = selectedCompte;
+        const date = selectedDate;
+        const id = currentBudget.id;
+        const version = versionConflitBudget(id);
+        if (version === undefined) return;
+        setRechargementConflit(true);
+        try {
+            const recharge = await fetchBudget(compte, date);
+            if (!recharge || recharge.id !== id) {
+                notifierErreur(new Error("Le budget rechargé ne correspond pas au budget en conflit"), "Impossible de recharger le budget en conflit");
+                return;
+            }
+            if (selectionRef.current.selectedCompte?.id !== compte.id
+                || selectionRef.current.selectedDate.getTime() !== date.getTime()
+                || selectionRef.current.currentBudget !== currentBudget) return;
+            if (versionConflitBudget(id) !== version) return;
+            handleBudgetUpdate(recharge);
+            effacerConflitBudget(id, version);
+        } catch {
+            // fetchBudget a déjà notifié l'échec.
+        } finally {
+            setRechargementConflit(false);
+        }
+    }, [currentBudget, handleBudgetUpdate, selectedCompte, selectedDate]);
 
     /** Réinitialisation du contexte si changement de compte ou de date **/
     useEffect(() => {
@@ -90,6 +130,9 @@ export function useBudgetPageData({ groupOperations, prepareBudget }: UseBudgetP
         handleBudgetUpdate,
         /** Erreur du dernier chargement de budget (404/503…) — `undefined` si aucune, ou si masquée par un rechargement réussi depuis **/
         budgetError,
+        conflitBudget,
+        rechargementConflit,
+        rechargerBudgetEnConflit,
         /** Force un nouveau chargement du budget (bouton « Réessayer ») **/
         refetchBudget
     };

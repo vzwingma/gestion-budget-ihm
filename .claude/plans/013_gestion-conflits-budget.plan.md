@@ -18,6 +18,7 @@ Adapter l'IHM au verrou optimiste backend et au 503 d'authentification, sans rel
 ### Contrat et limites
 
 - Le 409 « Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer. » est distinct du 409 de collision d'identifiant du virement : distinguer par message, jamais par statut seul. Un 409 inconnu ou sans corps reçoit un message de repli explicite.
+- Le message de collision backend est « Virement interne impossible : l'id d'opération <ID> existe déjà sur le compte de destination ». L'année et le mois du budget cible sont ceux extraits de l'identifiant du budget source (`BudgetService.virementInterne`).
 - Une compensation de virement échouée peut produire le même 409 de concurrence que d'autres conflits ; d'autres erreurs ou une réponse réseau perdue peuvent aussi laisser le résultat incertain. L'IHM ne peut pas déduire avec certitude l'état de la compensation. Ne jamais prétendre qu'un rechargement corrige une incohérence.
 - Périmètre IHM : création, modification et suppression d'opération, réinitialisation et virement, y compris les points d'entrée courants et récurrents. Aucun appel IHM à `overrideLibelles` n'a été identifié ; confirmer l'absence avant clôture, sans créer d'interface d'administration.
 - Le GET de budget ne renvoie pas ce 409 selon le contrat de l'issue, mais peut avoir des effets métier côté backend ; ne pas le présenter comme une lecture garantie sans effet.
@@ -154,3 +155,5 @@ Au sein de la phase 1, T1.2 et T1.3 dépendent du contrat T1.1 ; T1.4 suit leur 
 | #2 | — | Validation du code | ⏳ En attente | Build, lint, tests existants et revue automatique |
 | #3 | — | Validation des tests | ⏳ En attente | Couverture et preuve de régression |
 | #4 | — | Documentation et clôture | ⏳ En attente | Liens, rapports et statuts |
+
+**Reprise phase 1 (2026-11-29) :** DEVon n'a modifié aucun fichier, faute initialement de contrat backend et d'accès aux commandes. Les détails du contrat ont depuis été vérifiés ci-dessus ; les commandes restent exécutables via l'agent de commandes.

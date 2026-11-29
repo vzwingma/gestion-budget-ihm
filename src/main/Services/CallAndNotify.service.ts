@@ -1,6 +1,6 @@
 import { toast } from "react-toastify";
 import type { ToastOptions } from "react-toastify";
-import { HttpError } from "./HttpError.ts";
+import { classifierConflitBudget, HttpError, ProtectionVirementError } from "./HttpError.ts";
 
 /** Messages par code HTTP, prioritaires sur les messages techniques (ex: codes métier d'un appel précis) **/
 export type MessagesParStatut = Partial<Record<number, string>>;
@@ -18,7 +18,12 @@ const MESSAGE_ERREUR_RESEAU = "Serveur injoignable, vérifiez votre connexion";
  * si `e` n'est pas une `HttpError`).
  */
 export function messageErreurHttp(e: unknown, errorMessage: string, messagesParStatut?: MessagesParStatut): string {
+    if (e instanceof ProtectionVirementError) return e.message;
     if (e instanceof HttpError) {
+        const conflit = classifierConflitBudget(e);
+        if (conflit === "concurrent") return "Le budget a été modifié par ailleurs, rechargez puis réessayez";
+        if (conflit === "collision") return "L'identifiant de l'opération existe déjà sur le compte destinataire";
+        if (conflit === "inconnu") return "Conflit lors de l'opération : rechargez le budget avant de continuer";
         return e.status === undefined
             ? MESSAGE_ERREUR_RESEAU
             : (messagesParStatut?.[e.status] ?? MESSAGES_TECHNIQUES[e.status] ?? errorMessage);
@@ -41,7 +46,7 @@ export function notifierErreur(e: unknown, errorMessage: string, toastOptions?: 
         return;
     }
     console.error(errorMessage, e);
-    toast.error(errorMessage, toastOptions);
+    toast.error(messageErreurHttp(e, errorMessage, messagesParStatut), toastOptions);
 }
 
 /**

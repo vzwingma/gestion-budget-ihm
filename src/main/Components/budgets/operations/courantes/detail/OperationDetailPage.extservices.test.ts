@@ -4,9 +4,14 @@ import {call} from '../../../../../Services/ClientHTTP.service.ts';
 import {toast} from 'react-toastify';
 import {v7 as uuid} from 'uuid';
 import {HttpError} from '../../../../../Services/HttpError.ts';
+import {budgetEnConflit} from '../../../../../Services/BudgetConflict.service.ts';
 
 vi.mock('../../../../../Services/ClientHTTP.service.ts', () => ({
     call: vi.fn()
+}));
+
+vi.mock('../../../../../Services/TransferRecovery.service.ts', () => ({
+    lancerVirementProtege: (_budget: string, _cible: string, action: () => Promise<unknown>) => action()
 }));
 
 vi.mock('uuid', () => ({
@@ -50,6 +55,19 @@ describe('OperationDetailPage.extservices', () => {
 
         expect(call).not.toHaveBeenCalled();
         expect(toast.warn).toHaveBeenCalledTimes(1);
+    });
+
+    test.each(['PREVUE', 'SUPPRIMEE'])('conflit de sauvegarde %s : propose le rechargement sans nouvel appel', async (etat) => {
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        const id = `budget-${etat}`;
+        const onOperationUpdate = vi.fn();
+        (call as Mock).mockRejectedValue(new HttpError(409, '', 'Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer.'));
+        saveOperation({id: 'operation', etat} as any, {id, actif: true} as any, onOperationUpdate);
+        await flushPromises();
+        expect(budgetEnConflit(id)).toBe(true);
+        expect(call).toHaveBeenCalledTimes(1);
+        expect(onOperationUpdate).not.toHaveBeenCalled();
+        vi.restoreAllMocks();
     });
 
     test('retourne une erreur si compte cible absent pour intercompte', () => {

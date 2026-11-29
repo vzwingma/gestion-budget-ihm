@@ -2,6 +2,8 @@ import type { Mock } from 'vitest';
 import {callReinitBudget, callReopenCloseBudget} from './BudgetActionsButtonGroup.extservices.ts';
 import {call} from './../../../../Services/ClientHTTP.service.ts';
 import {toast} from 'react-toastify';
+import { budgetEnConflit } from '../../../../Services/BudgetConflict.service.ts';
+import { HttpError } from '../../../../Services/HttpError.ts';
 
 vi.mock('./../../../../Services/ClientHTTP.service.ts', () => ({
     call: vi.fn()
@@ -52,5 +54,20 @@ describe('BudgetActionsButtonGroup.extservices', () => {
         expect(call).toHaveBeenCalledTimes(1);
         expect(toast.success).toHaveBeenCalledTimes(1);
         expect(onActionBudgetChange).toHaveBeenCalledWith({id: 'b1'});
+    });
+
+    test.each(['réinitialisation', 'clôture'])('%s : un conflit propose la récupération sans succès', async (action) => {
+        const id = `budget-${action}`;
+        const onActionBudgetChange = vi.fn();
+        (call as Mock).mockRejectedValue(new HttpError(409, '', 'Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer.'));
+        if (action === 'réinitialisation') {
+            callReinitBudget({id} as any, onActionBudgetChange);
+        } else {
+            callReopenCloseBudget(id, false, onActionBudgetChange);
+        }
+        await flushPromises();
+        expect(budgetEnConflit(id)).toBe(true);
+        expect(onActionBudgetChange).not.toHaveBeenCalled();
+        expect(call).toHaveBeenCalledTimes(1);
     });
 });
