@@ -4,6 +4,7 @@ import { callAndNotify } from "./../../../../Services/CallAndNotify.service.ts";
 import { BACKEND_ENUM, METHODE_HTTP, SERVICES_URL } from "./../../../../Utils/AppTechEnums.constants.ts";
 import {toast} from "react-toastify";
 import { debug } from "./../../../../Utils/Debug.utils.ts";
+import { signalerConflitBudget } from "../../../../Services/BudgetConflict.service.ts";
 
 
 /**
@@ -25,7 +26,10 @@ export function callReinitBudget(budget : BudgetMensuelModel, onActionBudgetChan
     const idBudget = budget.id;
     debug("Reinitialisation du budget [" + idBudget + "]");
     callAndNotify(
-        call(METHODE_HTTP.DELETE, BACKEND_ENUM.URL_OPERATIONS, SERVICES_URL.BUDGETS.REINIT, [idBudget]),
+        call(METHODE_HTTP.DELETE, BACKEND_ENUM.URL_OPERATIONS, SERVICES_URL.BUDGETS.REINIT, [idBudget]).catch((e) => {
+            signalerConflitBudget(e, idBudget);
+            throw e;
+        }),
         onActionBudgetChange,
         "Erreur lors de la réinitialisation du budget " + idBudget
     );
@@ -48,7 +52,10 @@ export function callReinitBudget(budget : BudgetMensuelModel, onActionBudgetChan
 export function callReopenCloseBudget(idBudget : string, newEtatBudget : boolean, onActionBudgetChange : (budget : BudgetMensuelModel) => void): void {
     debug((newEtatBudget ? "Réouverture" : "Clôture") + " du budget " + idBudget);
     callAndNotify(
-        call(METHODE_HTTP.POST, BACKEND_ENUM.URL_OPERATIONS, SERVICES_URL.BUDGETS.ETAT, [idBudget, newEtatBudget.toString()]),
+        call(METHODE_HTTP.POST, BACKEND_ENUM.URL_OPERATIONS, SERVICES_URL.BUDGETS.ETAT, [idBudget, newEtatBudget.toString()]).catch((e) => {
+            signalerConflitBudget(e, idBudget);
+            throw e;
+        }),
         (data: BudgetMensuelModel) => {
             toast.success((newEtatBudget ? "Réouverture" : "Clôture") + "du budget " + idBudget + " effectuée")
             onActionBudgetChange(data)

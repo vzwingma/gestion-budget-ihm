@@ -239,6 +239,15 @@ Le backend est le repo [`gestion-budget-serverless`](https://github.com/vzwingma
   - Analyses (`Analyses.extservices.ts`, `Analyses.controller.ts`) : les toasts d'erreur passent par `notifierErreur`.
 - **`useFetch`** accepte l'option `{ enabled }` ; `MainPage` attend `auth.isAuthenticated` avant ses appels (cas du F5).
 
+### Conflits de budget et virement incertain (issue #776)
+
+- Un 409 est classé par le texte contractuel : modification concurrente, collision d'identifiant du virement ou conflit inconnu. Le texte brut n'est pas affiché. Sur concurrence, les pages Budget et Récurrents proposent « Recharger » ; une erreur de chargement reste visible, et le brouillon d'opération est conservé. Une réponse devenue périmée ne clôt pas le conflit.
+- Le 503 d'authentification `text/plain` suit le traitement technique 503 existant : « Service momentanément indisponible, réessayez », sans déconnexion. Les 401/403 restent inchangés. Aucune écriture n'est relancée automatiquement par l'IHM.
+- Avant un virement, `TransferRecovery.service.ts` pose un marqueur dans `localStorage` et prend un verrou Web Locks partagé entre onglets. Sur succès, il retire le marqueur ; sur échec, il le conserve, car la compensation de l'écriture source peut avoir échoué et n'est pas déductible de la réponse. Tant que le marqueur subsiste, aucun autre virement ne peut être envoyé depuis cette origine.
+- Pour un 409 de concurrence, un 500 ou un 503 sur le virement, le message avertit d'une possible écriture partielle et invite à vérifier les deux budgets, sans suggérer de relance immédiate.
+- Sur Budget ou Récurrents, l'utilisateur recharge les budgets source et destinataire de la période du budget source, examine leurs opérations et confirme explicitement cet examen. Une lecture échouée, une réponse de mauvaise période ou une confirmation impossible maintient le blocage. Recharger ne répare pas une incohérence : une correction manuelle peut être nécessaire. Le GET de budget peut lui-même avoir des effets métier côté backend.
+- Le marqueur contient uniquement un identifiant aléatoire, les identifiants des comptes et la période : ni jeton, ni montant, ni brouillon. Il survit à la navigation et au rechargement et est partagé entre onglets de même origine ; il ne protège pas un autre navigateur ou appareil, ni après effacement du stockage. Si le stockage ou Web Locks est indisponible, l'envoi du virement est refusé avec un message explicite. Web Locks exige un contexte sécurisé compatible.
+
 ### Expiration de session détectée côté client (plan 007)
 
 > Décision : [ADR 009](./adr/009-expiration-session-routes-protegees.md) (`Acceptée`). Complète la déconnexion réactive 401/403 ci-dessus : l'expiration est détectée **avant** l'effet métier, sans attendre un rejet serveur.
@@ -276,7 +285,7 @@ Le backend renvoie désormais, pour un compte **inactif** sans budget du mois de
   | 406 | « Le compte destinataire est clos » | virement vers un compte clos |
   | 400 | « Virement vers le même compte impossible » | compte source = compte cible |
   | 404 | « Compte destinataire introuvable » | compte cible inexistant |
-  | 503 | « Service momentanément indisponible, réessayez » | message technique centralisé (ADR 008), inchangé |
+  | 503 | « Service momentanément indisponible. Le virement peut être partiellement enregistré : vérifiez les deux budgets » | message spécifique au virement incertain (issue #776) |
 
   401/403 restent gérés par la déconnexion unique (ci-dessus), sans message dédié. Le brouillon d'opération n'est jamais perdu sur erreur : il n'est promu `currentOperation` qu'au succès (`onOperationUpdate` non appelé en erreur).
 - **Alignement du solde du compte inactif dans le menu** (`/soldes` du mois demandé vide, alors que le panneau principal affiche le solde du dernier budget disponible) : **écart accepté**, non traité — le fallback F3 n'est documenté côté backend que pour la lecture de budget, pas confirmé pour `/soldes`.

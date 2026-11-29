@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { toast } from 'react-toastify';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { call } from '../../../../../Services/ClientHTTP.service.ts';
 import { buildOperation, renderPage } from './OperationDetailPage.testutils.tsx';
@@ -27,9 +27,19 @@ describe('OperationDetailPage - contrat HTTP', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
+        localStorage.removeItem('budget-virement-incertain');
+        Object.defineProperty(navigator, 'locks', {
+            configurable: true,
+            value: { request: async (_name: string, _options: object, callback: (lock: object) => unknown) => callback({}) }
+        });
         vi.spyOn(console, 'error').mockImplementation(() => undefined);
         vi.spyOn(console, 'warn').mockImplementation(() => undefined);
         vi.mocked(call).mockResolvedValue(budgetMaj);
+    });
+
+    afterEach(() => {
+        localStorage.removeItem('budget-virement-incertain');
+        Reflect.deleteProperty(navigator, 'locks');
     });
 
     test('Valider une opération existante : POST UPDATE [budget, id] avec l\'opération modifiée, puis mise à jour du parent', async () => {

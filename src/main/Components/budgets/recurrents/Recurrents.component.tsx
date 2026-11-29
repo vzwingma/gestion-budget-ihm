@@ -41,7 +41,7 @@ export const RecurrentsPage: React.FC<RecurrentsPageProps> = ({ onOpenMenu }: Re
     const {
         selectedCompte, selectedDate, currentBudget, currentOperation, setCurrentOperation,
         operationsGroupees: operationsRecurrentesGroupedByPeriodicity, userDroits, handleBudgetUpdate,
-        budgetError, refetchBudget
+        budgetError, refetchBudget, conflitBudget, rechargementConflit, rechargerBudgetEnConflit
     } = useBudgetPageData({ groupOperations: groupOperationsByPeriodicity });
 
     const [filterOperations, setFilterOperations] = useState<string | null>(null);
@@ -70,6 +70,10 @@ export const RecurrentsPage: React.FC<RecurrentsPageProps> = ({ onOpenMenu }: Re
             isLoading={currentBudget == null}
             errorMessage={budgetErrorMessage}
             onRetry={refetchBudget}
+            conflitBudget={conflitBudget}
+            rechargementConflit={rechargementConflit}
+            onRechargerConflit={rechargerBudgetEnConflit}
+            onBudgetsExamines={refetchBudget}
             onOpenMenu={onOpenMenu}
             filterOperations={filterOperations}
             onFilterChange={setFilterOperations}

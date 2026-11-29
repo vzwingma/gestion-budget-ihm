@@ -8,6 +8,8 @@ import BudgetMensuelModel from '../../../Models/budgets/BudgetMensuel.model.ts';
 import { createNewOperation } from '../../../Models/budgets/Operation.model.ts';
 import { UTILISATEUR_DROITS } from '../../../Utils/AppBusinessEnums.constants.ts';
 import { fetchBudget, fetchPreferenceUtilisateur } from '../budget/Budget.extservices.ts';
+import { signalerConflitBudget } from '../../../Services/BudgetConflict.service.ts';
+import { HttpError } from '../../../Services/HttpError.ts';
 
 /**
  * Hook `useBudgetPageData` avec le VRAI `BudgetContextProvider` et le VRAI `useFetch`
@@ -63,6 +65,43 @@ describe('useBudgetPageData', () => {
             compte == null || date == null
                 ? Promise.resolve(undefined)
                 : new Promise((resolve) => { pending.set(compte.id + '/' + date.getMonth(), resolve); }));
+    });
+
+    test('conflit : le rechargement renouvelle le budget sans abandonner le brouillon', async () => {
+        const { result } = setup();
+        const mois = result.current.ctx.selectedDate.getMonth();
+        act(() => result.current.ctx.setSelectedCompte(COMPTE_A));
+        await respond('A/' + mois, buildBudget('conflit-a'));
+        const brouillon = createNewOperation();
+        act(() => result.current.page.setCurrentOperation(brouillon));
+
+        act(() => signalerConflitBudget(new HttpError(409, '', 'Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer.'), 'conflit-a'));
+        expect(result.current.page.conflitBudget).toBe(true);
+        let recharge!: Promise<void>;
+        act(() => { recharge = result.current.page.rechargerBudgetEnConflit(); });
+        await respond('A/' + mois, buildBudget('conflit-a', 'nouvelle-operation'));
+        await act(async () => { await recharge; });
+
+        expect(result.current.page.conflitBudget).toBe(false);
+        expect(result.current.page.currentBudget?.listeOperations[0].id).toBe('nouvelle-operation');
+        expect(result.current.page.currentOperation).toBe(brouillon);
+    });
+
+    test('un nouveau conflit pendant le GET empêche de valider la réponse périmée', async () => {
+        const { result } = setup();
+        const mois = result.current.ctx.selectedDate.getMonth();
+        act(() => result.current.ctx.setSelectedCompte(COMPTE_A));
+        const initial = buildBudget('conflit-b');
+        await respond('A/' + mois, initial);
+        const erreur = new HttpError(409, '', 'Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer.');
+        act(() => signalerConflitBudget(erreur, 'conflit-b'));
+        let recharge!: Promise<void>;
+        act(() => { recharge = result.current.page.rechargerBudgetEnConflit(); });
+        act(() => signalerConflitBudget(erreur, 'conflit-b'));
+        await respond('A/' + mois, buildBudget('conflit-b', 'perime'));
+        await act(async () => { await recharge; });
+        expect(result.current.page.currentBudget).toBe(initial);
+        expect(result.current.page.conflitBudget).toBe(true);
     });
 
     test('sans budget : regroupement vide, fonction de regroupement non appelée', async () => {

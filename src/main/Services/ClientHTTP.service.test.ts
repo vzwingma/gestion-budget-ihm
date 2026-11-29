@@ -100,6 +100,29 @@ describe('ClientHTTP.service', () => {
         expect(removeTokenFromStorage).not.toHaveBeenCalled();
     });
 
+    test('503 text/plain : préserve la session et transmet le texte sans parser en JSON', async () => {
+        const text = vi.fn().mockResolvedValue("Service d'authentification momentanément indisponible");
+        const json = vi.fn();
+        (globalThis.fetch as Mock).mockResolvedValue({status: 503, statusText: 'Service Unavailable', text, json});
+
+        await expect(call('POST', 'https://api.exemple.fr', '/resource'))
+            .rejects.toMatchObject({status: 503, body: "Service d'authentification momentanément indisponible"});
+        expect(json).not.toHaveBeenCalled();
+        expect(removeTokenFromStorage).not.toHaveBeenCalled();
+        expect(globalThis.location.href).toBe('http://localhost/');
+    });
+
+    test('409 concurrence : une seule requête, sans déconnexion', async () => {
+        (globalThis.fetch as Mock).mockResolvedValue({
+            status: 409, statusText: 'Conflict',
+            text: vi.fn().mockResolvedValue('Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer.')
+        });
+        await expect(call('POST', 'https://api.exemple.fr', '/resource')).rejects.toMatchObject({status: 409});
+        expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+        expect(removeTokenFromStorage).not.toHaveBeenCalled();
+        expect(globalThis.location.href).toBe('http://localhost/');
+    });
+
     test('déconnecte sur un statut 403', async () => {
         (globalThis.fetch as Mock).mockResolvedValue({
             status: 403,
