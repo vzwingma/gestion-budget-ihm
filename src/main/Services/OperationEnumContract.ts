@@ -45,7 +45,7 @@ function normaliserEnum<T extends string>(
     if (canonique !== undefined) {
         return canonique;
     }
-    if (typeof valeur === "string" && Object.prototype.hasOwnProperty.call(alias, valeur)) {
+    if (typeof valeur === "string" && Object.hasOwn(alias, valeur)) {
         return alias[valeur];
     }
     throw new Error("Valeur inconnue pour " + champ);
@@ -71,20 +71,20 @@ export function normaliserOperationsApi(valeur: unknown): unknown {
     const copie: Record<string, unknown> = Object.fromEntries(
         Object.entries(valeur).map(([cle, element]) => [cle, normaliserOperationsApi(element)])
     );
-    if (!Object.prototype.hasOwnProperty.call(copie, "typeOperation")) {
+    if (!Object.hasOwn(copie, "typeOperation")) {
         return copie;
     }
 
     copie.typeOperation = normaliserEnum(copie.typeOperation, Object.values(TYPES_OPERATION_ENUM), TYPES_LEGACY, "typeOperation");
-    if (copie.etat !== undefined) {
+    if (Object.hasOwn(copie, "etat")) {
         copie.etat = normaliserEnum(copie.etat, Object.values(OPERATION_ETATS_ENUM), ETATS_LEGACY, "etat");
     }
-    if (estObjet(copie.mensualite) && copie.mensualite.periode !== undefined) {
+    if (estObjet(copie.mensualite) && Object.hasOwn(copie.mensualite, "periode")) {
         copie.mensualite.periode = normaliserEnum(
             copie.mensualite.periode, Object.values(PERIODES_MENSUALITE_ENUM), PERIODES_LEGACY, "mensualite.periode"
         );
     }
-    if (estObjet(copie.ssCategorie) && copie.ssCategorie.type != null) {
+    if (estObjet(copie.ssCategorie) && Object.hasOwn(copie.ssCategorie, "type")) {
         copie.ssCategorie.type = normaliserEnum(
             copie.ssCategorie.type, Object.values(TYPES_CATEGORIES_OPERATION_ENUM), {}, "ssCategorie.type"
         );
