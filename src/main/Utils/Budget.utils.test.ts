@@ -9,28 +9,16 @@ describe('Budget.utils', () => {
 
     describe('estBudgetDuMois', () => {
 
-        test('mois/annee renseignés (forme nom Java) : mois demandé', () => {
+        test.each([
+            {scenario: 'forme nom Java : mois demandé', mois: 'MARCH', attendu: true},
+            {scenario: 'forme numérique 1-12 : mois demandé', mois: 3, attendu: true},
+            {scenario: 'mois différent', mois: 'FEBRUARY', attendu: false}
+        ])('mois/annee renseignés ($scenario)', ({mois, attendu}) => {
             const budget = new BudgetMensuelModel('ignore', 'Budget');
-            budget.mois = 'MARCH';
+            budget.mois = mois;
             budget.annee = 2026;
 
-            expect(estBudgetDuMois(budget, new Date(2026, 2, 1))).toBe(true);
-        });
-
-        test('mois/annee renseignés (forme numérique 1-12) : mois demandé', () => {
-            const budget = new BudgetMensuelModel('ignore', 'Budget');
-            budget.mois = 3;
-            budget.annee = 2026;
-
-            expect(estBudgetDuMois(budget, new Date(2026, 2, 1))).toBe(true);
-        });
-
-        test('mois/annee renseignés : mois différent', () => {
-            const budget = new BudgetMensuelModel('ignore', 'Budget');
-            budget.mois = 'FEBRUARY';
-            budget.annee = 2026;
-
-            expect(estBudgetDuMois(budget, new Date(2026, 2, 1))).toBe(false);
+            expect(estBudgetDuMois(budget, new Date(2026, 2, 1))).toBe(attendu);
         });
 
         test('mois absent : repli sur le suffixe _AAAA_MM de l\'id, mois demandé', () => {

@@ -11,9 +11,9 @@ export class HttpError extends Error {
     readonly body: string | undefined;
 
     constructor(status: number | undefined, statusText: string = "", body?: string, options?: { cause?: unknown }) {
-        super(status === undefined
-            ? "Erreur réseau" + (statusText ? " - " + statusText : "")
-            : "HTTP " + status + (statusText ? " - " + statusText : ""), options);
+        const prefixe = status === undefined ? "Erreur réseau" : "HTTP " + status;
+        const detail = statusText ? " - " + statusText : "";
+        super(prefixe + detail, options);
         this.name = "HttpError";
         this.status = status;
         this.statusText = statusText;

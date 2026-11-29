@@ -23,7 +23,7 @@ export const estTokenExpire = (token: string | null | undefined): boolean => {
             console.warn("Expiration de session indéterminée : format du jeton invalide");
             return false;
         }
-        const payload = segments[1].replace(/-/g, '+').replace(/_/g, '/');
+        const payload = segments[1].replaceAll('-', '+').replaceAll('_', '/');
         const claims: unknown = JSON.parse(atob(payload.padEnd(Math.ceil(payload.length / 4) * 4, '=')));
         if (typeof claims !== 'object' || claims === null || !('exp' in claims)
             || typeof claims.exp !== 'number' || !Number.isFinite(claims.exp)) {
