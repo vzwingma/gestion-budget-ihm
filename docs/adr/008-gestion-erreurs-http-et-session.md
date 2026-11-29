@@ -1,6 +1,7 @@
 # ADR 008 — Gestion des erreurs HTTP et de la session
 
 **Date :** 2026-11-04
+**Statut :** Acceptée (Gate #1 GO 👤 du plan 008, 2026-11-04)
 **Statut :** Acceptée (Gate #1 GO 👤 du plan 010, 2026-11-04)
 **Décideurs :** 🟠 ARCos + 👤 Développeur humain
 
