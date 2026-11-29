@@ -11,7 +11,7 @@ interface VirementRecoveryProps {
     onBudgetsExamines?: (budgets: [BudgetMensuelModel, BudgetMensuelModel]) => void;
 }
 
-export default function VirementRecovery({ onBudgetsExamines }: VirementRecoveryProps) {
+export default function VirementRecovery({ onBudgetsExamines }: Readonly<VirementRecoveryProps>) {
     const [etat, setEtat] = useState<VirementIncertain | null>(null);
     const [budgets, setBudgets] = useState<[BudgetMensuelModel, BudgetMensuelModel] | null>(null);
     const [erreur, setErreur] = useState<string | null>(null);
@@ -46,8 +46,9 @@ export default function VirementRecovery({ onBudgetsExamines }: VirementRecovery
         try {
             setBudgets(await rechargerVirement(etat));
         } catch (e) {
+            const nomErreur = e instanceof Error ? e.name : "Erreur inconnue";
             console.error("Impossible de recharger les budgets du virement",
-                e instanceof HttpError ? `HTTP ${e.status ?? "réseau"}` : e instanceof Error ? e.name : "Erreur inconnue");
+                e instanceof HttpError ? `HTTP ${e.status ?? "réseau"}` : nomErreur);
             setErreur("Impossible de recharger les deux budgets. Réessayez le rechargement avant tout nouveau virement.");
         } finally {
             setChargement(false);

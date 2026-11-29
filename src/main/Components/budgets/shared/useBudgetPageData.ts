@@ -82,7 +82,7 @@ export function useBudgetPageData({ groupOperations, prepareBudget }: UseBudgetP
         setRechargementConflit(true);
         try {
             const recharge = await fetchBudget(compte, date);
-            if (!recharge || recharge.id !== id) {
+            if (recharge?.id !== id) {
                 notifierErreur(new Error("Le budget rechargé ne correspond pas au budget en conflit"), "Impossible de recharger le budget en conflit");
                 return;
             }
