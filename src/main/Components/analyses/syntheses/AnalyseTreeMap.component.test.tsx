@@ -9,8 +9,8 @@ import AnalyseTreeMap from './AnalyseTreeMap.component.tsx';
  * Tests du composant AnalyseTreeMap après extraction de TreemapContentRenderer
  * hors du composant parent (issue SonarCloud S6478 - composant défini en ligne).
  *
- * `recharts` est mocké : Treemap invoque directement la prop `content` pour chaque
- * donnée, ce qui permet de vérifier que TreemapContentRenderer transmet correctement
+ * `recharts` est mocké : Treemap clone l'élément `content` pour chaque
+ * donnée (comme le fait recharts), ce qui permet de vérifier que TreemapContentRenderer transmet correctement
  * selectedCategory / onCategoryClick sans dépendre du calcul de layout réel de recharts
  * (non pertinent en environnement jsdom).
  */
@@ -20,7 +20,7 @@ vi.mock('recharts', () => ({
         <div data-testid="treemap">
             {data.map((d: any) => (
                 <div key={d.categoryId ?? d.name}>
-                    {content({ ...d, x: 0, y: 0, width: 200, height: 200 })}
+                    {React.cloneElement(content, { ...d, x: 0, y: 0, width: 200, height: 200 })}
                 </div>
             ))}
         </div>
@@ -104,5 +104,24 @@ describe('AnalyseTreeMap', () => {
         // Vue drill-down : sous-catégorie de c1 affichée, sans catégorie parente cliquable
         const cell = screen.getByTestId('cell-SousCat 1');
         expect(cell).toBeDisabled();
+    });
+
+    // selectedCategory === null (aucune catégorie unique sélectionnée) est transmis au renderer sous forme `undefined` : cellules cliquables
+    test.each([
+        ['selectedCategories null', null],
+        ['selectedCategories undefined', undefined],
+        ['plusieurs catégories sélectionnées', [{ id: 'c1', libelle: 'Cat 1' }, { id: 'c2', libelle: 'Cat 2' }]],
+    ])('%s : vue racine, cellules cliquables et clic opérationnel', async (_cas, selection) => {
+        const user = userEvent.setup();
+        const setFilters = vi.fn();
+        render(<AnalyseTreeMap analyseCategories={buildAnalyseCategories()} selectedCategories={selection as any} setFilters={setFilters} />);
+
+        expect(screen.getByTestId('cell-c1')).toBeEnabled();
+        expect(screen.getByTestId('cell-c2')).toBeEnabled();
+
+        await user.click(screen.getByTestId('cell-c2'));
+
+        const updater = setFilters.mock.calls[0][0];
+        expect(updater({})).toEqual({ selectedCategories: [{ id: 'c2', libelle: 'Cat 2' }] });
     });
 });

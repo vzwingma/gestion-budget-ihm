@@ -9,6 +9,8 @@ import OperationModel from "../../Models/budgets/Operation.model.ts";
 import { AnalysesFiltersModel } from "../../Models/analyses/AnalysesFilters.model.ts";
 import BudgetMensuelAnalyseConsolideModel from "../../Models/budgets/BudgetMensuel.analyse.consolide.model.ts";
 import { debug } from "../../Utils/Debug.utils.ts";
+import { notifierErreur } from "../../Services/CallAndNotify.service.ts";
+import { estBudgetDuMois } from "../../Utils/Budget.utils.ts";
 
 /**
  * Contrôleur des analyses
@@ -41,14 +43,21 @@ export function loadBudgetsPeriodes(selectedCompte: CompteBancaireModel | null, 
                 })
                 .catch((e) => {
                     const libErreur = "Erreur lors du chargement du budget du compte " + selectedCompte.libelle + " du " + (month.getMonth() + 1) + "/" + month.getFullYear();
-                    console.error(libErreur, e);
-                    toast.error(libErreur, {autoClose: false, closeOnClick: true});
+                    notifierErreur(e, libErreur, {autoClose: false, closeOnClick: true});
                     return { month, budget: null };
                 })
         )
     )
     .then((monthlyBudgets: { month: Date, budget: BudgetMensuelModel | null | undefined }[]) => {
-        budgetConsolide.listeOperations = monthlyBudgets.flatMap(({ month, budget }) => {
+        // Filtre I1-bis (IHM AP011) : un compte inactif sans budget pour le mois demandé reçoit
+        // le dernier budget disponible (F3, backend) — identique sur plusieurs mois de la
+        // période. Sans ce filtre, ses opérations et son solde seraient dupliqués sur chacun.
+        const budgetsDuMoisDemande = monthlyBudgets.map(({ month, budget }) => ({
+            month,
+            budget: budget && estBudgetDuMois(budget, month) ? budget : null
+        }));
+
+        budgetConsolide.listeOperations = budgetsDuMoisDemande.flatMap(({ month, budget }) => {
             return (budget?.listeOperations || []).map(operation => {
             if (operation.autresInfos?.dateOperation) {
                 const operationDate = new Date(operation.autresInfos.dateOperation);
@@ -61,7 +70,7 @@ export function loadBudgetsPeriodes(selectedCompte: CompteBancaireModel | null, 
             return operation;
             });
         });
-        budgetConsolide.soldesParMois = monthlyBudgets.reduce((acc: { [key: string]: Soldes }, { month, budget }) => {
+        budgetConsolide.soldesParMois = budgetsDuMoisDemande.reduce((acc: { [key: string]: Soldes }, { month, budget }) => {
             if (budget?.soldes) {
                 const monthKey = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}`;
                 acc[monthKey] = budget.soldes;
@@ -74,6 +83,10 @@ export function loadBudgetsPeriodes(selectedCompte: CompteBancaireModel | null, 
                                                                                 .filter((categorie): categorie is CategorieOperationModel => categorie != null)
                                                                                 .sort((a, b) => a.libelle.localeCompare(b.libelle));
         handleDataCalculationResult(budgetConsolide, distinctCategories);
+    })
+    .catch((e) => {
+        const libErreur = "Erreur lors de la consolidation des budgets du compte " + selectedCompte.libelle;
+        notifierErreur(e, libErreur, {autoClose: false, closeOnClick: true});
     });
 
 }

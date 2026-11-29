@@ -1,6 +1,6 @@
 # Plan d'Action 005 — Refonte panneau gauche écran « Opérations »
 
-**Statut** : 🟡 En cours — Phases 1–3 terminées, 4–5 à venir
+**Statut** : ✅ Complété — Phases 1–5 clôturées (Gate #4 validé 👤 le 2026-10-26) ; backlog B1 non planifié
 **Date** : 2026-10-23 (dernière mise à jour : 2026-10-25)
 
 ## Journal des gates
@@ -18,6 +18,12 @@
 | #2 | Code Phase 3 | 2026-10-25 | ✅ GO |
 | #3 | Tests Phase 3 | 2026-10-25 | ✅ GO |
 | #4 | Doc + clôture Phase 3 | 2026-10-25 | ✅ Validé 👤 (recette visuelle OK ; backlog B1 ajouté) |
+| #2 | Code Phase 4 | 2026-10-25 | ✅ GO |
+| #3 | Tests Phase 4 | 2026-10-25 | ✅ GO |
+| #4 | Doc + clôture Phase 4 | 2026-10-25 | ✅ Validé 👤 (recette visuelle OK, PR #697 mergée, CI 13/13 verte ; filtre conservé dans le Context tel quel, pas d'ADR) |
+| #2 | Code Phase 5 | 2026-10-25 | ✅ GO |
+| #3 | Tests Phase 5 | 2026-10-25 | ✅ GO |
+| #4 | Doc + clôture Phase 5 (et plan 005) | 2026-10-26 | ✅ Validé 👤 (recette visuelle OK après retouches : puces compactes, espace avant soldes, alignement xl ; PR #701 CI 13/13) |
 
 ## Context
 
@@ -174,40 +180,116 @@ Liste reste informative — pas de bouton/geste d'action sur les lignes.
 
 ---
 
-## Phase 4 — Filtre orienté validation
+## Phase 4 — Filtre orienté validation ✅ (terminée 2026-10-25, Gate #4 validé)
 
 **Critères de réussite** : recherche "pharma" + puce "À valider" ne montre que les prévues/reportées correspondantes ; net juste ; "Réinitialiser" vide texte + puces.
 
-**Point ouvert à trancher avant implémentation** : la puce « À valider » (prévues + reportées, tel que décrit dans le plan source) ne recouvre plus exactement le groupe « À valider » de la liste (Phase 3), qui exclut les `PREVUE`/`REPORTEE` ayant une date. Décider : puce filtrant par **état seul** (`PREVUE`+`REPORTEE`) ou **réutilisant la règle du groupe** (état + date nulle).
+**Point ouvert résolu (DÉCISION 👤)** : la puce « À valider » filtre **par état seul** (`PREVUE` + `REPORTEE`, avec ou sans date). Elle ne suit pas la règle du groupe « À valider » de la liste (Phase 3 : prévue/reportée sans date).
 
-- **T4.1** — Vérifier si `Budget.component.tsx` est démonté/remonté au changement d'onglet → décider état local vs `BudgetContextProvider.tsx`. **Agent : DEVon.**
-- **T4.2** — Nouveau composant `FilterChips` (État : À valider/Réalisée/Annulée ; Sens : Dépenses/Rentrées), hauteur ≥40px, combinables. Fichier : nouveau `src/main/Components/budgets/shared/FilterChips.component.tsx`. **Agent : DEVon.**
-- **T4.3** — Étendre `filterOperationsList` pour combiner texte + puces (ET texte/puces, OR intra-groupe). Fichier : `OperationsListe.shared.tsx`. **Agent : DEVon.**
-- **T4.4** — Barre de résultat « N opérations · net X,XX € · Réinitialiser ». Fichier : `BudgetPageHeader.component.tsx` ou nouveau sous-composant. **Agent : DEVon.**
-- **T4.5** — Persistance filtres au changement d'onglet (selon T4.1). **Agent : DEVon.**
-- **T4.6** — Tests non-régression (combinaison texte+puces, net, réinitialisation, persistance onglet). **Agent : QALvin.**
+- **T4.1** ✅ — Vérifier si `Budget.component.tsx` est démonté/remonté au changement d'onglet → décider état local vs `BudgetContextProvider.tsx`. **Agent : DEVon.**
+- **T4.2** ✅ — Nouveau composant `FilterChips` (État : À valider/Réalisée/Annulée ; Sens : Dépenses/Rentrées), hauteur ≥40px, combinables. Fichier : nouveau `src/main/Components/budgets/shared/FilterChips.component.tsx`. **Agent : DEVon.**
+- **T4.3** ✅ — Étendre `filterOperationsList` pour combiner texte + puces (ET texte/puces, OR intra-groupe). Fichier : `OperationsListe.shared.tsx`. **Agent : DEVon.**
+- **T4.4** ✅ — Barre de résultat « N opérations · net X,XX € · Réinitialiser ». Fichier : `BudgetPageHeader.component.tsx` ou nouveau sous-composant. **Agent : DEVon.**
+- **T4.5** ✅ — Persistance filtres au changement d'onglet (selon T4.1). **Agent : DEVon.**
+- **T4.6** ✅ — Tests non-régression (combinaison texte+puces, net, réinitialisation, persistance onglet). **Agent : QALvin.**
+
+### Résultats Phase 4
+
+**Fichiers créés** :
+- `src/main/Utils/OperationsFilter.utils.ts` — enums `PUCE_ETAT_ENUM` / `PUCE_SENS_ENUM`, `FILTRE_OPERATIONS_VIDE`, `isFiltreActif`, `togglePuce`, `matchesPuces`, `ETATS_PAR_PUCE`
+- `src/main/Components/budgets/shared/FilterChips.component.tsx` — `FilterChips`
+- `src/main/Components/budgets/operations/OperationsFilterBar.component.tsx` — `OperationsFilterBar` (barre de résultat)
+
+**Fichiers modifiés** :
+- `hooks/useBudgetContext.ts`, `BudgetContextProvider.tsx` — champ `filtreOperations` + `setFiltreOperations`
+- `Budget.component.tsx`, `BudgetPageHeader`, `BudgetPageShell`
+- `OperationsListe.shared.tsx` — `filterOperationsList(ops, texte, puces?)`, props `filterPuces` / `reservedHeight`
+- `OperationsListe.component.tsx`, `Components.props.ts`
+- `ListData.renderer.utils.tsx` — `FILTER_BAR_HEIGHT` (48), `getHeightList(isMobile, reservedHeight = 0)`
+
+**Tests** : 11 fichiers créés/complétés ; 386 tests dont 382 verts ; 4 échecs locaux préexistants (`Auth.service.test.ts`), hors périmètre. `npm run lint` : 0 erreur.
+
+**Comportements** :
+- Combinaison : ET texte × groupe État × groupe Sens ; OU intra-groupe.
+- « Réalisée » = `REALISEE` seul ; « Annulée » = `ANNULEE` seul (pas `SUPPRIMEE`).
+- Sens par signe de `valeur` : Dépenses < 0, Rentrées > 0 ; 0 n'est ni l'un ni l'autre.
+- Barre de résultat « N opérations · net ±X,XX € · Réinitialiser » : singulier si ≤ 1, `role="status"`, affichée si texte OU puce actif.
+- Net exclut `ANNULEE`/`SUPPRIMEE` (décision 👤 : conservé, y compris « net 0,00 € » avec la seule puce Annulée).
+- Accessibilité : `aria-pressed`, `role="group"`, coche en plus de la couleur.
+- Texte d'espaces seuls = filtre actif, pas de trim (décision 👤 : on laisse).
+- Liste récurrente inchangée (filtre texte local, pas de puces).
+
+**Décisions d'architecture** :
+- `BudgetPage` est démonté au changement d'onglet (vérifié T4.1) → filtre (texte + puces) remonté dans `BudgetContextProvider` (`filtreOperations` + `setFiltreOperations`) ; il survit aussi aux changements de compte/mois. Portée du Context **ACCEPTÉE** par le 👤.
+- **ADR non requis** : recette 👤 OK (2026-10-25) avec le filtre conservé dans le Context, y compris au changement de compte/mois. À rouvrir si l'usage réel demande une autre durée de vie.
+
+**Points ouverts (recette 👤)** :
+- Couleur puce « À valider » `#90a4ae` (constante `COULEUR_PUCE_A_VALIDER`, contraste ≈ 7:1 calculé à la main) à valider visuellement.
+- Non-écrasement des puces (hauteur 40 px, `flexShrink`) et barre fixe 48 px sans saut de layout.
+- Zones tactiles 44 px réelles (`::after` des puces).
+- ≈ 10 lignes complètes visibles à 881 px (881−140−48 = 693 px ; calcul non mesuré).
+- Durée de vie du filtre (ADR, voir ci-dessus).
+
+**Rappel** : 3 fichiers `*.bak_qal` et stash `devon-t1-wip-check` à supprimer par le 👤 (aucun agent ne supprime).
 
 ---
 
-## Phase 5 — En-tête
+## Phase 5 — En-tête ✅ (terminée 2026-10-26, Gate #4 validé)
 
 **Critères de réussite** : libellés soldes corrects et lisibles sur les deux formats ; détail par type accessible au tap sur tablette, fermeture par second tap/tap ailleurs ; description intercompte accessible sans survol sur tablette.
 
-- **T5.1** — Soldes libellés « Aujourd'hui »/« Fin de mois », vérifier espace dispo (`width:isMobile?100:240`). Fichier : `src/main/Components/budgets/budget/BudgetSoldes.component.tsx`. **Agent : DEVon.**
-- **T5.2** — Détail par type : survol desktop inchangé, tap contrôlé + `ClickAwayListener` sur tablette. Fichier : `BudgetSoldes.component.tsx`. **Agent : DEVon.**
-- **T5.3** — Tooltip intercompte accessible par tap/clic dédié sur la ligne (reste dans le périmètre liste). Fichier : `src/main/Utils/renderers/OperationItem.renderer.tsx`. **Agent : DEVon.**
-- **T5.4** — Tests non-régression (libellés, tap soldes, tap intercompte). **Agent : QALvin.**
+- **T5.1** ✅ — Soldes libellés « Aujourd'hui »/« Fin de mois », vérifier espace dispo (`width:isMobile?100:240`). Fichier : `src/main/Components/budgets/budget/BudgetSoldes.component.tsx`. **Agent : DEVon.**
+- **T5.2** ✅ — Détail par type : survol desktop inchangé, tap contrôlé + `ClickAwayListener` sur tablette. Fichier : `BudgetSoldes.component.tsx`. **Agent : DEVon.**
+- **T5.3** ✅ — Tooltip intercompte accessible par tap/clic dédié sur la ligne (reste dans le périmètre liste). Fichier : `src/main/Utils/renderers/OperationItem.renderer.tsx`. **Agent : DEVon.**
+- **T5.4** ✅ — Tests non-régression (libellés, tap soldes, tap intercompte). **Agent : QALvin.**
+
+### Résultats Phase 5
+
+**Fichiers créés** :
+- `src/main/hooks/useIsTouchDevice.ts` — `useMediaQuery('(hover: none) and (pointer: coarse)')`
+- `src/main/Components/shared/TapTooltip.component.tsx` — desktop : `Tooltip` MUI inchangé avec `followCursor` ; tactile : `Tooltip` contrôlé, ouverture/fermeture au tap, `ClickAwayListener` pour le tap extérieur, clic jamais stoppé (le `onClick` parent reste appelé) ; wrapper `span` `display:contents`
+
+**Fichiers modifiés** :
+- `src/main/Components/budgets/budget/BudgetSoldes.component.tsx` — deux lignes « Aujourd'hui » / « Fin de mois », un seul `TapTooltip` avec cible ≥ 44 px, largeur `width:100%; maxWidth:240; minWidth:0` ; « Fin de mois » masqué si budget non actif ; garde « budget absent » issue de master (AP 006)
+- `src/main/Utils/renderers/OperationItem.renderer.tsx` — `getOperationIntercompteLibelleWithIconAndComment` utilise `TapTooltip`
+
+**Tests (22 nouveaux, 4 fichiers)** : `useIsTouchDevice.test.tsx`, `TapTooltip.component.test.tsx`, `BudgetSoldes.component.test.tsx` (fusionné avec celui de master/AP 006 : fournisseur `CurrentBudgetContext`, ids `parId`), `OperationItem.renderer.tactile.test.tsx` (mock `useBudgetSelection` — contexte scindé AP 006).
+
+**Preuves** :
+- Suite : 498/503 après fusion master ; 4 échecs locaux préexistants (`Auth.service.test.ts`, localStorage, absents en CI).
+- `npm run lint` : 0 erreur.
+- Mutations de régression détectées : détection tactile inversée, `stopPropagation`, « Fin de mois » sans budget actif.
+
+**Décisions / choix** :
+- Détection tactile par capacité appareil, pas par breakpoint : une fenêtre desktop étroite avec souris garde le survol. Limite : portable tactile avec souris garde le survol.
+- Description intercompte accessible au tap **dans la liste** (décision 👤 : pas de renvoi au panneau détail).
+- Deux lignes de soldes empilées plutôt qu'une ligne « Aujourd'hui … · Fin de mois … » du plan source : tient mieux dans la colonne ≈ 170 px à 1024 px.
+- Effets de bord : l'infobulle intercompte devient aussi tap-activée sur tablette à l'écran détail, la fiche récurrente et l'analyse (fonction partagée) ; une seule infobulle intercompte ouverte à la fois (click-away).
+- Pas d'ADR.
+
+**Retouches issues de la recette 👤 (2026-10-26)** :
+- Puces de filtre (Phase 4) plus compactes : hauteur 40 → 28 px (`FILTER_CHIP_HEIGHT`), police 11 px, bordure 1,5 px ; zone cliquable étendue à ≈ 44 px par `::after` (±8 px). Les 5 puces occupent exactement la largeur du champ de filtre (cellule `HEADER_FILTER_SIZE`, constantes exportées avec `HEADER_MENU_SIZE` par `BudgetPageHeader`) ; la barre de résultat passe dans la cellule voisine (`size="grow"`). `FILTER_BAR_HEIGHT` reste 48. Risque connu : en `md` (< 1536 px), libellés des puces probablement tronqués à 1024 px.
+- Soldes : espace de 16 px avec le champ de filtre (cellule md 1,6 → 2 colonnes) ; bord droit aligné sur celui des montants de la liste **en `xl` uniquement** (padding droit 24 px = gouttière scrollbar 8 px + padding de ligne 16 px, bloc collé à droite). En `md`, la cellule des soldes (3,4 → 5,4 col) dépasse le bord droit de la liste (4 col) : alignement impossible sans refonte de l'en-tête (options : soldes sous le champ de filtre, ou champ plus étroit) — **non traité**, à décider si besoin.
+
+**Points ouverts (recette 👤, non testables en jsdom)** :
+- Mise en page des soldes à 1024 px (serré ; sous 900 px de fenêtre, colonne ≈ 120 px, risque de débordement).
+- Cibles tactiles 44 px réelles ; `display:contents` du wrapper.
+- Comportement réel sur tablette : événements tactiles natifs, second tap.
+- Couverture % non mesurée.
+
+**Rappel** : 3 fichiers `*.bak_qal` et stash `devon-t1-wip-check` à supprimer par le 👤 (aucun agent ne supprime). Backlog B1 inchangé.
 
 ---
 
 ## Critères de succès globaux
 
-- Aucune régression sur montants, dates, états, soldes affichés (tous lots).
-- Utilisable au doigt en 1024×768 tablette paysage (seule orientation visée).
-- Captures avant/après systématiques par phase : desktop 1280px + tablette 1024×768 paysage.
-- `npm run lint` et `npm run test:coverage` verts après chaque phase.
-- Pas de modification d'API/modèle de données.
-- Couleurs anneaux d'état (orange/violet/vert/blanc) inchangées sur toutes les phases.
+- [x] Aucune régression sur montants, dates, états, soldes affichés (tests verts toutes phases ; recettes visuelles 1–5 OK 👤).
+- [ ] Utilisable au doigt en 1024×768 tablette paysage (seule orientation visée) — **non confirmé explicitement à la clôture** (cibles 44 px, soldes à 1024 px, taps réels sur tablette physique).
+- [ ] ≥ 10 lignes visibles à 881 px de haut — **non confirmé explicitement à la clôture** (calcul, non mesuré).
+- [ ] Captures avant/après systématiques par phase : desktop 1280px + tablette 1024×768 paysage — **non fournies** (recettes validées par 👤 sur captures desktop).
+- [x] `npm run lint` vert après chaque phase ; tests verts (4 échecs locaux préexistants `Auth.service.test.ts`, absents en CI) ; couverture % non mesurée en Phase 5.
+- [x] Pas de modification d'API/modèle de données.
+- [x] Couleurs anneaux d'état (orange/violet/vert/blanc) inchangées sur toutes les phases.
 
 ## Plan d'exécution (triggers)
 
@@ -215,11 +297,11 @@ Une phase démarre seulement après Gate humain GO sur la phase précédente. Ch
 
 ## ADR
 
-Pas d'ADR requis : refonte UI/UX réutilisant les patterns existants (MUI, Context, state local), aucune décision architecturale majeure (pas de nouvelle lib, pas de changement de couche). À réévaluer si T4.1 impose de remonter l'état filtre dans `BudgetContextProvider.tsx` (changement de portée du Context) — dans ce cas, ADR court à rédiger par DOCly avant Phase 4.
+Pas d'ADR requis : refonte UI/UX réutilisant les patterns existants (MUI, Context, state local), aucune décision architecturale majeure (pas de nouvelle lib, pas de changement de couche). T4.1 a imposé de remonter l'état filtre dans `BudgetContextProvider.tsx` (portée du Context acceptée par le 👤) : **ADR reporté** à la recette Phase 4 — si le filtre doit perdurer au-delà du mois courant, ADR court à rédiger par DOCly.
 
 ## Backlog (évolutions hors phases 1–5, à planifier)
 
-- **B1 — Infobulle sur l'icône d'opération (colonne gauche de la liste)** (idée 👤, 2026-10-25, issue de la recette Phase 3) : au survol/tap de l'icône, afficher catégorie, sous-catégorie et statut de l'opération, et expliquer l'icône et les couleurs (anneau d'état : orange = prévue, violet = reportée, vert = réalisée, blanc = annulée). Contraintes : aucune info uniquement au survol sur tablette → déclenchement au tap (même pattern que Phase 5, tooltip contrôlé + `ClickAwayListener`) ; `aria-label` de l'anneau (`getOperationStateLabel`) déjà en place ; cibles tactiles ≥ 44 px ; couleurs d'état inchangées. Point à cadrer : l'icône (≈ 46 px) devient une cible interactive distincte du clic de sélection de la ligne (ne pas déclencher la sélection au tap de l'infobulle, ou l'assumer). À instruire par ARCos/MAINa avant plan (non planifié).
+- **B1 — ✅ Réalisé le 2026-10-26 (traité directement à la demande du 👤, sans plan ni gates : DEVon + QALvin, PR dédiée)** — implémentation : `OperationIconTooltipContent.component.tsx` (catégorie, sous-catégorie, statut, légende des 4 états), `TapTooltip` autour du cercle `role="img"` de `OperationsListItem.shared.tsx` (clic non stoppé : un tap sélectionne la ligne ET ouvre l'infobulle), prop `ringMeaning` (`'etat'` par défaut, `'periode'` pour les récurrentes : « Périodicité : … » sans légende d'état) ; 18 tests. Point connu : une fois l'infobulle ouverte, MUI relie le contenu à l'icône par `aria-labelledby` (nom accessible plus riche que « Prévue »). Rendu (largeur 280 px, ancrage tablette) à valider à l'œil. Énoncé d'origine — **B1 — Infobulle sur l'icône d'opération (colonne gauche de la liste)** (idée 👤, 2026-10-25, issue de la recette Phase 3) : au survol/tap de l'icône, afficher catégorie, sous-catégorie et statut de l'opération, et expliquer l'icône et les couleurs (anneau d'état : orange = prévue, violet = reportée, vert = réalisée, blanc = annulée). Contraintes : aucune info uniquement au survol sur tablette → déclenchement au tap (même pattern que Phase 5, tooltip contrôlé + `ClickAwayListener`) ; `aria-label` de l'anneau (`getOperationStateLabel`) déjà en place ; cibles tactiles ≥ 44 px ; couleurs d'état inchangées. Point à cadrer : l'icône (≈ 46 px) devient une cible interactive distincte du clic de sélection de la ligne (ne pas déclencher la sélection au tap de l'infobulle, ou l'assumer). À instruire par ARCos/MAINa avant plan (non planifié).
 
 ## Fichiers impactés (vue d'ensemble)
 

@@ -1,8 +1,9 @@
 import type { Mock } from 'vitest';
-import {saveOperation, saveOperationIntercompte, getLibellesOperationsCompte} from './OperationDetailPage.extservices.ts';
+import {saveOperation, saveOperationIntercompte, fetchLibellesOperationsCompte} from './OperationDetailPage.extservices.ts';
 import {call} from '../../../../../Services/ClientHTTP.service.ts';
 import {toast} from 'react-toastify';
 import {v7 as uuid} from 'uuid';
+import {HttpError} from '../../../../../Services/HttpError.ts';
 
 vi.mock('../../../../../Services/ClientHTTP.service.ts', () => ({
     call: vi.fn()
@@ -58,8 +59,23 @@ describe('OperationDetailPage.extservices', () => {
         expect(toast.error).toHaveBeenCalledTimes(1);
     });
 
+    test.each([
+        [406, 'Le compte destinataire est clos'],
+        [400, 'Virement vers le même compte impossible'],
+        [404, 'Compte destinataire introuvable'],
+        [503, 'Service momentanément indisponible, réessayez']
+    ])('virement intercompte en erreur %i : message dédié "%s" (IHM AP011 T2.3)', async (status, messageAttendu) => {
+        const onOperationUpdate = vi.fn();
+        (call as Mock).mockRejectedValue(new HttpError(status, 'ko'));
+
+        saveOperationIntercompte({id: 'op-1'} as any, {id: 'b1', actif: true} as any, 'compte-cible', onOperationUpdate);
+        await flushPromises();
+
+        expect(toast.error).toHaveBeenCalledWith(messageAttendu, undefined);
+        expect(onOperationUpdate).not.toHaveBeenCalled();
+    });
+
     test('charge, trie et déduplique les libellés d opérations', async () => {
-        const setListeLibellesOperation = vi.fn();
         const duplicate = {libelle: 'Alpha'};
         (call as Mock).mockResolvedValue([
             {libelle: 'Zulu'},
@@ -68,14 +84,20 @@ describe('OperationDetailPage.extservices', () => {
             {libelle: 'Beta'}
         ]);
 
-        getLibellesOperationsCompte('c1', setListeLibellesOperation as any);
-        await flushPromises();
-
-        expect(setListeLibellesOperation).toHaveBeenCalledTimes(1);
-        expect(setListeLibellesOperation).toHaveBeenCalledWith([
+        await expect(fetchLibellesOperationsCompte('c1')).resolves.toEqual([
             {libelle: 'Alpha'},
             {libelle: 'Beta'},
             {libelle: 'Zulu'}
         ]);
+        expect((call as Mock).mock.calls[0][3]).toEqual(['c1']);
+    });
+
+    test('libellés : log puis rejet en cas d erreur', async () => {
+        const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+        (call as Mock).mockRejectedValue(new Error('ko'));
+
+        await expect(fetchLibellesOperationsCompte('c1')).rejects.toThrow('ko');
+        expect(spy).toHaveBeenCalled();
+        spy.mockRestore();
     });
 });

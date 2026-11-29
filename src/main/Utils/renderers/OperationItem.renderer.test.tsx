@@ -9,7 +9,7 @@ import {
 import {OPERATION_ETATS_ENUM} from '../AppBusinessEnums.constants.ts';
 import CompteBancaireModel from '../../Models/budgets/CompteBancaire.model.ts';
 
-const comptes = [{id: 'cpt1', libelle: 'Livret A', itemIcon: 'livret.png'}] as unknown as CompteBancaireModel[];
+const comptes = [{id: 'cpt1', libelle: 'Livret A', itemIcon: 'livret'}] as unknown as CompteBancaireModel[];
 
 describe('getOperationStateColor (non-régression : inchangée)', () => {
     test.each([
@@ -81,7 +81,7 @@ describe('Logo intercompte', () => {
     test('en liste : taille relative 1.4em, pas de bloc (inline)', () => {
         render(getOperationLibelle('[vers cpt1]Virement', comptes, false, false));
         const logo = screen.getByRole('img', {name: 'Livret A'});
-        expect(logo).toHaveAttribute('src', '/img/banques/livret.png');
+        expect(logo).toHaveAttribute('src', '/img/banques/livret.webp');
         expect(logo.style.width).toBe('1.4em');
         expect(logo.style.height).toBe('1.4em');
         expect(logo.style.display).toBe('inline');
@@ -100,6 +100,20 @@ describe('Logo intercompte', () => {
         render(getOperationIntercompteCatLibelle('[vers cpt1]Virement', comptes, false));
         expect(screen.getByText('vers Livret A')).toBeInTheDocument();
         expect(screen.getByRole('img', {name: 'Livret A'}).style.width).toBe('1.4em');
+    });
+
+    test('nom d icône non sûr fourni par l API : icône par défaut', () => {
+        const comptesPieges = [{id: 'cpt1', libelle: 'Livret A', itemIcon: '../x.png'}] as unknown as CompteBancaireModel[];
+        render(getOperationLibelle('[vers cpt1]Virement', comptesPieges, false, false));
+
+        expect(screen.getByRole('img', {name: 'Livret A'})).toHaveAttribute('src', '/img/icon.webp');
+    });
+
+    test('libellé de catégorie sans balise intercompte : libellé brut, sans logo', () => {
+        render(getOperationIntercompteCatLibelle('Courses', comptes, false));
+
+        expect(screen.getByText('Courses')).toBeInTheDocument();
+        expect(screen.queryByRole('img')).not.toBeInTheDocument();
     });
 
     test('compte introuvable : repli sur libellé brut, sans logo', () => {

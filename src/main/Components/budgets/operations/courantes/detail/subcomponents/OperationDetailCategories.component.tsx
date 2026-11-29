@@ -12,11 +12,19 @@ import {
 import {ErrorsFormProps, OPERATION_EDITION_FORM} from "../OperationDetailPage.constants.ts"
 import {sortLibellesSsCategories} from '../../../../../../Utils/OperationData.utils.ts'
 import CategorieOperationModel from '../../../../../../Models/budgets/CategorieOperation.model.ts'
-import {OperationDetailCategoriesProps} from '../../../../../Components.props.ts'
-import {useBudgetContext} from '../../../../../../Models/contextProvider/BudgetContextProvider.tsx'
+import {useCurrentBudget} from '../../../../../../hooks/useBudgetContext.ts'
 import OperationEditionModel from '../../../../../../Models/budgets/OperationEdition.model.ts'
 import OperationModel from '../../../../../../Models/budgets/Operation.model.ts'
 import SsCategorieOperationModel from '../../../../../../Models/budgets/SsCategorieOperation.model.ts'
+
+export interface OperationDetailCategoriesProps {
+    listeCategories: CategorieOperationModel[]
+    formCatgoriesInEdition: boolean
+    errorsCategories: string | null
+    /** Sous-catégorie de l'opération en édition (sinon : celle de l'opération du contexte) */
+    ssCategorieInEdition?: SsCategorieOperationModel
+    fillOperationForm: (field: OPERATION_EDITION_FORM, value: string) => void
+}
 
 
 /**
@@ -26,12 +34,14 @@ import SsCategorieOperationModel from '../../../../../../Models/budgets/SsCatego
  * @param {OperationDetailCategoriesProps} props - Les propriétés du composant.
  * @returns {JSX.Element} Élément JSX représentant le composant.
  */
-export const OperationDetailCategories: React.FC<OperationDetailCategoriesProps> = ({  formCatgoriesInEdition,
+export const OperationDetailCategories: React.FC<OperationDetailCategoriesProps> = ({  listeCategories,
+                                                                                        formCatgoriesInEdition,
+                                                                                        ssCategorieInEdition,
                                                                                         errorsCategories,
                                                                                         fillOperationForm
                                                                                 }: OperationDetailCategoriesProps): JSX.Element => {
 
-    const { currentOperation, categories } = useBudgetContext();
+    const { currentOperation } = useCurrentBudget();
     const operation = currentOperation;
 
     const isMobile = useMediaQuery(useTheme().breakpoints.down('lg'));
@@ -39,6 +49,7 @@ export const OperationDetailCategories: React.FC<OperationDetailCategoriesProps>
     if (!operation) {
         return <></>;
     }
+    const ssCategorie = ssCategorieInEdition ?? operation.ssCategorie;
     /**
      * Active ou désactive le formulaire d'édition lors des autocomplétions
      * @param {boolean} activation - Indique si le formulaire doit être activé ou désactivé
@@ -61,7 +72,7 @@ export const OperationDetailCategories: React.FC<OperationDetailCategoriesProps>
             <FormControl fullWidth required error={errorsCategories != null}>
                 <Autocomplete
                     id={OPERATION_EDITION_FORM.CATEGORIE + OPERATION_EDITION_FORM.INPUT}
-                    renderInput={(params: any) => <TextField {...params} variant={"standard"} size={"small"} placeholder={operation.ssCategorie == null ? "Sélectionnez des catégories" : ""}/>}
+                    renderInput={(params: any) => <TextField {...params} variant={"standard"} size={"small"} placeholder={ssCategorie == null ? "Sélectionnez des catégories" : ""}/>}
                     renderOption={(props, option, state, ownerState) => {
                         const {key, ...optionProps} = props;
                         return (<Box key={key}
@@ -72,8 +83,8 @@ export const OperationDetailCategories: React.FC<OperationDetailCategoriesProps>
                         )
                     }}
                     sx={{ width: "100%" }}
-                    value={operation.ssCategorie ?? { id: null, libelle: "" }}
-                    options={getListeAllSsCategoriesFlatten(categories)}
+                    value={ssCategorie ?? { id: null, libelle: "" }}
+                    options={getListeAllSsCategoriesFlatten(listeCategories)}
                     groupBy={(option: SsCategorieOperationModel) => option?.categorieParente?.libelle ?? ""}
                     getOptionLabel={(option: SsCategorieOperationModel) => option?.libelle ?? ""}
                     isOptionEqualToValue={(option : any, value : any) => {
@@ -92,7 +103,7 @@ export const OperationDetailCategories: React.FC<OperationDetailCategoriesProps>
             </FormControl>
             :
             <Typography variant={"overline"}>
-                {operation.categorie.libelle} / {operation.ssCategorie.libelle}
+                {operation.categorie.libelle} / {ssCategorie.libelle}
             </Typography>
     )
 }

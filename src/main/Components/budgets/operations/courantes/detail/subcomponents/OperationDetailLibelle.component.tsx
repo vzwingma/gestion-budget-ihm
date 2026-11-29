@@ -2,11 +2,17 @@ import React, { JSX, useEffect, useState } from 'react'
 import { OPERATION_EDITION_FORM } from "../OperationDetailPage.constants.ts"
 import { Autocomplete, FormControl, FormHelperText, TextField, Typography, useMediaQuery, useTheme } from '@mui/material'
 import { getOperationLibelle } from '../../../../../../Utils/renderers/OperationItem.renderer.tsx'
-import { OperationDetailLibelleProps } from '../../../../../Components.props.ts'
 import { useBudgetContext } from '../../../../../../Models/contextProvider/BudgetContextProvider.tsx'
 import { INTERCOMPTE_LIBELLE_REGEX } from "../../../../../../Utils/OperationData.utils.ts";
 import LibelleCategorieOperationModel from "../../../../../../Models/budgets/LibelleCategorieOperation.model.ts";
 import { evaluatePendingLibelle, getOperationLibelleInEdition, prioritySort } from "./OperationDetailLibelle.controller.ts";
+
+export interface OperationDetailLibelleProps {
+    listeLibellesOperations: LibelleCategorieOperationModel[]
+    formLibelleInEdition: boolean
+    errorLibelle: string | null
+    fillOperationForm: (field: OPERATION_EDITION_FORM, value: string) => void
+}
 
 
 /**
@@ -59,10 +65,9 @@ export const OperationDetailLibelle: React.FC<OperationDetailLibelleProps> = ({ 
      */
     function fillLibelleForm(event: any) {
         if (!operation) return;
-        let newLibelle: string = event.target.value;
-        if (!Number.isNaN(Number(event.target.value))) {
-            newLibelle = event.target.textContent;
-        }
+        // Saisie (input) : `value` est une chaîne, y compris numérique ("2024") ; sélection d'une option (<li>) : `value` est
+        // un nombre -> le libellé est le texte de l'option
+        let newLibelle: string = typeof event.target.value === "string" ? event.target.value : event.target.textContent;
         // Récupération du libellé de l'opération
         if (rawLibelleIntercompteParts !== null) {
             // Rajout des tags en amont

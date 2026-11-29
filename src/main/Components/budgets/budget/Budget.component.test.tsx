@@ -1,32 +1,33 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 
 import { BudgetPage } from './Budget.component.tsx';
-import { BudgetContext } from '../../../Models/contextProvider/BudgetContextProvider.tsx';
+import { BudgetContextsWrapper } from '../../../hooks/budgetContexts.testutils.tsx';
 import BudgetMensuelModel from '../../../Models/budgets/BudgetMensuel.model.ts';
 import { createNewOperation } from '../../../Models/budgets/Operation.model.ts';
-import { OPERATION_ETATS_ENUM } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_ETATS_ENUM, UTILISATEUR_DROITS } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { FILTRE_OPERATIONS_VIDE } from '../../../Utils/OperationsFilter.utils.ts';
 
 /**
  * Tests de rendu de BudgetPage (filet de sécurité AP 006 - T19, posé avant T1/T5 :
  * fusion avec RecurrentsPage et dérivation du regroupement via useMemo).
  *
  * Stratégie : composants enfants mockés (header, soldes, actions, liste, détail), services
- * réseau mockés (pas d'appel HTTP réel). Le `reloadBudget` mocké invoque directement
- * `handleBudgetUpdate` pour simuler la résolution de l'appel back-end et vérifier le
+ * réseau mockés (pas d'appel HTTP réel). Le `fetchBudget` mocké résout le budget
+ * (consommé par `useFetch`) pour simuler la réponse du back-end et vérifier le
  * regroupement des opérations par date.
  */
 
 vi.mock('./Budget.extservices.ts', () => ({
-    loadCategories: vi.fn(),
-    getPreferenceUtilisateur: vi.fn(),
-    reloadBudget: vi.fn()
+    fetchCategories: vi.fn(),
+    fetchPreferenceUtilisateur: vi.fn(),
+    fetchBudget: vi.fn()
 }));
 
 vi.mock('../operations/courantes/detail/OperationDetailPage.extservices.ts', () => ({
-    getLibellesOperationsCompte: vi.fn()
+    fetchLibellesOperationsCompte: vi.fn()
 }));
 
 vi.mock('../shared/BudgetPageHeader.component.tsx', () => ({
@@ -43,8 +44,11 @@ vi.mock('./BudgetSoldes.component.tsx', () => ({
 }));
 
 vi.mock('./actions/BudgetActionsButtonGroup.component.tsx', () => ({
-    BudgetActionsButtonGroupComponent: ({ onActionOperationCreate }: any) => (
-        <button data-testid="mock-create" onClick={onActionOperationCreate} />
+    BudgetActionsButtonGroupComponent: ({ onActionOperationCreate, droits }: any) => (
+        <>
+            <output data-testid="mock-droits">{droits.join(',')}</output>
+            <button data-testid="mock-create" onClick={onActionOperationCreate} />
+        </>
     )
 }));
 
@@ -66,7 +70,8 @@ vi.mock('../operations/courantes/detail/OperationDetailPage.component.tsx', () =
     default: () => <div data-testid="mock-detail" />
 }));
 
-import { reloadBudget } from './Budget.extservices.ts';
+import { fetchBudget, fetchCategories, fetchPreferenceUtilisateur } from './Budget.extservices.ts';
+import { fetchLibellesOperationsCompte } from '../operations/courantes/detail/OperationDetailPage.extservices.ts';
 
 function buildOperation(id: string, dateOperation: Date | null) {
     const operation = createNewOperation();
@@ -91,6 +96,8 @@ function buildContextValue(overrides: any = {}) {
         setSelectedDate: vi.fn(),
         categories: [],
         setCategories: vi.fn(),
+        filtreOperations: FILTRE_OPERATIONS_VIDE,
+        setFiltreOperations: vi.fn(),
         ...overrides
     };
 }
@@ -99,9 +106,9 @@ function renderBudgetPage(contextOverrides: any = {}) {
     const contextValue = buildContextValue(contextOverrides);
     const onOpenMenu = vi.fn();
     render(
-        <BudgetContext.Provider value={contextValue}>
+        <BudgetContextsWrapper value={contextValue}>
             <BudgetPage onOpenMenu={onOpenMenu} />
-        </BudgetContext.Provider>
+        </BudgetContextsWrapper>
     );
     return { contextValue, onOpenMenu };
 }
@@ -110,6 +117,11 @@ describe('BudgetPage', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
+        // Variantes Promise consommées par useFetch : toujours une promesse résolue par défaut
+        (fetchCategories as any).mockResolvedValue([]);
+        (fetchPreferenceUtilisateur as any).mockResolvedValue([]);
+        (fetchLibellesOperationsCompte as any).mockResolvedValue([]);
+        (fetchBudget as any).mockResolvedValue(undefined);
     });
 
     test('affiche le Backdrop de chargement quand aucun budget courant', () => {
@@ -124,14 +136,31 @@ describe('BudgetPage', () => {
         const dateOperation = new Date(2026, 0, 15);
         budget.listeOperations = [buildOperation('op-1', dateOperation)];
 
-        (reloadBudget as any).mockImplementation((handleBudgetUpdate: (b: BudgetMensuelModel) => void) => {
-            handleBudgetUpdate(budget);
-        });
+        (fetchBudget as any).mockResolvedValue(budget);
 
         renderBudgetPage({ currentBudget: budget });
 
         expect(screen.getByTestId('mock-liste')).toBeInTheDocument();
         expect(screen.getByTestId('op-op-1')).toBeInTheDocument();
+    });
+
+    test('droits utilisateur : préférences chargées + droit de création toujours accordé', async () => {
+        (fetchPreferenceUtilisateur as any).mockResolvedValue([UTILISATEUR_DROITS.DROIT_CLOTURE_BUDGET]);
+        const budget = new BudgetMensuelModel('budget-1', 'Budget test');
+        (fetchBudget as any).mockResolvedValue(budget);
+
+        renderBudgetPage({ currentBudget: budget });
+
+        await waitFor(() => expect(screen.getByTestId('mock-droits')).toHaveTextContent(
+            [UTILISATEUR_DROITS.DROIT_CLOTURE_BUDGET, UTILISATEUR_DROITS.DROIT_CREATE_OPERATION].join(',')));
+    });
+
+    test('droits utilisateur : sans préférences, seul le droit de création est accordé', () => {
+        const budget = new BudgetMensuelModel('budget-1', 'Budget test');
+
+        renderBudgetPage({ currentBudget: budget });
+
+        expect(screen.getByTestId('mock-droits')).toHaveTextContent(String(UTILISATEUR_DROITS.DROIT_CREATE_OPERATION));
     });
 
     test('sélection d une opération dans la liste met à jour currentOperation', async () => {
@@ -140,9 +169,7 @@ describe('BudgetPage', () => {
         const operation = buildOperation('op-1', new Date(2026, 0, 15));
         budget.listeOperations = [operation];
 
-        (reloadBudget as any).mockImplementation((handleBudgetUpdate: (b: BudgetMensuelModel) => void) => {
-            handleBudgetUpdate(budget);
-        });
+        (fetchBudget as any).mockResolvedValue(budget);
 
         const { contextValue } = renderBudgetPage({ currentBudget: budget });
 

@@ -6,6 +6,7 @@ import { AnalysesPeriodeModel } from '../../Models/analyses/AnalysesPeriode.mode
 import { AnalysesFiltersModel } from '../../Models/analyses/AnalysesFilters.model.ts';
 import CompteBancaireModel from '../../Models/budgets/CompteBancaire.model.ts';
 import OperationModel from '../../Models/budgets/Operation.model.ts';
+import { HttpError } from '../../Services/HttpError.ts';
 
 vi.mock('./Analyses.extservices.ts', () => ({
     loadBudget: vi.fn()
@@ -76,6 +77,74 @@ describe('Analyses.controller', () => {
             }
         });
         expect(handleDataCalculationResult.mock.calls[0][1].map((cat: { libelle: string }) => cat.libelle)).toEqual(['A', 'B']);
+    });
+
+    test('échec HttpError 401/403 sur un mois : pas de toast, mois exclu de la consolidation', async () => {
+        const handleDataCalculationResult = vi.fn();
+        (loadBudget as Mock).mockRejectedValue(new HttpError(401, 'Unauthorized'));
+
+        loadBudgetsPeriodes(
+            {id: 'compte-1', libelle: 'Compte 1'} as unknown as CompteBancaireModel,
+            {periodeDebut: new Date('2026-01-01'), periodeFin: new Date('2026-01-01')} as unknown as AnalysesPeriodeModel,
+            handleDataCalculationResult
+        );
+        await flushPromises();
+        await flushPromises();
+
+        expect(toast.error).not.toHaveBeenCalled();
+        expect(handleDataCalculationResult).toHaveBeenCalledTimes(1);
+        expect(handleDataCalculationResult.mock.calls[0][0].listeOperations).toEqual([]);
+    });
+
+    test('échec de la consolidation (HttpError 503) : toast avec message technique dédié', async () => {
+        const handleDataCalculationResult = vi.fn().mockImplementation(() => {
+            throw new HttpError(503, 'Service Unavailable');
+        });
+        (loadBudget as Mock).mockResolvedValue({listeOperations: [], soldes: undefined});
+
+        loadBudgetsPeriodes(
+            {id: 'compte-1', libelle: 'Compte 1'} as unknown as CompteBancaireModel,
+            {periodeDebut: new Date('2026-01-01'), periodeFin: new Date('2026-01-01')} as unknown as AnalysesPeriodeModel,
+            handleDataCalculationResult
+        );
+        await flushPromises();
+        await flushPromises();
+
+        expect(toast.error).toHaveBeenCalledWith('Service momentanément indisponible, réessayez', expect.anything());
+    });
+
+    test('compte inactif (F3, backend) : budget de repli hors mois demandé exclu, pas de doublon (IHM AP011 I1-bis)', async () => {
+        const handleDataCalculationResult = vi.fn();
+        const budgetJanvier = {
+            id: 'compte-1_2026_01',
+            listeOperations: [{categorie: {id: 'c1', libelle: 'A'}, autresInfos: {dateOperation: new Date('2026-01-15')}}],
+            soldes: {soldeAtMaintenant: 100, soldeAtFinMoisCourant: 120, soldeAtFinMoisPrecedent: 80}
+        };
+        // Compte inactif sans budget propre : le backend renvoie le même dernier budget disponible (F3) sur février et mars
+        const budgetRepli = {
+            id: 'compte-1_2025_11',
+            listeOperations: [{categorie: {id: 'c2', libelle: 'B'}, autresInfos: {dateOperation: new Date('2025-11-20')}}],
+            soldes: {soldeAtMaintenant: 50, soldeAtFinMoisCourant: 60, soldeAtFinMoisPrecedent: 40}
+        };
+        (loadBudget as Mock)
+            .mockResolvedValueOnce(budgetJanvier)
+            .mockResolvedValueOnce(budgetRepli)
+            .mockResolvedValueOnce(budgetRepli);
+
+        loadBudgetsPeriodes(
+            {id: 'compte-1', libelle: 'Compte 1'} as unknown as CompteBancaireModel,
+            {periodeDebut: new Date('2026-01-01'), periodeFin: new Date('2026-03-01')} as unknown as AnalysesPeriodeModel,
+            handleDataCalculationResult
+        );
+        await flushPromises();
+        await flushPromises();
+
+        expect(loadBudget).toHaveBeenCalledTimes(3);
+        expect(handleDataCalculationResult.mock.calls[0][0].listeOperations).toHaveLength(1);
+        expect(handleDataCalculationResult.mock.calls[0][0].listeOperations[0].categorie.id).toBe('c1');
+        expect(handleDataCalculationResult.mock.calls[0][0].soldesParMois).toEqual({
+            '2026-01': {soldeAtMaintenant: 100, soldeAtFinMoisCourant: 120, soldeAtFinMoisPrecedent: 80}
+        });
     });
 
     test('applique les filtres sur les opérations', () => {

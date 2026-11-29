@@ -1,7 +1,63 @@
 # Plan d'Action 006 — Revue qualité/architecture React IHM
 
-**Statut** : ✅ Lot 1 livré (reste T2/T6/T11-adoption/T16/T20/T12) — Gate #4 validé 👤 (2026-10-25)
+**Statut** : ✅ **Plan clos (2026-10-27)** — lots 1, 2, 3, 4a, 4b, 5 et 6 livrés et mergés (Gate #4 validé 👤) · T12 non retenu (décision 👤, ADR 002 Rejetée) · dette mineure résiduelle : voir « Dette restante »
 **Date** : 2026-10-23
+
+## Statut global (état réel au 2026-10-27)
+
+PR liées : #689 (lot 1), #698 (lot 2), #704 + #707 (lot 3), #708 (lot 4a), #710 (lot 4b), #711 (lot 5) et #713 (lot 6) — toutes mergées.
+
+### Les 20 tâches du plan initial (T1–T20)
+
+| Tâche | État | Détail |
+|---|---|---|
+| T1 Fusion Budget / Recurrents | ✅ Fait | Lot 6 : hook `useBudgetPageData` (fetch, reset, injection, regroupement, droits) + squelette `BudgetPageShell`. `BudgetPage` / `RecurrentsPage` restent des wrappers fins ; listes et détails restent distincts par choix (métier différent) |
+| T2 Découpler `OperationDetailPage` | ✅ Fait | Lot 2 : `OperationRecurrenteDetailDateFin` déplacé dans `shared/` ; lot 3 : page découpée (429 → 106 lignes) |
+| T3 Tooltip recharts générique | ✅ Fait | `AnalyseTooltip` |
+| T4 Pattern extservices | ✅ Fait | `callAndNotify` (actions) et `callWithNotify` (lectures `fetch*`) |
+| T5 Regroupements via `useMemo` | ✅ Fait | Lot 1 |
+| T6 Scinder `BudgetContext` | ✅ Fait | Scission (lot 2) ; lot 6 : consumers migrés vers `useCurrentBudget()` / `useBudgetSelection()` ; 3 restent sur l'agrégat par choix (lisent les deux moitiés : `OperationDetailLibelle`, `OperationDetailCategoriesSection`, `OperationRecurrenteDetailPage`) |
+| T7 `React.lazy` / `Suspense` | ✅ Fait | `MainPage` et `Infos` |
+| T8 / T9 `React.memo` + `useCallback` | ✅ Fait | Items de liste et handlers |
+| T10 `useEffect` vides | ✅ Fait | Régression introduite par T10 (plus de re-rendu au clic) corrigée au lot 3 (PR #704) |
+| T11 `useFetch` | ✅ Fait | Infra (lot 1) et adoption par les 7 composants (lot 2) |
+| T12 TanStack Query (ADR 002) | ❌ Non retenu | Décision 👤 2026-10-27 : ADR 002 `Rejetée` (`useFetch` + `fetch*` couvrent le besoin) |
+| T13 Cause des erreurs HTTP | ✅ Fait | `new Error(..., { cause })` |
+| T14 Resync token OIDC | ✅ Fait | `AuthTokenSync` à la racine |
+| T15 `console.log` | ✅ Fait | Conservés sous le mode debug `debug()` / `VITE_CONFIG_DEBUG` ; `no-console` actif |
+| T16 Props co-localisées | ✅ Fait | Lot 4b ; `Components.props.ts` supprimé par 👤 (commit acb2bd7) |
+| T17 `React.FC` recharts | ✅ Fait | Lot 1 |
+| T18 / T19 Couverture et filet de tests | ✅ Fait | Lot 1 |
+| T20 Couverture des composants | ✅ Fait (reste mineur) | Lot 6 : 1121 tests, couverture 97,67 % stmt ; reste hors périmètre : 3 fichiers < 85 % et wrappers de présentation sans test dédié (voir « Dette restante ») |
+
+### Hors plan initial, réalisé en cours de route
+- **Lot 3** : correctif de la régression T10 ; refactor immuable de l'édition d'opération ; 5 défauts corrigés (date nulle à la création, montant non remis à zéro, libellé numérique perdu, montant invalide accepté, montant éditable sur budget clos).
+- **Lot 4a** : `new Function` remplacé par `evaluateEquation` (parseur sûr).
+- **Lot 5** : hook `useOperationEditForm` déplacé dans `detail/` ; date d'opération contrôlée ; paramètres d'URL encodés ; audit URL / `href` / `window.open` ; erreur de type `AnalyseTreeMap`.
+- **Lot 6** (PR #713 mergée) : `useBudgetPageData` (T1) ; consumers du contexte migrés (T6) ; `getLabelISOFromDate` en composantes locales ; spinner `AnalysesFiltrePeriode` conditionné au compte ; `getBanqueIconSrc` (`itemIcon` assaini) ; ~150 tests (T20) ; bug latent d'injection d'un budget périmé corrigé.
+
+### Décisions 👤 du 2026-10-27
+- **T12** : TanStack Query non retenu → ADR 002 `Rejetée` (réévaluation possible si un besoin de cache/dédup apparaît).
+- **`logAuth`** : conservé en mode debug (trace jeton Bearer + clé API si `VITE_CONFIG_DEBUG` actif) ; risque accepté et documenté, usage dev uniquement, ne jamais activer le debug en QUA / PROD.
+- **Garde `Number.isFinite`** de `Equation.utils.ts` : conservée (défense en profondeur).
+- **Vérifications navigateur** : effectuées par 👤, OK (saisie manuelle de la date, parcours Budget / Récurrents / Analyses, création + « Valider l'opération », champ Montant). Wiki : commits et image faits par 👤.
+
+### Lot 6 — livré et mergé (PR #713)
+
+Périmètre décidé par 👤 (2026-10-27) — réalisé, détail dans « Lot 6 » plus bas :
+
+| Élément | Détail |
+|---|---|
+| T1 | Fusion complète des pages Budget / Recurrents |
+| T6 | Les 9 consumers restants vers les hooks ciblés |
+| T20 | Tests : `OperationDetailCategories` (l.83), `OperationDetailStatus.renderer`, `Main.tsx` (lazy / Suspense), branche `isMobile`, composants sans test dédié |
+| `getLabelISOFromDate` | Passage en UTC corrigé (décalage d'un jour possible tôt le matin) |
+| `AnalysesFiltrePeriode` | Spinner sans compte sélectionné |
+| `itemIcon` | Assainissement de la valeur API concaténée dans `<img src>` |
+
+### Reste à faire (après lot 6)
+
+Voir « Dette restante » en fin de plan : 3 fichiers < 85 % (hors périmètre), risque fuseau UTC- accepté, durée de la suite de tests, wrappers de présentation sans test dédié.
 
 ## Context
 
@@ -105,7 +161,7 @@ Deux explorations factuelles (structure composants + data flow/hooks/optimisatio
 
 **T12 — ADR : introduction TanStack Query (arbitrage)**
 - Constat : aucun cache/dedup/retry actuel ; T11 résout la duplication mais pas le cache.
-- Action : voir `docs/adr/002-tanstack-query-data-fetching.md` (statut Proposée). Décision différée à 👤, après T11, si besoin cache/dedup confirmé.
+- Action : voir `docs/adr/002-tanstack-query-data-fetching.md` (statut Rejetée). **Décision 👤 2026-10-27 : non retenu** (ADR 002 `Rejetée`).
 - Fichiers : `ClientHTTP.service.ts`, les 7 extservices
 - Effort : L · Risque : Élevé · Priorité : Basse
 
@@ -210,16 +266,241 @@ T2, T6 (scission), T11 (adoption), T16, T20, T12 (voir ci-dessous).
 - Tests : 197 verts (135 à Gate #2, +60 QALvin à Gate #3). Couverture 87.3 % stmt / 73.7 % branch (cible ≥ 80 % stmt atteinte).
 - Non couverts : `Main.tsx` lazy/Suspense, branche `isMobile` de `BudgetPageShell`.
 
-## Dette restante / prochain lot
+## Lot 2 (2026-10-25) — branche `claude/react-ui-architecture-lot2`
 
-| Tâche | Reste à faire | Prérequis / blocage |
+Périmètre validé 👤 ("go pour le lot suivant") : **T2, T11 (adoption `useFetch`), T6, T20 (composants touchés)**. Hors lot : T12 (décision ADR 👤), T16 (migration massive des Props).
+
+Ordre : T11 (adoption, composant par composant, tests de rendu avant) → T2 (déplacement `OperationRecurrenteDetailDateFin` vers `shared/`, découpage `OperationDetailPage` si sûr ; QALvin met à jour les `vi.mock` de chemins) → T6 (scission `BudgetContext`, après T11/T2) → T20 (tests des composants touchés).
+
+### Journal des gates lot 2
+
+| Gate | Date | Décision | Détail |
+|---|---|---|---|
+| #1 | 2026-10-25 | GO | Périmètre lot 2 validé 👤 |
+| #2 | 2026-10-25 | GO 👤 | DEVon : T11 adoption, T2 partiel, T6, correctifs UX/bug |
+| #3 | 2026-10-25 | GO 👤 | QALvin : 365 tests verts (58 fichiers), lint 0 erreur, ~91 % stmt |
+| #4 | — | GO 👤 (validé avant le lot 3) | DOCly : plan, index, CLAUDE.md, ARCHITECTURE.md, ADR 002 (note), wiki (ConceptionIHM, Historique, C3) mis à jour |
+
+### Résultats (lot 2)
+
+#### Fait
+- **T11 (adoption)** : 7 composants (`Budget`, `Recurrents`, `AnalysesFiltrePeriode`, `Infos`, `MainPage`, `ProfileInfos`, `CompteItem`) utilisent `useFetch`. Les `*.extservices.ts` exposent des variantes Promise `fetch*` (`fetchCategories`, `fetchBudget`, `fetchPreferenceUtilisateur`, `fetchLibellesOperationsCompte`, `fetchInfosFromMicroServices`, `fetchLastAccessDateUtilisateur`, `fetchComptes`, `fetchSoldesBudget`) ; anciennes fonctions callback supprimées. `callWithNotify` (`Services/CallAndNotify.service.ts`) : log + toast + relance l'erreur (pour `useFetch`) ; `callAndNotify` conservé (`BudgetActionsButtonGroup`, `saveOperation*`). Reset du contexte Budget/Recurrents dans un effet sur `[selectedCompte, selectedDate]` ; `useFetch` ignore les réponses périmées.
+- **T2 (partiel)** : `OperationRecurrenteDetailDateFin.component.tsx` déplacé vers `Components/budgets/operations/shared/`. Enum `OPERATION_RECURRENTE_EDITION_FORM` conservée dans `recurrentes/details/`.
+- **T6** : `hooks/useBudgetContext.ts` expose `BudgetSelectionContext` (comptes, compte/date sélectionnés, catégories + setters) et `CurrentBudgetContext` (budget/opération courants + setters), hooks `useBudgetSelection()` / `useCurrentBudget()` (lèvent hors provider) ; `useBudgetContext()` = agrégat des 12 champs. 12 consumers migrés vers les hooks ciblés ; `Budget`, `Recurrents`, `OperationDetailPage`, `OperationDetailCategories`, `OperationDetailLibelle`, `OperationRecurrenteDetailPage` restent sur l'agrégat.
+- **T20 (partiel)** : tests ajoutés/mis à jour sur les composants touchés.
+- **UX/bug** : spinner dans `CompteItem` à chaque rechargement du solde ; spinner + bornes périmées ignorées dans `AnalysesFiltrePeriode` pendant le chargement des périodes ; bug de prod corrigé dans `BudgetSoldes` (Fragment comme enfant de `Tooltip` MUI → `TypeError`).
+
+#### Preuves
+- Tests : 365 verts (58 fichiers). Lint : 0 erreur. Couverture ~91 % stmt (QALvin).
+
+#### Point connu
+- Sans compte sélectionné, le spinner de `AnalysesFiltrePeriode` apparaît brièvement (`useFetch` en `loading` avec `Promise.resolve(undefined)`) ; ajustement possible plus tard.
+
+## Lot 3 (2026-10-26) — branche `claude/react-ui-architecture-lot3`
+
+Périmètre validé 👤 ("lance la suite") : **découpage de `OperationDetailPage`** (état d'édition immuable + hook `useOperationEditForm`, sous-composants) et **couverture T20** des composants concernés (`OperationDetailPage` ~69 %, `OperationDetailPage.controller` ~66 %, `OperationDetailActions`, `BudgetActionsButtonGroup`, sous-composants `OperationDetail*`, `AnalyseOperationItem`). Hors lot : T12 (décision 👤), T16 (co-location des Props).
+
+Ordre : 1) QALvin pose les tests de caractérisation (filet) AVANT tout refactor ; 2) DEVon refactore sans changer le comportement ; 3) QALvin ajuste les tests ; 4) DOCly.
+
+### Journal des gates lot 3
+
+| Gate | Date | Décision | Détail |
+|---|---|---|---|
+| #1 | 2026-10-26 | GO 👤 | Périmètre lot 3 validé |
+| #2 | 2026-10-26 | GO 👤 | DEVon : correctif régression T10 (PR #704), refactor `OperationDetailPage` (429 → 106 lignes), état d'édition immuable, défauts (3)–(7) corrigés |
+| #3 | 2026-10-26 | GO 👤 | QALvin : 837 tests verts (92 fichiers), lint 0 erreur, build OK, ~100 % lignes page/hook/controller/actions/sections |
+| #4 | 2026-10-27 | GO 👤 (PR #707 mergée) | DOCly : plan, index, CLAUDE.md, ARCHITECTURE.md, wiki (ConceptionIHM, Historique, C3) mis à jour ; ADR 002 inchangé (`Proposée`) |
+
+**Phase 1 (filet QALvin) — résultats** : +231 tests, `OperationDetailPage` 68,9 → 98,9 % lignes, controller 65,9 → 100 %. Le filet a révélé une **régression du lot 1 (T10)** : retirer `setRefresh` a supprimé le re-rendu au clic sur un champ (`openEditForm` réécrivait la même référence `editForm` mutée en place) → corrigée par copie (`setEditForm({ ...editForm })`), PR dédiée. Le même correctif règle l'affichage de l'état REALISEE après « Valider l'opération » en création.
+
+**Défauts identifiés par le filet** (tests `test.fails`, tous corrigés en phase 2) : (3) création + « Valider l'opération » envoyait `dateOperation = null` ; (4) montant non contrôlé : ancienne saisie affichée d'une création à l'autre ; (5) libellé purement numérique (« 2024 ») perdu ; (6) montant « abc » accepté comme 0 (`processEquation`) ; (7) `OperationDetailValeur` : `budgetActif = currentBudget` (objet) au lieu de `currentBudget.actif`.
+
+### Résultats (lot 3)
+
+#### Fait
+- **Régression T10 corrigée** (PR #704, contenue dans la branche) : `openEditForm` copie `editForm` (`{ ...editForm }`) ⇒ re-rendu au clic sur un champ ; filet de tests de caractérisation (+231 tests en phase 1).
+- **T2 (reste) : découpage de `OperationDetailPage`** (429 → 106 lignes) :
+  - hook `hooks/useOperationEditForm.ts` : `editForm`, `editOperation`, `errors`, `resetKey` ; initialisation à la sélection pendant le rendu ; `handleClick`, `validate`, `setEtatInCreation`, `commitOperation` ;
+  - sous-composants `detail/subcomponents/OperationDetail{Header,CategoriesSection,MensualiteSection,EtatSection,ActionsSection}` ;
+  - `OperationDetailPage.controller.ts` : fonctions pures exportées (`fillOperationField`, `fillCategorieForm`, `applyCategorieParente`, `applyRentreeArgent`, `applyActifInvest`, `applyDefaut`, `applyEtatInCreation`, `openField`) ; `cloneOperation` copie `mensualite` en profondeur, + `cloneOperationEdition` / `cloneOperationModel`.
+- **État d'édition immuable** : l'opération du contexte (`currentOperation`) n'est plus jamais mutée ; la validation porte sur un brouillon, qui devient `currentOperation` au succès. Actions d'état en édition : `saveOperation(updated, budget, wrapper)`, le wrapper appelle `onOperationChange` puis `onOperationCommit` **uniquement au succès** (échec : ni commit ni changement d'écran). En création : `handleDateOperationFromAction(date, etat)`.
+- **Défauts corrigés** : date du jour transmise en création + « Valider l'opération » ; montant remis à zéro entre deux créations (`resetKey`) ; libellé numérique « 2024 » conservé ; montant « abc » refusé (« Le champ Montant est incorrect ») et montants ambigus (« 2 3 ») refusés au lieu d'être enregistrés comme 0 ; `OperationDetailValeur` désactivé sur budget clos (`currentBudget?.actif`) ; erreurs effacées après correction.
+
+#### Preuves
+- Tests : 837 verts (92 fichiers). Lint : 0 erreur. Build : OK.
+- Couverture ~100 % lignes sur page / hook / controller / actions / sections (branches page 70 %).
+- Mutations de vérification : le filet a été éprouvé par mutations (cassure volontaire du comportement ⇒ tests rouges) avant/après refactor.
+- Non couvert : `Main.tsx` lazy/Suspense, branches `isMobile`.
+
+#### Leçon (régression T10)
+Le lot 1 a supprimé le `useEffect(() => {}, [refresh])` « vide » et `setRefresh`. Or `refresh` forçait le re-rendu alors que l'état d'édition était **muté en place** et réaffecté avec la **même référence** : React ne voit aucun changement ⇒ pas de rendu. Règles retenues : (1) ne jamais muter un état en place, toujours copier (`{ ...x }`) ; (2) supprimer un `useEffect` ou un state « vide » exige de vérifier ce que son déclenchement provoquait (re-rendu forcé) et de le couvrir par un test avant retrait. Le refactor lot 3 supprime la cause racine (état immuable).
+
+#### Points d'attention / dette issue du lot 3
+- **Sécurité** : `processEquation` évalue la saisie via `new Function` (malgré la mention « sans eval ») ⇒ tâche dédiée : remplacer par un parseur arithmétique.
+- Le hook `useOperationEditForm` (dans `hooks/`) importe des modules de `Components/` (dépendance inversée) : déplaçable dans `detail/`.
+- La date d'opération reste non contrôlée (`defaultValue`) : n'affiche pas la date du jour en création + « Valider l'opération » (elle est correctement envoyée à la sauvegarde).
+
+## Lot 4 (2026-10-26) — sécurité `processEquation` puis T16
+
+Périmètre validé 👤 ("fais les tâches sécurité et T16"), deux PR séparées, enchaînées (T16 touche `Components.props.ts` et de nombreux imports : à faire après la sécurité) :
+- **4a — Sécurité** : remplacer l'évaluation par `new Function` de `processEquation` (`OperationDetailValeur.component.tsx`) par un parseur arithmétique (`+ - * / ( )`, décimaux `,`/`.`, moins unaire), sans `eval`/`Function` ; mêmes résultats sur les expressions valides, refus (« Le champ Montant est incorrect ») de tout le reste. Branche `claude/react-ui-architecture-lot4-securite`, PR empilée sur #707 (retargetée vers master au merge de #707).
+- **4b — T16** : co-location des interfaces Props (`Components.props.ts`, ~220 lignes centralisées) à côté de chaque composant/dossier de feature, par lots, sans changement de comportement.
+
+### **Lot 4b (T16) — démarré 2026-10-26** (PRs #707 et #708 mergées) : branche `claude/react-ui-architecture-lot4b-props` depuis master. Journal des gates 4b : voir ci-dessous.
+
+### Résultats 4b (T16)
+
+Journal des gates lot 4b
+
+| Gate | Date | Décision | Détail |
+|---|---|---|---|
+| #1 | 2026-10-26 | GO 👤 | "attends les merges puis lance T16" |
+| #2 | 2026-10-27 | GO 👤 | DEVon : co-location des Props |
+| #3 | 2026-10-27 | N/A | Aucun test impacté (pas de changement de comportement) |
+| #4 | 2026-10-27 | GO 👤 (PR #710 mergée) | DOCly : plan, index, CLAUDE.md, conventions-dev, ARCHITECTURE.md, wiki (ConceptionIHM, Historique) mis à jour |
+
+#### Fait
+Les ~35 interfaces/types Props de `Components.props.ts` sont co-localisés (aucun changement de comportement) :
+
+| Feature | Emplacement |
+|---|---|
+| `analyses/` (page, filtres, syntheses : `AnalyseProps`, `AnalysesTitreProps`, `AnalysesFiltres*Props`, `AnalyseEvolutionProps`, `AnalyseOperationsListeProps`, `AnalyseSyntheseTypesProps`…) | Dans le `*.component.tsx` du seul consommateur |
+| `analyses/syntheses/` — `AnalyseCategoriesListeProps` (partagé) | Nouveau `AnalyseCategoriesListe.props.ts` |
+| `budgets/` (`BudgetPageProps`, `BudgetActionsButtonGroupProps`, `RecurrentsPageProps`, `OperationsListeProps`, `OperationsRecurrentesListeProps`, `OperationDetailActionsProps`, `OperationRecurrenteDetailPageProps`, `OperationDetail*Props` des sous-composants…) | Dans le `*.component.tsx` du consommateur |
+| `budgets/operations/shared/` — `OperationItemProps`, `OperationDetailDateProps` (partagés) | Nouveaux `OperationItem.props.ts`, `OperationDetailDate.props.ts` |
+| `budgets/operations/courantes/detail/` — `OperationDetailSectionProps` et `OperationDetail{Categories,Etat,Mensualite}SectionProps` (partagés par les sections) | Nouveau `OperationDetailPage.props.ts` |
+| `mainpages/` (`MainPageProps`, `CompteItemProps`, `DateRangeProps`), `shared/` (`CenterComponentProps`) | Dans le `*.component.tsx` |
+
+`Components.props.ts` ne contient plus qu'un commentaire de convention et `export {};` (plus aucun import).
+
+#### Preuves
+- Tests : 951 verts. Lint : 0 erreur. Build : OK. `tsc` : 0 erreur dans `src/`.
+- Doc alignée : `.claude/CLAUDE.md`, skill `conventions-dev`, `docs/ARCHITECTURE.md`, wiki IHM.
+
+Journal des gates lot 4a
+
+| Gate | Date | Décision | Détail |
+|---|---|---|---|
+| #1 | 2026-10-26 | GO 👤 | Périmètre lot 4 (4a sécurité puis 4b T16) validé |
+| #2 | 2026-10-26 | GO 👤 | DEVon : `Utils/Equation.utils.ts` + branchement dans `OperationDetailValeur` |
+| #3 | 2026-10-26 | GO 👤 | QALvin : 951 tests verts (95 fichiers), `Equation.utils.ts` 100 % lignes / 97,4 % branches |
+| #4 | 2026-10-27 | GO 👤 (PR #708 mergée) | DOCly : plan, index, CLAUDE.md, ARCHITECTURE.md, wiki (ConceptionIHM, Historique) mis à jour |
+
+### Résultats (lot 4a)
+
+#### Fait
+- `new Function` supprimé : la saisie du champ Montant est évaluée par `evaluateEquation(input): number` (`src/main/Utils/Equation.utils.ts`), parseur à descente récursive sans `eval` / `Function` / `RegExp` construite depuis la saisie.
+- Grammaire : `expression := terme (('+'|'-') terme)*` ; `terme := facteur (('*'|'/') facteur)*` ; `facteur := ('+'|'-') facteur | nombre | '(' expression ')'` ; `nombre := chiffres [('.'|',') [chiffres]] | ('.'|',') chiffres`. Espaces (dont insécables) ignorés.
+- Garde-fous : 100 caractères max (`EQUATION_MAX_LENGTH`), imbrication max 10 (`EQUATION_MAX_DEPTH`), division par zéro et résultat non fini refusés, tout autre caractère refusé.
+- Branchement : `OperationDetailValeur.component.tsx` (tests `OperationDetailValeur.component.test.tsx` et `OperationDetailPage.integration.test.tsx` ajustés).
+
+#### Écarts de comportement volontaires (vs `new Function`)
+- `%` et `**` refusés (avant : acceptés par JS).
+- « --5 » accepté (= 5).
+- « 1/0 » et saisies > 100 caractères ⇒ « Le champ Montant est incorrect ».
+
+#### Preuves
+- Tests : 951 verts (95 fichiers). `Equation.utils.ts` : 100 % lignes, 97,4 % branches (garde `Number.isFinite` inatteignable). Mutations de vérification détectées.
+- Greps sécurité (DEVon) : aucun `new Function`, `eval`, `innerHTML`, `dangerouslySetInnerHTML` dans le code de production.
+
+#### Limites de l'audit / question ouverte
+- Usages d'URL / `href` / `window.open` **non audités**.
+- Garde `Number.isFinite` : code défensif inatteignable ; garder ou retirer = décision 👤.
+
+## Lot 5 (2026-10-27) — finitions, branche `claude/react-ui-architecture-lot5-finitions`
+
+Périmètre : solder la dette mineure des lots 3 et 4 : (1) déplacer `useOperationEditForm` hors de `hooks/` (dépendance inversée `hooks/` → `Components/`) ; (2) contrôler le champ date d'opération ; (3) audit URL / `href` / `window.open` laissé ouvert par le lot 4a, et durcissement de `evaluateURL` ; (4) erreur `tsc` de `AnalyseTreeMap` ; (5) `Components.props.ts` (vide) : supprimé par 👤 sur master (commit acb2bd7).
+
+### Journal des gates lot 5
+
+| Gate | Date | Décision | Détail |
+|---|---|---|---|
+| #1 | 2026-10-27 | GO 👤 | Périmètre lot 5 validé |
+| #2 | 2026-10-27 | GO 👤 | DEVon : hook déplacé, date contrôlée, `evaluateURL` encodé, `AnalyseTreeMap` |
+| #3 | 2026-10-27 | GO 👤 | QALvin : 981 tests verts (95 fichiers, +30), lint 0 erreur, build OK |
+| #4 | 2026-10-27 | GO 👤 (PR #711 mergée) | DOCly : plan, index, CLAUDE.md, ARCHITECTURE.md, wiki (ConceptionIHM, Historique) mis à jour |
+
+### Résultats (lot 5)
+
+#### Fait
+- **Hook déplacé** : `useOperationEditForm.ts` (+ test) passe de `src/main/hooks/` à `src/main/Components/budgets/operations/courantes/detail/` : la dépendance inversée `hooks/` → `Components/` disparaît.
+- **Date d'opération contrôlée** : `OperationDetailDateOperation` reçoit `dateEdition` (brouillon) au lieu d'un `defaultValue`. En création + « Valider l'opération », la date du jour s'affiche (avant : champ vide alors que la date partait bien à la sauvegarde).
+- **`evaluateURL` (`ClientHTTP.service.ts`)** : paramètres de chemin et de requête encodés (`encodeURIComponent`) ; remplacement par fonction (motifs `$&` / `$1` non interprétés) — défense en profondeur.
+- **`AnalyseTreeMap.component.tsx`** : `selectedCategory ?? undefined` (erreur `tsc` corrigée ; `tsc --noEmit` : 0 erreur dans `src/`).
+- **`Components.props.ts`** supprimé par 👤 (commit acb2bd7 sur master) : plus aucune mention à conserver.
+
+#### Audit URL / href / window.open
+
+Aucun `window.open`, `<a>`, `href`, `target`, `postMessage`, `document.write`, `insertAdjacentHTML`, `outerHTML`, `innerHTML`, `dangerouslySetInnerHTML`, `setAttribute`, `eval`, `new Function` dans le code de production.
+
+| Sink | Source | Verdict |
 |---|---|---|
-| T2 | Déplacer `OperationRecurrenteDetailDateFin` vers `shared/` et découper `OperationDetailPage` | 🟢 QALvin doit d'abord mettre à jour les `vi.mock` de chemins dans 3 tests |
-| T6 | Scinder `BudgetContext` en plusieurs contextes | Risque élevé ; tests de rendu (T19) en place |
-| T11 (adoption) — reste de T11 | T11 : infra livrée, adoption restante. Migrer les 7 composants (Budget, Recurrents, AnalysesFiltrePeriode, Infos, MainPage, ProfileInfos, CompteItem) vers `useFetch` (hors T20) | Les extservices passent un callback `setState` ; `useFetch` attend une `Promise<T>` |
-| T16 | Co-location des Props hors nouvelles interfaces (`Components.props.ts` reste centralisé) | Par lots |
-| T20 | Couverture des composants restants non testés | Au fil des refactos |
-| T12 | ADR 002 TanStack Query : statut `Proposée`, décision 👤 après adoption `useFetch` | Besoin cache/dedup à confirmer |
+| `globalThis.location.href = "/"` | Constante | OK |
+| `redirect_uri` OIDC | URL du navigateur | OK (validée par le fournisseur OIDC) |
+| `<img src="/img/banques/" + itemIcon>` (5 endroits) | `itemIcon` renvoyé par l'API | Risque faible (image, même origine) — non corrigé au lot 5 ; **corrigé au lot 6** (`getBanqueIconSrc`) |
+| `<Avatar src={profile.picture}>` | Profil OIDC | OK (image) |
+| URL des appels HTTP (`evaluateURL`) | Paramètres de chemin / requête | Corrigé : `encodeURIComponent` |
+| Jeton OIDC en `localStorage` | `Auth.service.ts` | Risque accepté en l'absence de sink XSS |
+| `logAuth` | Jeton Bearer + clé API | Tracés dans les logs si `VITE_CONFIG_DEBUG` actif — **conservé** (décision 👤 2026-10-27, risque accepté ; dev uniquement) |
+
+#### Preuves
+- Tests : 981 verts (95 fichiers, +30). Lint : 0 erreur. Build : OK. `tsc --noEmit` : 0 erreur dans `src/`.
+- Mutations de vérification : retrait de l'encodage et `defaultValue` à la place de `value` détectés. Le replacer-fonction est un mutant équivalent (`encodeURIComponent` encode déjà `$`).
+
+## Lot 6 (2026-10-27) — T1, T6, T20 et dette mineure, branche `claude/react-ui-architecture-lot6`
+
+Périmètre : solder le « Reste à faire » du plan (décision 👤 2026-10-27) : T1, T6, T20, `getLabelISOFromDate`, spinner `AnalysesFiltrePeriode`, `itemIcon`.
+
+### Journal des gates lot 6
+
+| Gate | Date | Décision | Détail |
+|---|---|---|---|
+| #1 | 2026-10-27 | GO 👤 (« On lance dans le prochain lot ») | Périmètre lot 6 validé |
+| #2 | 2026-10-27 | GO 👤 | DEVon : `useBudgetPageData`, migration des consumers, `Date.utils`, spinner, `Banque.utils` |
+| #3 | 2026-10-27 | GO 👤 | QALvin : 1121 tests verts (109 fichiers), couverture 97,67 % stmt |
+| #4 | 2026-10-27 | GO 👤 (PR #713 mergée) | DOCly : plan, index, CLAUDE.md, ARCHITECTURE.md, wiki (ConceptionIHM, Historique) mis à jour |
+
+### Résultats (lot 6)
+
+#### T1 — `useBudgetPageData`
+- Nouveau hook `Components/budgets/shared/useBudgetPageData.ts`, paramétré par `groupOperations` et `prepareBudget?` (références stables : fonction de module ou `useCallback`). Il porte le commun de `Budget.component.tsx` (166 l.) et `Recurrents.component.tsx` (102 l.) : fetch du budget (`useFetch`), reset du contexte sur `[selectedCompte, selectedDate]`, injection du budget chargé, `handleBudgetUpdate`, regroupement `useMemo`, `userDroits`.
+- `BudgetPage` / `RecurrentsPage` restent des wrappers (mêmes exports, props, ids DOM). Le groupe d'actions reste dans chaque wrapper (droits et callback de création différents).
+- **Bug latent corrigé** (trouvé par QALvin) : `useFetch` conserve l'ancien `data` pendant un rechargement ; un `prepareBudget` à référence instable réinjectait un budget périmé après le reset. Le budget chargé est désormais injecté **une seule fois par budget reçu** (ref sur le dernier budget injecté).
+
+#### T6 — consumers du contexte
+
+| Consumer | Décision |
+|---|---|
+| `OperationDetailPage`, `OperationDetailActionsSection`, `useOperationEditForm` | Migrés vers `useCurrentBudget()` |
+| `OperationDetailCategories` | Lit la prop `listeCategories` (plus de contexte) |
+| `Budget` | `useBudgetSelection()` + `useCurrentBudget()` |
+| `Recurrents` | Ne lit plus le contexte (via `useBudgetPageData`) |
+| `OperationDetailLibelle`, `OperationDetailCategoriesSection`, `OperationRecurrenteDetailPage` | **Restent sur l'agrégat** `useBudgetContext()` par choix : lisent les deux moitiés, migrer n'apporterait rien |
+
+#### Dette mineure
+- **`getLabelISOFromDate`** (`Utils/Date.utils.ts`) : `yyyy-mm-dd` en composantes **locales** (avant : `toISOString()` UTC → une date API `2026-03-01T00:00:00` s'affichait la veille en France). Risque connu et accepté : la saisie utilisateur est stockée en minuit UTC (`new Date(Date.parse("yyyy-mm-dd"))`, `OperationDetailPage.controller.ts`) et envoyée telle quelle à l'API ; ne PAS passer en minuit local (décalerait la date envoyée). L'affichage serait décalé d'un jour seulement dans un fuseau à l'ouest de l'UTC (hors usage).
+- **Spinner `AnalysesFiltrePeriode`** : masqué sans compte sélectionné.
+- **`itemIcon`** : nouveau `Utils/Banque.utils.ts` `getBanqueIconSrc` (nom de fichier `/^[\w.-]+$/` sans `..`, sinon `/img/icon.webp`), utilisé aux 5 endroits (`AnalysesTitre`, `OperationDetailIntercompte`, `CompteTitre`, `CompteItem`, `OperationItem.renderer`) : le point « `itemIcon` non assaini » de l'audit URL est corrigé.
+
+#### T20 — tests
+- ~150 tests ajoutés : `Main.tsx` (lazy / Suspense), renderers de statut, branche `isMobile`, filtres d'analyses, `DateRange`, `ExpandableDetailSection`, harnais `hooks/budgetContexts.testutils.tsx`, etc.
+- `vite.config.ts` : `testTimeout: 15000` (les tests d'intégration du formulaire d'opération dépassaient parfois 5 s sous charge / couverture).
+
+#### Preuves
+- Tests : 1121 verts (109 fichiers), 0 `expected fail`. Couverture : 97,67 % stmt / 88,69 % branches / 98,18 % lignes.
+- Mutations de vérification, toutes détectées : suppression du reset ; `..` accepté dans l'icône ; retour à `toISOString` (tests à fuseau forcé) ; spinner sans condition.
+- Suite complète : environ 4,5 min sur la machine de dev (`OperationDetailPage.integration` ~1 min à elle seule).
+
+## Dette restante (après lot 6) — voir aussi « Statut global » en tête de plan
+
+| Élément | Reste à faire | Prérequis / blocage |
+|---|---|---|
+| Couverture < 85 % | `ClientHTTP.service.ts` 82,9 % (lignes de debug), `Analyses.controller.ts` 83 %, `OperationRecurrenteDetailPage.controller.ts` 83,3 % | Hors périmètre lot 6 |
+| Fuseau UTC- | `getLabelISOFromDate` : affichage décalé d'un jour à l'ouest de l'UTC | Risque accepté (hors usage) ; à revoir si la saisie passe en minuit local |
+| Durée de la suite | ~4,5 min en local | À optimiser si gênant |
+| Wrappers de présentation | Composants sans test dédié, couverts par d'autres tests | Non traités |
+
+Historique des lignes soldées : T12 (non retenu), `logAuth` (conservé), vérification navigateur (OK 👤) — 2026-10-27 ; T2 (lot 3), sécurité `new Function` (lot 4a), T16 (lot 4b), déplacement du hook, date contrôlée, audit URL, suppression de `Components.props.ts` (lot 5) ; T1, T6, T20, `getLabelISOFromDate`, spinner, `itemIcon` (lot 6).
 
 ## Fichiers critiques
 - `src/main/Components/budgets/budget/Budget.component.tsx`
@@ -230,4 +511,4 @@ T2, T6 (scission), T11 (adoption), T16, T20, T12 (voir ci-dessous).
 
 ## ADR associé
 
-[`docs/adr/002-tanstack-query-data-fetching.md`](../../docs/adr/002-tanstack-query-data-fetching.md) (Proposée — décision T12 uniquement)
+[`docs/adr/002-tanstack-query-data-fetching.md`](../../docs/adr/002-tanstack-query-data-fetching.md) (Rejetée le 2026-10-27 — T12 non retenu)

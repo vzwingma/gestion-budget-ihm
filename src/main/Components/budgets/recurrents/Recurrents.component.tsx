@@ -1,20 +1,24 @@
-import React, { JSX, useCallback, useEffect, useMemo, useState } from "react";
+import React, { JSX, useCallback, useState } from "react";
 
 import { Grid } from "@mui/material";
 import BudgetMensuelModel from "../../../Models/budgets/BudgetMensuel.model.ts";
 import OperationModel from "../../../Models/budgets/Operation.model.ts";
-import { getPreferenceUtilisateur, reloadBudget } from "./../budget/Budget.extservices.ts";
 
 import { getOperationsRecurrentesGroupedByPeriodicity } from "./Recurrents.controller.ts";
-import { RecurrentsPageProps } from "../../Components.props.ts";
-import { useBudgetContext } from "../../../Models/contextProvider/BudgetContextProvider.tsx";
 import OperationsRecurrentesListe from "../operations/recurrentes/OperationsRecurrentesListe.component.tsx";
 import BudgetPageShell from "../shared/BudgetPageShell.component.tsx";
+import { useBudgetPageData } from "../shared/useBudgetPageData.ts";
 import OperationRecurrenteDetailPage from "../operations/recurrentes/details/OperationRecurrenteDetailPage.component.tsx";
 import { BudgetActionsButtonGroupComponent } from "../budget/actions/BudgetActionsButtonGroup.component.tsx";
-import { UTILISATEUR_DROITS } from "../../../Utils/AppBusinessEnums.constants.ts";
 import { debug } from "../../../Utils/Debug.utils.ts";
-import { getLabelFRFromDate } from "../../../Utils/Date.utils.ts";
+import { messageErreurHttp } from "../../../Services/CallAndNotify.service.ts";
+
+/** Regroupement des opérations récurrentes par périodicité (référence stable) */
+const groupOperationsByPeriodicity = (budget: BudgetMensuelModel) => getOperationsRecurrentesGroupedByPeriodicity(budget.listeOperations, budget.id);
+
+export interface RecurrentsPageProps {
+    onOpenMenu: () => void
+}
 
 
 /**
@@ -27,47 +31,25 @@ import { getLabelFRFromDate } from "../../../Utils/Date.utils.ts";
  * @component
  *
  * @description
- * Ce composant gère l'affichage et les interactions de la page Recurrents. Il charge les catégories et les préférences utilisateur au démarrage,
- * et met à jour le budget lorsque le compte ou la date sélectionnée change. Il permet également de filtrer les opérations, de sélectionner
- * une opération et de créer une nouvelle opération.
- *
- * @remarks
- * Ce composant utilise plusieurs hooks React pour gérer l'état et les effets de bord, ainsi que des composants Material-UI pour l'interface utilisateur.
+ * Wrapper mince : le chargement du budget, la réinitialisation du contexte (compte / date), le regroupement et les droits
+ * utilisateur sont portés par `useBudgetPageData` (commun avec `BudgetPage`) ; il ne reste ici que le filtre texte, la
+ * sélection d'une opération et les 2 colonnes (liste des récurrentes / détail).
  */
 export const RecurrentsPage: React.FC<RecurrentsPageProps> = ({ onOpenMenu }: RecurrentsPageProps): JSX.Element => {
 
     /** Etats pour la page Recurrents **/
-
-    const { currentBudget, setCurrentBudget, currentOperation, setCurrentOperation, selectedCompte, selectedDate } = useBudgetContext();
+    const {
+        selectedCompte, selectedDate, currentBudget, currentOperation, setCurrentOperation,
+        operationsGroupees: operationsRecurrentesGroupedByPeriodicity, userDroits, handleBudgetUpdate,
+        budgetError, refetchBudget
+    } = useBudgetPageData({ groupOperations: groupOperationsByPeriodicity });
 
     const [filterOperations, setFilterOperations] = useState<string | null>(null);
-    const [userDroits, setUserDroits] = useState<UTILISATEUR_DROITS[]>([]);
 
-
-
-    /** Callback de mise à jour du budget **/
-    const handleBudgetUpdate = useCallback((budget: BudgetMensuelModel) => {
-        setCurrentBudget(budget);
-        debug("Chargement du budget correctement effectué");
-    }, [setCurrentBudget]);
-
-    /** Regroupement des opérations récurrentes par périodicité, dérivé du budget courant **/
-    const operationsRecurrentesGroupedByPeriodicity = useMemo(
-        () => currentBudget == null ? {} : getOperationsRecurrentesGroupedByPeriodicity(currentBudget.listeOperations, currentBudget.id),
-        [currentBudget]
-    );
-
-    useEffect(() => {
-        getPreferenceUtilisateur(setUserDroits);
-    }, []);
-
-    /** Mise à jour du budget si changement de compte ou de date **/
-    useEffect(() => {
-        debug("[TRIGGER] Context selectedCompte :", selectedCompte?.id, "selectedDate :", getLabelFRFromDate(selectedDate));
-        setCurrentBudget(undefined);
-        reloadBudget(handleBudgetUpdate, selectedCompte, selectedDate);
-        setCurrentOperation(null);
-    }, [selectedCompte, selectedDate, handleBudgetUpdate, setCurrentOperation, setCurrentBudget]);
+    /** Message d'erreur du budget (IHM AP011 T2.1) : 503 distinct du message générique (404…) */
+    const budgetErrorMessage = budgetError === undefined || budgetError === null
+        ? undefined
+        : messageErreurHttp(budgetError, "Impossible de charger le budget");
 
     /**
      * Sélection d'une opération
@@ -86,6 +68,8 @@ export const RecurrentsPage: React.FC<RecurrentsPageProps> = ({ onOpenMenu }: Re
         <BudgetPageShell
             className="page-container recurrents-page-container"
             isLoading={currentBudget == null}
+            errorMessage={budgetErrorMessage}
+            onRetry={refetchBudget}
             onOpenMenu={onOpenMenu}
             filterOperations={filterOperations}
             onFilterChange={setFilterOperations}

@@ -1,8 +1,10 @@
 import {OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_CATEGORIES_OPERATION_ENUM} from "../AppBusinessEnums.constants.ts";
-import {Box, Tooltip} from "@mui/material";
+import {Box} from "@mui/material";
+import TapTooltip from "../../Components/shared/TapTooltip.component.tsx";
 import React, {JSX} from "react";
 import CompteBancaireModel from "../../Models/budgets/CompteBancaire.model.ts";
 import {INTERCOMPTE_LIBELLE_REGEX, operationIsIntercompteFromLibelle} from "../OperationData.utils.ts";
+import { getBanqueIconSrc } from "../Banque.utils.ts";
 
 /**
  * Couleur d'une opération selon son état
@@ -104,7 +106,7 @@ export function getOperationLibelle(operationLibelle: string, listeComptes: Comp
 /** Libellé & Couleur du background de l'attribut Mensualité
  * @param periodeKey : string enum période
  * */
-export function getTypeCategorieRenderer(typeCategorieKey : TYPES_CATEGORIES_OPERATION_ENUM) {
+export function getTypeCategorieRenderer(typeCategorieKey : TYPES_CATEGORIES_OPERATION_ENUM | null | undefined) {
     switch (typeCategorieKey) {
         case TYPES_CATEGORIES_OPERATION_ENUM.ESSENTIEL:
             return {value: typeCategorieKey, text: "Essentiel", color: "var(--color-type-essentiel-primary)"}
@@ -199,9 +201,9 @@ function getOperationIntercompteLibelleWithIconAndComment(compte: CompteBancaire
     const label = direction + " " + compte.libelle;
     // Vue détail : taille fixe ; liste : logo relatif à la ligne de texte (em), centré, sans agrandir la ligne
     const iconSize = maxVue ? 40 : "1.4em";
-    return <Tooltip title={"Transfert intercompte " + label}>
+    return <TapTooltip title={"Transfert intercompte " + label}>
             <Box component="span" sx={{display: "inline"}}>
-                <img src={"/img/banques/" + compte.itemIcon}
+                <img src={getBanqueIconSrc(compte.itemIcon)}
                     width={iconSize} height={iconSize}
                     alt={compte.libelle}
                     style={{marginRight: "5px", display: "inline", verticalAlign: "middle", objectFit: "contain",
@@ -210,7 +212,7 @@ function getOperationIntercompteLibelleWithIconAndComment(compte: CompteBancaire
                 {isLabelOperation ? getOperationLibelleWithComment(operationLibelleParts[3], isMobile) :
                     <span style={{fontSize: isMobile ? "small" : "medium"}}>{label}</span>}
             </Box>
-        </Tooltip>
+        </TapTooltip>
 }
 
 /**

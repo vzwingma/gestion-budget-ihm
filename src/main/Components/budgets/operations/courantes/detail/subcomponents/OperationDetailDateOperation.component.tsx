@@ -1,9 +1,9 @@
 import React, {JSX} from 'react'
 import {OPERATION_EDITION_FORM} from "../OperationDetailPage.constants.ts"
 import {TextField, Typography} from '@mui/material'
-import {OperationDetailDateProps} from '../../../../../Components.props.ts'
-import {useBudgetContext} from '../../../../../../Models/contextProvider/BudgetContextProvider.tsx'
+import { useCurrentBudget } from '../../../../../../hooks/useBudgetContext.ts'
 import {getLabelFRFromDate, getLabelISOFromDate} from '../../../../../../Utils/Date.utils.ts'
+import { OperationDetailDateProps } from "../../../shared/OperationDetailDate.props.ts";
 
 
 /**
@@ -16,12 +16,16 @@ import {getLabelFRFromDate, getLabelISOFromDate} from '../../../../../../Utils/D
  * @property {string | null} errorValeur - Le message d'erreur pour la valeur, ou null s'il n'y a pas d'erreur.
  * @property {(field: OPERATION_EDITION_FORM_IDS.LIBELLE, value: string) => void} fillOperationForm - Fonction pour remplir le formulaire de l'opération.
  */
-export const OperationDetailDate: React.FC<OperationDetailDateProps> = ({   formDateInEdition,
-                                                                            errorDateOperation,
-                                                                            fillOperationForm
-                                                                        }: OperationDetailDateProps): JSX.Element => {
+/** Props du champ : `dateEdition` = date du brouillon d'édition (champ contrôlé) ; `undefined` → date de l'opération du contexte */
+type OperationDetailDateOperationProps = OperationDetailDateProps & { dateEdition?: Date | null };
 
-    const { currentBudget, currentOperation } = useBudgetContext();
+export const OperationDetailDate: React.FC<OperationDetailDateOperationProps> = ({   formDateInEdition,
+                                                                            errorDateOperation,
+                                                                            fillOperationForm,
+                                                                            dateEdition
+                                                                        }: OperationDetailDateOperationProps): JSX.Element => {
+
+    const { currentBudget, currentOperation } = useCurrentBudget();
     const operation = currentOperation;
 
     if (!currentBudget || !operation) {
@@ -29,6 +33,7 @@ export const OperationDetailDate: React.FC<OperationDetailDateProps> = ({   form
     }
 
     const budgetActif = currentBudget.actif;
+    const dateSaisie = dateEdition === undefined ? operation.autresInfos.dateOperation : dateEdition;
 
     /**
  * Remplit le champ "dateOperation" de l'état à partir de la saisie de l'utilisateur
@@ -46,7 +51,7 @@ export const OperationDetailDate: React.FC<OperationDetailDateProps> = ({   form
         (formDateInEdition) ?
             <TextField
                 id={OPERATION_EDITION_FORM.DATE_OPERATION + OPERATION_EDITION_FORM.INPUT}
-                defaultValue={operation.autresInfos.dateOperation == null ? null : getLabelISOFromDate(operation.autresInfos.dateOperation)}
+                value={dateSaisie == null ? '' : getLabelISOFromDate(dateSaisie)}
                 variant={"standard"} type={"date"} fullWidth size={"small"}
                 error={errorDateOperation != null}
                 helperText={errorDateOperation}

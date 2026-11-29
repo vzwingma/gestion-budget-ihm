@@ -3,8 +3,14 @@ import {MenuItem, TextField, Typography} from "@mui/material"
 import {OPERATION_EDITION_FORM} from "../OperationDetailPage.constants.ts"
 import {getPeriodeRenderer} from '../../../../../../Utils/renderers/OperationItem.renderer.tsx'
 import {PERIODES_MENSUALITE_ENUM} from '../../../../../../Utils/AppBusinessEnums.constants.ts'
-import {OperationDetailMensualiteProps} from '../../../../../Components.props.ts'
-import {useBudgetContext} from '../../../../../../Models/contextProvider/BudgetContextProvider.tsx'
+import { useCurrentBudget } from '../../../../../../hooks/useBudgetContext.ts'
+
+export interface OperationDetailMensualiteProps {
+    formMensualiteInEdition: boolean
+    /** Période de l'opération en édition (sinon : celle de l'opération du contexte) */
+    periodeInEdition?: PERIODES_MENSUALITE_ENUM
+    fillOperationForm: (field: OPERATION_EDITION_FORM, value: string) => void
+}
 
 /**
  * Composant React pour afficher et éditer les détails d'une opération budgétaire.
@@ -17,10 +23,11 @@ import {useBudgetContext} from '../../../../../../Models/contextProvider/BudgetC
  * @returns {JSX.Element} Élément JSX représentant le composant.
  */
 export const OperationDetailMensualite: React.FC<OperationDetailMensualiteProps> = ({ formMensualiteInEdition,
+    periodeInEdition,
     fillOperationForm
 }: OperationDetailMensualiteProps): JSX.Element => {
 
-    const { currentBudget, currentOperation } = useBudgetContext();
+    const { currentBudget, currentOperation } = useCurrentBudget();
     const operation = currentOperation;
 
     if (!currentBudget || !operation) {
@@ -28,6 +35,7 @@ export const OperationDetailMensualite: React.FC<OperationDetailMensualiteProps>
     }
 
     const budgetActif = currentBudget.actif;
+    const periode = periodeInEdition ?? operation.mensualite.periode;
     /**
  * Remplit le champ "valeur" de l'état à partir de la saisie de l'utilisateur
  * @param {Event} e - L'événement de saisie
@@ -48,7 +56,7 @@ export const OperationDetailMensualite: React.FC<OperationDetailMensualiteProps>
             <TextField
                 id={OPERATION_EDITION_FORM.MENSUALITE + OPERATION_EDITION_FORM.INPUT}
                 required select fullWidth
-                value={operation.mensualite.periode}
+                value={periode}
                 placeholder={"Sélectionnez une période"}
                 onChange={fillPeriodeForm}
                 onFocus={() => activateValidationForm(false)}
@@ -65,8 +73,8 @@ export const OperationDetailMensualite: React.FC<OperationDetailMensualiteProps>
             
             <Typography id={OPERATION_EDITION_FORM.MENSUALITE} variant={"overline"}
                 className={budgetActif ? "editableField" : "editableField--disabled"}
-                style={{border: '1px solid ' + getPeriodeRenderer(operation.mensualite.periode).color, padding: '8px', paddingRight: '10px', borderRadius: '4px', color: getPeriodeRenderer(operation.mensualite.periode).color}}>
-                {getPeriodeRenderer(operation.mensualite.periode).text}
+                style={{border: '1px solid ' + getPeriodeRenderer(periode).color, padding: '8px', paddingRight: '10px', borderRadius: '4px', color: getPeriodeRenderer(periode).color}}>
+                {getPeriodeRenderer(periode).text}
             </Typography>
     )
 }
