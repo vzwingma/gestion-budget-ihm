@@ -58,6 +58,27 @@ Composant → useFetch(() => fetchX(...), [deps])
           → ClientHTTP.service.ts → µService
 ```
 
+### Contrat API des enums
+
+À la frontière HTTP, `ClientHTTP.service.ts` applique `normaliserOperationsApi` aux
+requêtes et réponses, y compris les objets et tableaux imbriqués, **sans mutation**.
+La fonction convertit les types legacy `"+"` → `CREDIT`, `"-"` → `DEPENSE`, ainsi que
+les anciens libellés d'états, périodes et statuts vers leurs noms symboliques.
+Les valeurs inconnues de ces enums sont rejetées explicitement, sans repli silencieux.
+Les dates restent inchangées.
+
+Les valeurs échangées sont par exemple `etat: "REALISEE"`, `periode: "PONCTUELLE"`,
+`statuts: ["EN_RETARD"]`, `typeOperation: "CREDIT"` ou `"DEPENSE"`, jamais les
+libellés de `toString()`. Le backend accepte encore les signes en entrée mais écrit
+toujours les noms. Le contrat serveur est décrit dans `docs/ARCHITECTURE.md`,
+section « Contrat API des enums », du dépôt `gestion-budget-serverless`.
+
+**Déploiement coordonné recommandé : serveur corrigé, puis IHM corrigée.**
+La nouvelle IHM envoie les noms symboliques, non acceptés par l'ancien backend Jackson 3 :
+sa compatibilité avec cet ancien serveur n'est pas assurée.
+Suivi : gestion-budget-ihm#782 et gestion-budget-serverless#245.
+Le timeout MongoDB, indépendant, reste non résolu par ce correctif ; ce n'est pas un correctif réseau.
+
 ### Édition d'une opération
 
 L'état d'édition est **immuable** : l'opération du contexte (`currentOperation`) n'est jamais mutée pendant l'édition.
