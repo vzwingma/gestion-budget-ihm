@@ -109,6 +109,28 @@ function logAuth(): void {
     }
 }
 
+async function gererErreurReponse(res: Response, uuid: string, token: string | null): Promise<never> {
+    const trace = "[WS-" + uuid + "] < [" + res.status + (res.statusText !== null && res.statusText !== "" ? " - " + res.statusText : "") + "]";
+    if (res.status === 401 || res.status === 403) {
+        console.warn(trace);
+        // Déconnexion seulement si la requête portait un jeton (sinon : visiteur anonyme) et si ce jeton n'a pas été
+        // renouvelé entre l'envoi et la réponse (sinon : 401 dû à l'ancien jeton, la session est valide)
+        if (token && getOAuthToken() === token) {
+            declencherDeconnexion();
+        }
+        throw new HttpError(res.status, res.statusText);
+    }
+
+    console.error(trace);
+    let corps: string | undefined;
+    try {
+        corps = await res.text();
+    } catch {
+        corps = undefined;
+    }
+    throw new HttpError(res.status, res.statusText, corps);
+}
+
 /**
  * Appel HTTP vers le backend
  * @param httpMethod méthode HTTP
@@ -170,23 +192,5 @@ export async function call(httpMethod: string, uri: string, path: string, params
         }
     }
 
-    const trace = "[WS-" + uuid + "] < [" + res.status + (res.statusText !== null && res.statusText !== "" ? " - " + res.statusText : "") + "]";
-    if (res.status === 401 || res.status === 403) {
-        console.warn(trace);
-        // Déconnexion seulement si la requête portait un jeton (sinon : visiteur anonyme) et si ce jeton n'a pas été
-        // renouvelé entre l'envoi et la réponse (sinon : 401 dû à l'ancien jeton, la session est valide)
-        if (token && getOAuthToken() === token) {
-            declencherDeconnexion();
-        }
-        throw new HttpError(res.status, res.statusText);
-    }
-
-    console.error(trace);
-    let corps: string | undefined;
-    try {
-        corps = await res.text();
-    } catch {
-        corps = undefined;
-    }
-    throw new HttpError(res.status, res.statusText, corps);
+    return gererErreurReponse(res, uuid, token);
 }
