@@ -85,4 +85,21 @@ describe("récupération d'un virement", () => {
         expect(action).not.toHaveBeenCalled();
         vi.restoreAllMocks();
     });
+
+    test("Web Locks indisponible : aucun virement n'est envoyé", async () => {
+        vi.stubGlobal("navigator", {});
+        const action = vi.fn();
+        await expect(lancerVirementProtege("source_2026_11", "cible", action)).rejects.toThrow("protection des virements est indisponible");
+        expect(action).not.toHaveBeenCalled();
+    });
+
+    test("un budget cible d'une autre période ne permet pas l'examen", async () => {
+        await expect(lancerVirementProtege("source_2026_11", "cible", () => Promise.reject(new Error("conflit")))).rejects.toThrow();
+        const etat = lireVirementIncertain()!;
+        vi.mocked(call).mockImplementation((_methode, _uri, _path, params) => Promise.resolve({
+            id: params?.[0] === "source" ? "source_2026_11" : "cible_2026_10", listeOperations: []
+        }));
+        await expect(rechargerVirement(etat)).rejects.toThrow("ne correspond pas");
+        expect(lireVirementIncertain()).toEqual(etat);
+    });
 });

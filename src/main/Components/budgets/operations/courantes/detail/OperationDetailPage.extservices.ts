@@ -10,6 +10,7 @@ import LibelleCategorieOperationModel from "../../../../../Models/budgets/Libell
 import { debug } from "../../../../../Utils/Debug.utils.ts";
 import { signalerConflitBudget } from "../../../../../Services/BudgetConflict.service.ts";
 import { lancerVirementProtege } from "../../../../../Services/TransferRecovery.service.ts";
+import { classifierConflitBudget, ProtectionVirementError } from "../../../../../Services/HttpError.ts";
 
 
 /**
@@ -53,12 +54,14 @@ export function saveOperation(operation: OperationModel, budget: BudgetMensuelMo
 /**
  * Messages métier du virement intercompte par code HTTP (IHM AP011 T2.3, décision 👤 Gate #0) :
  * 406 compte destinataire clos, 400 même compte, 404 compte destinataire introuvable.
- * 503 (erreur Mongo) reste le message technique centralisé (ADR 008).
+ * Les erreurs serveur rappellent qu'un virement peut être partiellement enregistré.
  */
 const MESSAGES_INTERCOMPTE: MessagesParStatut = {
     406: "Le compte destinataire est clos",
     400: "Virement vers le même compte impossible",
-    404: "Compte destinataire introuvable"
+    404: "Compte destinataire introuvable",
+    500: "Erreur interne du serveur. Le virement peut être partiellement enregistré : vérifiez les deux budgets",
+    503: "Service momentanément indisponible. Le virement peut être partiellement enregistré : vérifiez les deux budgets"
 };
 
 /**
@@ -83,6 +86,9 @@ export function saveOperationIntercompte(operation: OperationModel, budget: Budg
             [budget.id, idCompteCible],
             operation)).catch((e) => {
                 signalerConflitBudget(e, budget.id);
+                if (classifierConflitBudget(e) === "concurrent") {
+                    throw new ProtectionVirementError("Le budget a été modifié par ailleurs. Le virement peut être partiellement enregistré : rechargez et vérifiez les deux budgets", { cause: e });
+                }
                 throw e;
             }),
         (budgetUpdated: BudgetMensuelModel) => {

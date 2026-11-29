@@ -2,7 +2,7 @@
 
 **Document :** `.claude/plans/013_gestion-conflits-budget.plan.md`
 **Date de création :** 2026-11-29
-**Statut :** 🔄 En cours — phase 1
+**Statut :** 🔄 En cours — livrables réalisés, gates #2 à #4 en attente
 **Objectif prioritaire :** HIGH
 **Issue :** [gestion-budget-ihm #776](https://github.com/vzwingma/gestion-budget-ihm/issues/776)
 **ADR associé :** [ADR 008 — Gestion des erreurs HTTP et de la session](../../docs/adr/008-gestion-erreurs-http-et-session.md), acceptée. Extension des mécanismes existants ; si la conception impose une nouvelle décision structurante, soumettre un ADR avant sa mise en œuvre.
@@ -27,7 +27,7 @@ Adapter l'IHM au verrou optimiste backend et au 503 d'authentification, sans rel
 
 ---
 
-## Phase 1 — Implémentation — ⏳ Planifié
+## Phase 1 — Implémentation — réalisée, Gate #2 en attente
 
 **Agent :** 🔵 DEVon. **Prérequis :** Gate #1 GO. Respecter les fonctionnalités existantes et ne pas modifier le backend.
 
@@ -64,7 +64,7 @@ Adapter l'IHM au verrou optimiste backend et au 503 d'authentification, sans rel
 
 ---
 
-## Phase 2 — Tests et non-régression — ⏳ Planifié
+## Phase 2 — Tests et non-régression — réalisés, Gate #3 en attente
 
 **Agent :** 🟢 QALvin. **Prérequis :** Gate #2 GO.
 
@@ -94,7 +94,7 @@ Adapter l'IHM au verrou optimiste backend et au 503 d'authentification, sans rel
 
 ---
 
-## Phase 3 — Documentation et clôture — ⏳ Planifié
+## Phase 3 — Documentation — réalisée, Gate #4 en attente
 
 **Agent :** 🟣 DOCly. **Prérequis :** Gate #3 GO.
 
@@ -157,3 +157,7 @@ Au sein de la phase 1, T1.2 et T1.3 dépendent du contrat T1.1 ; T1.4 suit leur 
 | #4 | — | Documentation et clôture | ⏳ En attente | Liens, rapports et statuts |
 
 **Reprise phase 1 (2026-11-29) :** DEVon n'a modifié aucun fichier, faute initialement de contrat backend et d'accès aux commandes. Les détails du contrat ont depuis été vérifiés ci-dessus ; les commandes restent exécutables via l'agent de commandes.
+
+**Exécution et preuves (2026-11-29) :** à la demande explicite de poursuivre jusqu'au livrable complet, code, tests et documentation ont été réalisés avant les gates #2 à #4, qui restent non validés. `npm run typecheck`, `npm run lint` (0 erreur, 491 avertissements) et `npm run build` passent ; `npx vitest run` : 1 284 tests verts ; après ajout de cas limites, 78 tests ciblés verts. `npm run test:coverage` : 97,3 % instructions et 97,98 % lignes globalement ; parmi les fichiers modifiés, `VirementRecovery.component.tsx` atteint 80,85 % instructions et 84,09 % lignes (60,71 % branches), `TransferRecovery.service.ts` 84,48 % instructions et 86 % lignes. La mutation temporaire de la garde de virement fait échouer le test de protection ; garde restaurée, test vert. Revue automatique : signalement du 409 clôture/réouverture corrigé et testé. Build : avertissement de chunk supérieur à 500 kB. Aucun essai en navigateur réel réalisé ; Web Locks et stockage sont nécessaires aux virements.
+
+**Complément de validation :** les messages de virement sur 409 concurrent, 500 et 503 ont été adaptés pour signaler le risque d'écriture partielle sans encourager une relance immédiate. Typecheck, lint et build repassés ; 96 tests ciblés verts.

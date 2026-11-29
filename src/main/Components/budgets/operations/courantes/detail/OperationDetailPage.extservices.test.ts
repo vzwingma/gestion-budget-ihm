@@ -81,7 +81,8 @@ describe('OperationDetailPage.extservices', () => {
         [406, 'Le compte destinataire est clos'],
         [400, 'Virement vers le même compte impossible'],
         [404, 'Compte destinataire introuvable'],
-        [503, 'Service momentanément indisponible, réessayez']
+        [500, 'Erreur interne du serveur. Le virement peut être partiellement enregistré : vérifiez les deux budgets'],
+        [503, 'Service momentanément indisponible. Le virement peut être partiellement enregistré : vérifiez les deux budgets']
     ])('virement intercompte en erreur %i : message dédié "%s" (IHM AP011 T2.3)', async (status, messageAttendu) => {
         const onOperationUpdate = vi.fn();
         (call as Mock).mockRejectedValue(new HttpError(status, 'ko'));
@@ -91,6 +92,22 @@ describe('OperationDetailPage.extservices', () => {
 
         expect(toast.error).toHaveBeenCalledWith(messageAttendu, undefined);
         expect(onOperationUpdate).not.toHaveBeenCalled();
+    });
+
+    test('conflit de virement : avertit du risque partiel sans encourager une relance', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        const onOperationUpdate = vi.fn();
+        (call as Mock).mockRejectedValue(new HttpError(409, '', 'Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer.'));
+        saveOperationIntercompte({id: 'op-1'} as any, {id: 'virement-conflit', actif: true} as any, 'compte-cible', onOperationUpdate);
+        await flushPromises();
+        expect(toast.error).toHaveBeenCalledWith(
+            'Le budget a été modifié par ailleurs. Le virement peut être partiellement enregistré : rechargez et vérifiez les deux budgets',
+            undefined
+        );
+        expect(budgetEnConflit('virement-conflit')).toBe(true);
+        expect(call).toHaveBeenCalledTimes(1);
+        expect(onOperationUpdate).not.toHaveBeenCalled();
+        vi.restoreAllMocks();
     });
 
     test('charge, trie et déduplique les libellés d opérations', async () => {

@@ -74,4 +74,25 @@ describe("récupération du virement", () => {
         await waitForElementToBeRemoved(() => screen.queryByRole("dialog"));
         expect(lireVirementIncertain()?.id).toBe("nouveau");
     });
+
+    test("l'échec de confirmation conserve le blocage", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => {});
+        const onBudgetsExamines = vi.fn();
+        render(<VirementRecovery onBudgetsExamines={onBudgetsExamines} />);
+        await userEvent.click(screen.getByRole("button", {name: "Recharger les budgets"}));
+        const confirmer = await screen.findByRole("button", {name: "J'ai examiné les deux budgets"});
+        vi.spyOn(Storage.prototype, "removeItem").mockImplementation(() => { throw new Error("storage"); });
+        await userEvent.click(confirmer);
+        expect(await screen.findByText(/vérification n'a pas pu être confirmée/)).toBeInTheDocument();
+        expect(lireVirementIncertain()).toEqual(etat);
+        expect(onBudgetsExamines).not.toHaveBeenCalled();
+    });
+
+    test("un état de stockage illisible est signalé sans autoriser de confirmation", () => {
+        vi.spyOn(console, "error").mockImplementation(() => {});
+        localStorage.setItem("budget-virement-incertain", "invalide");
+        render(<VirementRecovery />);
+        expect(screen.getByText(/Protection des virements indisponible/)).toBeInTheDocument();
+        expect(screen.queryByRole("button", {name: "J'ai examiné les deux budgets"})).not.toBeInTheDocument();
+    });
 });
