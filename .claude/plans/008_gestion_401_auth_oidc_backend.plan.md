@@ -1,7 +1,9 @@
 # Plan d'Action 008 — IHM : session (401) et socle des erreurs HTTP
 
 **Date création :** 2026-10-25 · **Mise à jour :** 2026-11-04 (Gate #0 GO, cadrage ARCos)
-**Statut :** 🔵 En cours — Gate #1 GO (2026-11-04), Phase 1 DEVon lancée
+**Statut :** ⛔ Obsolète (doublon, remplacé par le plan 010)
+> ⚠️ **Obsolète — doublon d'avant renumérotation (audit du suivi des plans, 2026-12-01).** Ce fichier est une copie périmée du plan [`010_gestion_401_auth_oidc_backend.plan.md`](./010_gestion_401_auth_oidc_backend.plan.md), renuméroté le 2026-11-15 (collision avec `008_versioning_ihm_ci`) et réintroduite par le commit 42ac8a1 (PR #775, 2026-11-29). **Ne pas suivre** : la référence est le plan 010. Suppression du fichier : décision et action du 👤 (aucun agent ne supprime).
+
 **Porteur :** ⚫ MAINa
 **Origine :** plan serverless `004_revue_architecture_backend` (ex-T0.7) et plan serverless `005_info_endpoint_public`
 **ADR :** [`docs/adr/008-gestion-erreurs-http-et-session.md`](../../docs/adr/008-gestion-erreurs-http-et-session.md) (`Acceptée`)

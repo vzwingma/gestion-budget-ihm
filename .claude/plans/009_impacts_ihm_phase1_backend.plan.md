@@ -1,7 +1,9 @@
 # Plan d'Action 009 — IHM : impacts des changements de comportement du backend (plan serverless 004, Phase 1)
 
 **Date création :** 2026-10-29 · **Mise à jour :** 2026-11-04 (Gate #0 GO, cadrage ARCos)
-**Statut :** ⏳ Planifié — Gate #0 GO ; **démarre après le merge du plan 008** (dépend du socle `HttpError`)
+**Statut :** ⛔ Obsolète (doublon, remplacé par le plan 011)
+> ⚠️ **Obsolète — doublon d'avant renumérotation (audit du suivi des plans, 2026-12-01).** Ce fichier est une copie périmée du plan [`011_impacts_ihm_phase1_backend.plan.md`](./011_impacts_ihm_phase1_backend.plan.md), renuméroté le 2026-11-15 (collision avec `008_versioning_ihm_ci`) et réintroduite par le commit 42ac8a1 (PR #775, 2026-11-29). **Ne pas suivre** : la référence est le plan 011. Suppression du fichier : décision et action du 👤 (aucun agent ne supprime).
+
 **Porteur :** ⚫ MAINa
 **Origine :** plan serverless `004_revue_architecture_backend`, tâche T1.5. Décisions 👤 aux Gates #1 et #2 de la Phase 1 (2026-10-26 / 2026-10-29) et au Gate #0 IHM (2026-11-04).
 **Branche (proposée) :** `feat/ihm-009-impacts-backend` depuis `origin/master`, **après le merge du plan 008**
