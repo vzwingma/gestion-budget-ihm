@@ -117,6 +117,22 @@ Adapter l'IHM au verrou optimiste backend et au 503 d'authentification, sans rel
 
 ---
 
+## Tâche C1 — Message dédié au 503 d'authentification (ajout 2026-12-01, plan serverless 008)
+
+Origine : cadrage MAINa groupé du 2026-12-01 (Gate #1 GO 👤). Le backend renvoie sur indisponibilité OIDC un **503 `text/plain`** au corps exact « Service d'authentification momentanément indisponible » (`OidcIndisponibleFailureHandler.MESSAGE_INDISPONIBLE`, serverless). L'IHM l'affiche aujourd'hui avec le message générique du 503 (`CallAndNotify.service.ts` l. 11). Le reste (409 concurrent / collision, pas de retry automatique, virement incertain, pas de déconnexion sur 503, 401/403 inchangés) est déjà couvert par T1.1 à T1.3.
+
+### TC1.1 — Reconnaître le 503 d'authentification (DEVon)
+- **Fichiers :** `src/main/Services/HttpError.ts` (classification, sur le modèle de `classifierConflitBudget`) et `src/main/Services/CallAndNotify.service.ts` (`messageErreurHttp`).
+- **Implémenter :** 503 dont le corps (après `trim`) vaut exactement le texte du backend → message « Service d'authentification momentanément indisponible, réessayez plus tard » ; tout autre 503 → message générique inchangé. Pas de déconnexion, pas de retry, pas d'exposition du corps brut hors cette comparaison. 401/403 inchangés.
+- **Acceptation :** `npm run typecheck`, `npm run lint`, `npm run build` verts.
+
+### TC1.2 — Tests (QALvin)
+- 503 corps exact → message dédié ; 503 corps exact avec espaces / retour ligne → message dédié ; 503 autre corps ou vide → générique ; 503 sans déconnexion ; 401/403 inchangés ; 409 inchangés.
+- **Preuve de régression :** retrait temporaire de la classification → test rouge, restauré ensuite.
+- **Acceptation :** `npx vitest run` des fichiers concernés vert ; couverture des fichiers touchés ≥ 80 %.
+
+Gates : les Gates #2 à #4 du plan 013 sont tenus par le 👤 ; MAINa consigne ici les preuves de C1.
+
 ## Résumé par agent et dépendances
 
 | Agent | Tâches | Livrable |
