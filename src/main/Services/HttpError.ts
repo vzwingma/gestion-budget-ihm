@@ -43,6 +43,17 @@ export class ProtectionVirementError extends Error {
     }
 }
 
+/** Corps 503 émis par le backend (`OidcIndisponibleFailureHandler.MESSAGE_INDISPONIBLE`) quand le fournisseur OIDC est injoignable. */
+const CORPS_503_AUTHENTIFICATION_INDISPONIBLE = "Service d'authentification momentanément indisponible";
+
+/**
+ * 503 dû à l'indisponibilité du service d'authentification (corps identique, après `trim`, au texte du backend).
+ * Le corps n'est jamais affiché : il sert uniquement à cette comparaison.
+ */
+export function isAuthentificationIndisponible(e: unknown): boolean {
+    return e instanceof HttpError && e.status === 503 && e.body?.trim() === CORPS_503_AUTHENTIFICATION_INDISPONIBLE;
+}
+
 /** Le backend ne fournit pas encore de code métier distinct pour les deux réponses 409. */
 export function classifierConflitBudget(e: unknown): ConflitBudget | undefined {
     if (!(e instanceof HttpError) || e.status !== 409) return undefined;

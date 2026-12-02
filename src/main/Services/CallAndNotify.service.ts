@@ -1,6 +1,6 @@
 import { toast } from "react-toastify";
 import type { ToastOptions } from "react-toastify";
-import { classifierConflitBudget, HttpError, ProtectionVirementError } from "./HttpError.ts";
+import { classifierConflitBudget, HttpError, isAuthentificationIndisponible, ProtectionVirementError } from "./HttpError.ts";
 
 /** Messages par code HTTP, prioritaires sur les messages techniques (ex: codes métier d'un appel précis) **/
 export type MessagesParStatut = Partial<Record<number, string>>;
@@ -11,6 +11,7 @@ const MESSAGES_TECHNIQUES: Readonly<Record<number, string>> = {
     503: "Service momentanément indisponible, réessayez"
 };
 const MESSAGE_ERREUR_RESEAU = "Serveur injoignable, vérifiez votre connexion";
+const MESSAGE_AUTHENTIFICATION_INDISPONIBLE = "Service d'authentification momentanément indisponible";
 
 /**
  * Message utilisateur pour une erreur HTTP, par priorité : message par statut de l'appelant,
@@ -24,9 +25,11 @@ export function messageErreurHttp(e: unknown, errorMessage: string, messagesParS
         if (conflit === "concurrent") return "Le budget a été modifié par ailleurs, rechargez puis réessayez";
         if (conflit === "collision") return "L'identifiant de l'opération existe déjà sur le compte destinataire";
         if (conflit === "inconnu") return "Conflit lors de l'opération : rechargez le budget avant de continuer";
-        return e.status === undefined
-            ? MESSAGE_ERREUR_RESEAU
-            : (messagesParStatut?.[e.status] ?? MESSAGES_TECHNIQUES[e.status] ?? errorMessage);
+        if (e.status === undefined) return MESSAGE_ERREUR_RESEAU;
+        const messageAppelant = messagesParStatut?.[e.status];
+        if (messageAppelant !== undefined) return messageAppelant;
+        if (isAuthentificationIndisponible(e)) return MESSAGE_AUTHENTIFICATION_INDISPONIBLE;
+        return MESSAGES_TECHNIQUES[e.status] ?? errorMessage;
     }
     return errorMessage;
 }
