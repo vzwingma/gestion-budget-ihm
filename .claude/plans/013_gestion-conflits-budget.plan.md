@@ -123,7 +123,7 @@ Origine : cadrage MAINa groupé du 2026-12-01 (Gate #1 GO 👤). Le backend renv
 
 ### TC1.1 — Reconnaître le 503 d'authentification (DEVon)
 - **Fichiers :** `src/main/Services/HttpError.ts` (classification, sur le modèle de `classifierConflitBudget`) et `src/main/Services/CallAndNotify.service.ts` (`messageErreurHttp`).
-- **Implémenter :** 503 dont le corps (après `trim`) vaut exactement le texte du backend → message « Service d'authentification momentanément indisponible, réessayez plus tard » ; tout autre 503 → message générique inchangé. Pas de déconnexion, pas de retry, pas d'exposition du corps brut hors cette comparaison. 401/403 inchangés.
+- **Implémenter :** 503 dont le corps (après `trim`) vaut exactement le texte du backend → message validé par le 👤 « Service d'authentification momentanément indisponible » ; tout autre 503 → message générique inchangé. Pas de déconnexion, pas de retry, pas d'exposition du corps brut hors cette comparaison. 401/403 inchangés.
 - **Acceptation :** `npm run typecheck`, `npm run lint`, `npm run build` verts.
 
 ### TC1.2 — Tests (QALvin)
