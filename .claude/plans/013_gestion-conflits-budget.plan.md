@@ -133,6 +133,16 @@ Origine : cadrage MAINa groupé du 2026-12-01 (Gate #1 GO 👤). Le backend renv
 
 Gates : les Gates #2 à #4 du plan 013 sont tenus par le 👤 ; MAINa consigne ici les preuves de C1.
 
+### Preuves C1 (consignées par MAINa, 2026-12-03) — branche `fix/ihm-013-message-503-auth`
+
+| Élément | Commit | Preuve |
+|---|---|---|
+| TC1.1 code | b32edf0 | `isAuthentificationIndisponible` (`HttpError.ts`), `MESSAGE_AUTHENTIFICATION_INDISPONIBLE` (`CallAndNotify.service.ts`). Ordre : `ProtectionVirementError`, 409, réseau, `messagesParStatut`, 503 auth, messages techniques, défaut. Lint : 0 erreur (493 warnings préexistants). |
+| TC1.2 tests | 79e259c | 31 fichiers / 535 tests verts. Couverture `CallAndNotify.service.ts` 97,14 % stmts / 100 % lignes ; `HttpError.ts` 90 % stmts / 100 % branches. Régression : classification retirée → 3 tests rouges, restaurée (sha256 identique). Rapport : `013_reports/C1_TESTS_REPORT.md`. |
+| Doc | 653f6ef | `docs/ARCHITECTURE.md` (message dédié + priorité) ; note datée dans ADR 008 (statut inchangé). |
+
+Réserves : `npm run typecheck` → 3 erreurs TS2428 dans `node_modules` (types jest-dom / vitest), liées à un `node_modules` désynchronisé du `package-lock` (Node local 26.12.1 vs `.nvmrc` 26.14.0) ; `npm ci` non lancé (supprime `node_modules`) → CI fait foi. `npm run build` non relancé pour C1. Le message 503 du virement (`messagesParStatut`) prime sur le 503 d'authentification (choix assumé). Docstrings de `CallAndNotify.service.ts` ne citent pas encore le 503 d'authentification (mineur).
+
 ## Résumé par agent et dépendances
 
 | Agent | Tâches | Livrable |
