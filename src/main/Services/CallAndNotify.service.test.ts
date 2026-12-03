@@ -1,7 +1,7 @@
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { toast } from 'react-toastify';
 import { callAndNotify, callWithNotify, messageErreurHttp, notifierErreur } from './CallAndNotify.service.ts';
-import { HttpError, isSessionInvalide } from './HttpError.ts';
+import { HttpError, isAuthentificationIndisponible, isSessionInvalide } from './HttpError.ts';
 
 vi.mock('react-toastify', () => ({ toast: { error: vi.fn() } }));
 
@@ -184,6 +184,114 @@ describe('messageErreurHttp (IHM AP011 T2.1 : réutilisé hors toast, ex. écran
 
     test('erreur non HttpError : message de l\'appelant tel quel', () => {
         expect(messageErreurHttp(new Error('x'), 'Impossible de charger le budget')).toBe('Impossible de charger le budget');
+    });
+});
+
+const CORPS_503_AUTH = "Service d'authentification momentanément indisponible";
+const MESSAGE_503_AUTH = "Service d'authentification momentanément indisponible";
+
+describe('isAuthentificationIndisponible (IHM AP013 C1)', () => {
+
+    test('503 avec le corps exact : vrai', () => {
+        expect(isAuthentificationIndisponible(new HttpError(503, 'Service Unavailable', CORPS_503_AUTH))).toBe(true);
+    });
+
+    test.each([
+        ['espaces', `  ${CORPS_503_AUTH}  `],
+        ['retour ligne', `\n${CORPS_503_AUTH}\r\n`]
+    ])('503 avec le corps exact entouré de %s : vrai (trim)', (_nom, corps) => {
+        expect(isAuthentificationIndisponible(new HttpError(503, '', corps))).toBe(true);
+    });
+
+    test.each([
+        ['autre corps', 'Service indisponible'],
+        ['corps tronqué', "Service d'authentification"],
+        ['casse différente', CORPS_503_AUTH.toUpperCase()],
+        ['corps vide', ''],
+        ['corps undefined', undefined]
+    ])('503 avec %s : faux', (_nom, corps) => {
+        expect(isAuthentificationIndisponible(new HttpError(503, '', corps))).toBe(false);
+    });
+
+    test.each([500, 401, 403, 502, undefined])('statut %s avec le corps exact : faux', (status) => {
+        expect(isAuthentificationIndisponible(new HttpError(status, '', CORPS_503_AUTH))).toBe(false);
+    });
+
+    test('erreur non HttpError : faux', () => {
+        expect(isAuthentificationIndisponible(new Error(CORPS_503_AUTH))).toBe(false);
+        expect(isAuthentificationIndisponible({ status: 503, body: CORPS_503_AUTH })).toBe(false);
+        expect(isAuthentificationIndisponible(null)).toBe(false);
+        expect(isAuthentificationIndisponible(undefined)).toBe(false);
+    });
+});
+
+describe('503 authentification indisponible : messageErreurHttp / notifierErreur (IHM AP013 C1)', () => {
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
+    test('messageErreurHttp : 503 auth (avec espaces) → message dédié', () => {
+        expect(messageErreurHttp(new HttpError(503, '', CORPS_503_AUTH), 'Erreur X')).toBe(MESSAGE_503_AUTH);
+        expect(messageErreurHttp(new HttpError(503, '', ` ${CORPS_503_AUTH}\n`), 'Erreur X')).toBe(MESSAGE_503_AUTH);
+    });
+
+    test.each([
+        ['autre corps', 'Service indisponible'],
+        ['corps vide', ''],
+        ['sans corps', undefined]
+    ])('messageErreurHttp : 503 %s → message générique existant', (_nom, corps) => {
+        expect(messageErreurHttp(new HttpError(503, '', corps), 'Erreur X'))
+            .toBe('Service momentanément indisponible, réessayez');
+    });
+
+    test('messageErreurHttp : messagesParStatut[503] de l\'appelant prioritaire (cas virement)', () => {
+        expect(messageErreurHttp(new HttpError(503, '', CORPS_503_AUTH), 'Erreur X', {503: 'Message virement 503'}))
+            .toBe('Message virement 503');
+    });
+
+    test('messageErreurHttp : 409 concurrent / collision inchangés même avec le corps 503 auth', () => {
+        expect(messageErreurHttp(new HttpError(409, '', 'Modification concurrente : le budget a été modifié par une autre requête. Veuillez réessayer.'), 'Erreur X'))
+            .toBe('Le budget a été modifié par ailleurs, rechargez puis réessayez');
+        expect(messageErreurHttp(new HttpError(409, '', "Virement interne impossible : l'id d'opération 1 existe déjà sur le compte de destination"), 'Erreur X'))
+            .toBe("L'identifiant de l'opération existe déjà sur le compte destinataire");
+        expect(messageErreurHttp(new HttpError(409, '', CORPS_503_AUTH), 'Erreur X'))
+            .toBe("Conflit lors de l'opération : rechargez le budget avant de continuer");
+    });
+
+    test('messageErreurHttp : erreur réseau inchangée', () => {
+        expect(messageErreurHttp(new HttpError(undefined, '', CORPS_503_AUTH, {cause: new Error('fetch failed')}), 'Erreur X'))
+            .toBe('Serveur injoignable, vérifiez votre connexion');
+    });
+
+    test('notifierErreur : 503 auth → toast avec le message dédié, corps brut non exposé', () => {
+        const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+        const options = { autoClose: false as const };
+
+        notifierErreur(new HttpError(503, 'Service Unavailable', CORPS_503_AUTH), 'Erreur X', options);
+
+        expect(toast.error).toHaveBeenCalledTimes(1);
+        expect(toast.error).toHaveBeenCalledWith(MESSAGE_503_AUTH, options);
+        expect(spy).toHaveBeenCalled();
+        spy.mockRestore();
+    });
+
+    test('notifierErreur : 503 auth sans messagesParStatut → pas de déconnexion (aucune erreur de session)', () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        const e = new HttpError(503, '', CORPS_503_AUTH);
+
+        expect(isSessionInvalide(e)).toBe(false);
+        expect(() => notifierErreur(e, 'Erreur X')).not.toThrow();
+        expect(toast.error).toHaveBeenCalledWith(MESSAGE_503_AUTH, undefined);
+    });
+
+    test.each([401, 403])('notifierErreur : %i inchangé, même avec le corps 503 auth (aucun toast)', (status) => {
+        const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+        notifierErreur(new HttpError(status, '', CORPS_503_AUTH), 'Erreur X');
+
+        expect(toast.error).not.toHaveBeenCalled();
+        spy.mockRestore();
     });
 });
 
