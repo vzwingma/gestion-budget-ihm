@@ -10,7 +10,7 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 
 | # | Plan | Statut | Emplacement |
 |---|---|---|---|
-| 013 | Conflits de budget et 503 d'authentification (issue #776) | 🔄 En cours — livrables réalisés, validations en attente | [`013_gestion-conflits-budget.plan.md`](./013_gestion-conflits-budget.plan.md) |
+| 013 | Conflits de budget et 503 d'authentification (issue #776) | 🔄 Gates #2 à #4 GO 👤 (2026-12-03) — clôture suspendue (rapports de phase T1.4 et T3.2 absents) | [`013_gestion-conflits-budget.plan.md`](./013_gestion-conflits-budget.plan.md) |
 
 ---
 
