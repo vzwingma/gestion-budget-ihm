@@ -2,7 +2,7 @@
 
 **Document :** `.claude/plans/013_gestion-conflits-budget.plan.md`
 **Date de création :** 2026-11-29
-**Statut :** 🔄 En cours — livrables réalisés, gates #2 à #4 en attente
+**Statut :** 🔄 Gates #2 à #4 GO 👤 (2026-12-03) — clôture suspendue : rapports `PHASE_1_COMPLETION_REPORT.md` (T1.4) et `PHASE_3_COMPLETION_REPORT.md` (T3.2) absents
 **Objectif prioritaire :** HIGH
 **Issue :** [gestion-budget-ihm #776](https://github.com/vzwingma/gestion-budget-ihm/issues/776)
 **ADR associé :** [ADR 008 — Gestion des erreurs HTTP et de la session](../../docs/adr/008-gestion-erreurs-http-et-session.md), acceptée. Extension des mécanismes existants ; si la conception impose une nouvelle décision structurante, soumettre un ADR avant sa mise en œuvre.
@@ -178,9 +178,9 @@ Au sein de la phase 1, T1.2 et T1.3 dépendent du contrat T1.1 ; T1.4 suit leur 
 |---|---|---|---|---|
 | #0 | 2026-11-29 | Choix de solution | ✅ GO | Option B : classification partagée et récupération pilotée par l'IHM |
 | #1 | 2026-11-29 | Validation du plan | ✅ GO | Plan et hypothèse de persistance validés |
-| #2 | — | Validation du code | ⏳ En attente | Build, lint, tests existants et revue automatique |
-| #3 | — | Validation des tests | ⏳ En attente | Couverture et preuve de régression |
-| #4 | — | Documentation et clôture | ⏳ En attente | Liens, rapports et statuts |
+| #2 | 2026-12-03 | Validation du code | ✅ GO (👤) | Code des phases 1 à 3 mergé (PR #777, #779, #781) ; C1 : b32edf0, cc5dfd4 |
+| #3 | 2026-12-03 | Validation des tests | ✅ GO (👤) | Preuves : « Exécution et preuves » ci-dessous et section « Preuves C1 » (79e259c) |
+| #4 | 2026-12-03 | Documentation et clôture | ✅ GO (👤) | Doc : `docs/ARCHITECTURE.md`, note ADR 008 (653f6ef), wiki IHM commité par le 👤. Clôture formelle suspendue par MAINa : rapports de phase T1.4 et T3.2 absents de `013_reports/` (critères d'acceptation non remplis) ; décision 👤 attendue |
 | C1 (gate groupé serverless 008 A + B + C) | 2026-12-03 | Code + tests + doc de la tâche C1 uniquement | ✅ GO | Preuves : section « Preuves C1 ». Docstrings `CallAndNotify.service.ts` alignées après le GO (54 tests verts, lint 0 erreur / 493 warnings). Entrée wiki IHM rédigée par DOCly (commit wiki par le 👤). Ne vaut pas Gates #2 à #4 du plan 013, qui restent au 👤 |
 
 **Reprise phase 1 (2026-11-29) :** DEVon n'a modifié aucun fichier, faute initialement de contrat backend et d'accès aux commandes. Les détails du contrat ont depuis été vérifiés ci-dessus ; les commandes restent exécutables via l'agent de commandes.
