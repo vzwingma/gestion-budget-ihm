@@ -8,9 +8,7 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 
 ## 📂 Plans Actifs / En Cours
 
-| # | Plan | Statut | Emplacement |
-|---|---|---|---|
-| 013 | Conflits de budget et 503 d'authentification (issue #776) | 🔄 Gates #2 à #4 GO 👤 (2026-12-03) — clôture suspendue (rapports de phase T1.4 et T3.2 absents) | [`013_gestion-conflits-budget.plan.md`](./013_gestion-conflits-budget.plan.md) |
+_Aucun plan actif._
 
 ---
 
@@ -28,6 +26,7 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 | 010 | Gestion des erreurs HTTP et de la session (401/403 → déconnexion unique, `HttpError`, messages centralisés) | ✅ Clos (2026-12-03) — Gates #0–#4 ✅ ; code et tests mergés (PR #741), documentation mergée (PR #742) ; dette résiduelle dans le plan | [`010_gestion_401_auth_oidc_backend.plan.md`](./010_gestion_401_auth_oidc_backend.plan.md) |
 | 011 | Impacts IHM de la Phase 1 backend (bandeau F3, filtre Analyses, codes métier, écrans d'erreur) | ✅ Clos (2026-11-20) — Phases 1, 2 et 3 livrées et mergées (PR #743, #749, #755) ; dette restante (2 items acceptés) dans le plan | [`011_impacts_ihm_phase1_backend.plan.md`](./011_impacts_ihm_phase1_backend.plan.md) |
 | 012 | Correctif doublon de création d'opération (issue #759 : id backend écrasé → « réaliser » insère un doublon) | ✅ Clos (2026-11-24) — Gates #0–#4 ✅ ; code mergé (PR #766) ; B livré (serverless #238/#239) | [`012_correctif_doublon_creation_operation.plan.md`](./012_correctif_doublon_creation_operation.plan.md) |
+| 013 | Conflits de budget et 503 d'authentification (issue #776) | ✅ Clos (2026-12-03) — Gates #0–#4 ✅ ; code mergé (PR #777, #779, #781, #791), clôture et rapports de phase (PR #794) | [`013_gestion-conflits-budget.plan.md`](./013_gestion-conflits-budget.plan.md) |
 | 008 (doublon) | `008_gestion_401_auth_oidc_backend.plan.md` — copie périmée du plan 010 (renumérotation du 2026-11-15) | ⛔ Obsolète (audit 2026-12-01), fichier supprimé par le 👤 — référence : plan 010 | — |
 | 009 (doublon) | `009_impacts_ihm_phase1_backend.plan.md` — copie périmée du plan 011 (renumérotation du 2026-11-15) | ⛔ Obsolète (audit 2026-12-01), fichier supprimé par le 👤 — référence : plan 011 | — |
 
@@ -110,5 +109,5 @@ Pour contribuer ou modifier un plan existant :
 
 ---
 
-**Dernière mise à jour :** 2026-12-03 (plan 010 clos, Gate #4 GO 👤 ; audit du 2026-12-01 : doublons 005/006/008 retirés des plans actifs, plans 008/009 d'avant renumérotation obsolètes, supprimés par le 👤 ; actif : 013)
+**Dernière mise à jour :** 2026-12-03 (plans 010 et 013 clos, Gate #4 GO 👤 ; audit du 2026-12-01 : doublons 005/006/008 retirés des plans actifs, plans 008/009 d'avant renumérotation obsolètes, supprimés par le 👤 ; aucun plan actif)
 **Gestionnaire des Plans :** ARCos (🟠) & 👤 Développeur humain
