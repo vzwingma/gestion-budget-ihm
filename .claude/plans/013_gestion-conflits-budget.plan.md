@@ -2,7 +2,7 @@
 
 **Document :** `.claude/plans/013_gestion-conflits-budget.plan.md`
 **Date de création :** 2026-11-29
-**Statut :** 🔄 En cours — livrables réalisés, gates #2 à #4 en attente
+**Statut :** 🔄 Gates #2 à #4 GO 👤 (2026-12-03) — clôture suspendue : rapports `PHASE_1_COMPLETION_REPORT.md` (T1.4) et `PHASE_3_COMPLETION_REPORT.md` (T3.2) absents
 **Objectif prioritaire :** HIGH
 **Issue :** [gestion-budget-ihm #776](https://github.com/vzwingma/gestion-budget-ihm/issues/776)
 **ADR associé :** [ADR 008 — Gestion des erreurs HTTP et de la session](../../docs/adr/008-gestion-erreurs-http-et-session.md), acceptée. Extension des mécanismes existants ; si la conception impose une nouvelle décision structurante, soumettre un ADR avant sa mise en œuvre.
@@ -117,6 +117,32 @@ Adapter l'IHM au verrou optimiste backend et au 503 d'authentification, sans rel
 
 ---
 
+## Tâche C1 — Message dédié au 503 d'authentification (ajout 2026-12-01, plan serverless 008)
+
+Origine : cadrage MAINa groupé du 2026-12-01 (Gate #1 GO 👤). Le backend renvoie sur indisponibilité OIDC un **503 `text/plain`** au corps exact « Service d'authentification momentanément indisponible » (`OidcIndisponibleFailureHandler.MESSAGE_INDISPONIBLE`, serverless). L'IHM l'affiche aujourd'hui avec le message générique du 503 (`CallAndNotify.service.ts` l. 11). Le reste (409 concurrent / collision, pas de retry automatique, virement incertain, pas de déconnexion sur 503, 401/403 inchangés) est déjà couvert par T1.1 à T1.3.
+
+### TC1.1 — Reconnaître le 503 d'authentification (DEVon)
+- **Fichiers :** `src/main/Services/HttpError.ts` (classification, sur le modèle de `classifierConflitBudget`) et `src/main/Services/CallAndNotify.service.ts` (`messageErreurHttp`).
+- **Implémenter :** 503 dont le corps (après `trim`) vaut exactement le texte du backend → message validé par le 👤 « Service d'authentification momentanément indisponible » ; tout autre 503 → message générique inchangé. Pas de déconnexion, pas de retry, pas d'exposition du corps brut hors cette comparaison. 401/403 inchangés.
+- **Acceptation :** `npm run typecheck`, `npm run lint`, `npm run build` verts.
+
+### TC1.2 — Tests (QALvin)
+- 503 corps exact → message dédié ; 503 corps exact avec espaces / retour ligne → message dédié ; 503 autre corps ou vide → générique ; 503 sans déconnexion ; 401/403 inchangés ; 409 inchangés.
+- **Preuve de régression :** retrait temporaire de la classification → test rouge, restauré ensuite.
+- **Acceptation :** `npx vitest run` des fichiers concernés vert ; couverture des fichiers touchés ≥ 80 %.
+
+Gates : les Gates #2 à #4 du plan 013 sont tenus par le 👤 ; MAINa consigne ici les preuves de C1.
+
+### Preuves C1 (consignées par MAINa, 2026-12-03) — branche `fix/ihm-013-message-503-auth`
+
+| Élément | Commit | Preuve |
+|---|---|---|
+| TC1.1 code | b32edf0 | `isAuthentificationIndisponible` (`HttpError.ts`), `MESSAGE_AUTHENTIFICATION_INDISPONIBLE` (`CallAndNotify.service.ts`). Ordre : `ProtectionVirementError`, 409, réseau, `messagesParStatut`, 503 auth, messages techniques, défaut. Lint : 0 erreur (493 warnings préexistants). |
+| TC1.2 tests | 79e259c | 31 fichiers / 535 tests verts. Couverture `CallAndNotify.service.ts` 97,14 % stmts / 100 % lignes ; `HttpError.ts` 90 % stmts / 100 % branches. Régression : classification retirée → 3 tests rouges, restaurée (sha256 identique). Rapport : `013_reports/C1_TESTS_REPORT.md`. |
+| Doc | 653f6ef | `docs/ARCHITECTURE.md` (message dédié + priorité) ; note datée dans ADR 008 (statut inchangé). |
+
+Réserves : `npm run typecheck` → 3 erreurs TS2428 dans `node_modules` (types jest-dom / vitest), liées à un `node_modules` désynchronisé du `package-lock` (Node local 26.12.1 vs `.nvmrc` 26.14.0) ; `npm ci` non lancé (supprime `node_modules`) → CI fait foi. `npm run build` non relancé pour C1. Le message 503 du virement (`messagesParStatut`) prime sur le 503 d'authentification (choix assumé). Docstrings de `CallAndNotify.service.ts` ne citent pas encore le 503 d'authentification (mineur).
+
 ## Résumé par agent et dépendances
 
 | Agent | Tâches | Livrable |
@@ -152,9 +178,10 @@ Au sein de la phase 1, T1.2 et T1.3 dépendent du contrat T1.1 ; T1.4 suit leur 
 |---|---|---|---|---|
 | #0 | 2026-11-29 | Choix de solution | ✅ GO | Option B : classification partagée et récupération pilotée par l'IHM |
 | #1 | 2026-11-29 | Validation du plan | ✅ GO | Plan et hypothèse de persistance validés |
-| #2 | — | Validation du code | ⏳ En attente | Build, lint, tests existants et revue automatique |
-| #3 | — | Validation des tests | ⏳ En attente | Couverture et preuve de régression |
-| #4 | — | Documentation et clôture | ⏳ En attente | Liens, rapports et statuts |
+| #2 | 2026-12-03 | Validation du code | ✅ GO (👤) | Code des phases 1 à 3 mergé (PR #777, #779, #781) ; C1 : b32edf0, cc5dfd4 |
+| #3 | 2026-12-03 | Validation des tests | ✅ GO (👤) | Preuves : « Exécution et preuves » ci-dessous et section « Preuves C1 » (79e259c) |
+| #4 | 2026-12-03 | Documentation et clôture | ✅ GO (👤) | Doc : `docs/ARCHITECTURE.md`, note ADR 008 (653f6ef), wiki IHM commité par le 👤. Clôture formelle suspendue par MAINa : rapports de phase T1.4 et T3.2 absents de `013_reports/` (critères d'acceptation non remplis) ; décision 👤 attendue |
+| C1 (gate groupé serverless 008 A + B + C) | 2026-12-03 | Code + tests + doc de la tâche C1 uniquement | ✅ GO | Preuves : section « Preuves C1 ». Docstrings `CallAndNotify.service.ts` alignées après le GO (54 tests verts, lint 0 erreur / 493 warnings). Entrée wiki IHM rédigée par DOCly (commit wiki par le 👤). Ne vaut pas Gates #2 à #4 du plan 013, qui restent au 👤 |
 
 **Reprise phase 1 (2026-11-29) :** DEVon n'a modifié aucun fichier, faute initialement de contrat backend et d'accès aux commandes. Les détails du contrat ont depuis été vérifiés ci-dessus ; les commandes restent exécutables via l'agent de commandes.
 

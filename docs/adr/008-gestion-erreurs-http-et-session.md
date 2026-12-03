@@ -41,6 +41,7 @@ Ce correctif est **bloquant pour la PROD backend** : l'IHM doit être en PROD av
    - Classe `HttpError {status, statusText, body?}` pour toute réponse non 2xx ; une erreur réseau est une `HttpError` sans statut, avec `cause`.
    - Messages **techniques** centralisés dans `callAndNotify` : 503 « Service momentanément indisponible, réessayez », 500, réseau.
    - Surcharge métier **par appel** via un paramètre optionnel `messagesParStatut`.
+   - *Note 2026-12-03 (plan 013 C1)* : un 503 dont le corps `text/plain` est « Service d'authentification momentanément indisponible » affiche un message dédié, placé après `messagesParStatut` et avant les messages techniques. Voir `docs/ARCHITECTURE.md`.
    - Le libellé renvoyé par le backend va en console uniquement.
 
 ---
