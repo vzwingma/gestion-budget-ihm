@@ -1,7 +1,7 @@
 # Plan d'Action 010 — IHM : session (401) et socle des erreurs HTTP
 
 **Date création :** 2026-10-25 · **Mise à jour :** 2026-11-04 (Gate #0 GO, cadrage ARCos)
-**Statut :** 🔵 En cours — Gate #1 GO (2026-11-04), Phase 1 DEVon lancée
+**Statut :** ✅ Clos (2026-12-03) — Gate #4 GO 👤 ; code et tests mergés (PR #741), documentation mergée (PR #742)
 **Porteur :** ⚫ MAINa
 **Note :** plan renuméroté depuis 008 le 2026-11-15 (collision avec 008_versioning_ihm_ci) ; plan suivant : [`011_impacts_ihm_phase1_backend.plan.md`](./011_impacts_ihm_phase1_backend.plan.md)
 **Origine :** plan serverless `004_revue_architecture_backend` (ex-T0.7) et plan serverless `005_info_endpoint_public`
@@ -135,6 +135,7 @@ Gate #1 → T1.1 → (T1.2 ∥ T1.3) → Gate #2 → T1.4 → Gate #3 → T1.5 �
 | — | 2026-11-15 | T1.4 (QALvin) : tests écrits sur branche `claude/ihm-010-t1-4-mods-042ad5` rebasée sur `feat/ihm-008-session-erreurs-http` | ℹ️ | Commits `cbd8e83`, `f3212e9`. 1171/1171 tests verts, couverture ≥ 89 % sur les fichiers du plan. Régression prouvée (garde anti-réentrance). Détail : [`010_reports/PHASE_1_TESTS_REPORT.md`](./010_reports/PHASE_1_TESTS_REPORT.md). Reste : scénarios manuels QUA, Gate #3 👤 |
 | #3 | 2026-11-16 | Validation tests T1.4 | ✅ GO (par merge PR #741) | 1171/1171 (109 fichiers), couverture 98,05 % l. / 89,06 % br., fichiers du plan ≥ 89 %, régression prouvée (garde anti-réentrance) |
 | — | 2026-11-16 | T1.5 documentation réalisée, Gate #4 en attente | ℹ️ | `docs/ARCHITECTURE.md`, ADR IHM 008, plan 010, `.claude/plans/README.md`, wiki IHM (lu, non commité — à charge du 👤) |
+| #4 | 2026-12-03 | Documentation et clôture | ✅ GO | Décision 👤 rendue lors de l'audit du suivi des plans (2026-12-03). Documentation mergée (PR #742). Plan clos ; dette résiduelle ci-dessous |
 
 ## Dette
 
