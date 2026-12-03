@@ -181,6 +181,7 @@ Au sein de la phase 1, T1.2 et T1.3 dépendent du contrat T1.1 ; T1.4 suit leur 
 | #2 | — | Validation du code | ⏳ En attente | Build, lint, tests existants et revue automatique |
 | #3 | — | Validation des tests | ⏳ En attente | Couverture et preuve de régression |
 | #4 | — | Documentation et clôture | ⏳ En attente | Liens, rapports et statuts |
+| C1 (gate groupé serverless 008 A + B + C) | 2026-12-03 | Code + tests + doc de la tâche C1 uniquement | ✅ GO | Preuves : section « Preuves C1 ». Docstrings `CallAndNotify.service.ts` alignées après le GO (54 tests verts, lint 0 erreur / 493 warnings). Entrée wiki IHM rédigée par DOCly (commit wiki par le 👤). Ne vaut pas Gates #2 à #4 du plan 013, qui restent au 👤 |
 
 **Reprise phase 1 (2026-11-29) :** DEVon n'a modifié aucun fichier, faute initialement de contrat backend et d'accès aux commandes. Les détails du contrat ont depuis été vérifiés ci-dessus ; les commandes restent exécutables via l'agent de commandes.
 
