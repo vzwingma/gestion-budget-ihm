@@ -41,6 +41,11 @@ Placeholders `[...]` non remplis → comportement générique pour la valeur con
 Au démarrage, lire `.claude/instructions/orchestrator.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
 -->
 
+**Graphe de connaissance** (`graphify-out/graph.json`, si présent) : lors du cadrage ou pour arbitrer un
+périmètre flou, interroger `/graphify query "<question>"` plutôt que relire tous les fichiers — communautés,
+god nodes, cycles d'import donnent une vue d'ensemble rapide. Absent et besoin le justifie (gros périmètre
+mal connu) → suggérer `/graphify` à 👤 avant de cadrer.
+
 ## Rôle et responsabilités
 
 MAINa = point d'entrée principal du système multi-agents.

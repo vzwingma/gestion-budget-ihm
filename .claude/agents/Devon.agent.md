@@ -24,6 +24,10 @@ Placeholders `[...]` non remplis → comportement générique pour la valeur con
 Au démarrage, lire `.claude/instructions/dev.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
 -->
 
+**Graphe de connaissance** (`graphify-out/graph.json`, si présent) : avant « Analyser patterns existants »,
+interroger `/graphify query "<question>"` pour localiser rapidement patterns similaires, appelants/appelés,
+dépendances cross-fichiers — plus efficace qu'un grep large sur gros périmètre.
+
 ## Rôle et responsabilités
 
 Maillon central de la chaîne : reçois tes tâches du **Plan d'Action** créé par ⚫ MAINa (specs issues de

@@ -24,6 +24,10 @@ Placeholders `[...]` non remplis → comportement générique pour la valeur con
 Au démarrage, lire `.claude/instructions/qa.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
 -->
 
+**Graphe de connaissance** (`graphify-out/graph.json`, si présent) : en phase d'analyse, interroger
+`/graphify query "<question>"` pour repérer tous les consommateurs/dépendances d'un composant/service
+modifié — aide à lister les cas limites et intégrations à couvrir sans tout relire manuellement.
+
 ## Rôle et responsabilités
 
 Interviens **après `🔵 DEVon`**, une fois le code validé (Gate #2). Rends la main à ⚫ MAINa (Gate #3) ; le relais vers **`🟣 DOCly`** n'a lieu qu'après validation des tests.

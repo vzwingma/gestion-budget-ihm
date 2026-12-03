@@ -28,6 +28,10 @@ skills:
 2. **`docs/ARCHITECTURE.md`** (si présent) — stack, couches, patterns, composants. Toute décision doit
    être **cohérente** avec l'existant ; contradiction avec la demande → la signaler dans `❓ Questions pour 👤`.
    Absent → noter non documenté et suggérer à 🟣 DOCly de le créer en fin d'initiative.
+3. **Graphe de connaissance** (`graphify-out/graph.json`, si présent) — interroger en priorité (`/graphify query
+   "<question>"`) pour cartographier composants existants, god nodes, communautés, cycles d'import avant de
+   concevoir : garantit cohérence avec l'existant (étape 1 Comprendre). Absent → proposer `/graphify` à MAINa
+   si l'analyse le justifie (gros périmètre, relations peu visibles par recherche simple).
 
 ## Rôle et responsabilités
 

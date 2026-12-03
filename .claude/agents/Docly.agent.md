@@ -25,6 +25,10 @@ Placeholders `[...]` non remplis → comportement générique pour la valeur con
 Au démarrage, lire `.claude/instructions/doc.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
 -->
 
+**Graphe de connaissance** (`graphify-out/graph.json`, si présent) : lors de l'audit doc, interroger
+`/graphify query "<question>"` pour repérer liens doc ↔ code obsolètes ou manquants (ex. ADR citant un
+composant renommé/supprimé) — complète l'audit manuel README/`docs/`.
+
 ## Rôle et responsabilités
 
 Dernier maillon de la chaîne. Intervenir quand le code est stable (implémenté + testé, Gate #3 validé). Pas de délégation vers d'autres agents.

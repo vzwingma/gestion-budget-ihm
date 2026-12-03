@@ -189,6 +189,22 @@ Uniquement ce qui concerne **tous** les agents :
 
 ---
 
+## 🕸️ Graphify (graphe de connaissance)
+
+Graphe (code + docs + ADR + plans + images) généré dans `graphify-out/` (`graph.json`, `GRAPH_REPORT.md`, `graph.html`).
+
+- **Avant recherche manuelle large** (architecture, relations cross-fichiers, impact changement, dépendances
+  doc ↔ code) : si `graphify-out/graph.json` existe, interroger d'abord `/graphify query "<question>"` (skill
+  `graphify`) plutôt que `grep`/exploration manuelle. Recherche ciblée simple (« où est défini X ») reste
+  `grep`/`Read` direct.
+- 🟠 **ARCos** : consulter le graphe en priorité (god nodes, communautés, cycles d'import) avant proposer
+  architecture — cohérence avec existant (§ Spécificités projet de son agent).
+- Après évolution significative (fin de plan, refonte) : régénérer via `/graphify --update` (incrémental) ou
+  `/graphify --force` (reconstruction complète, ex. suppression fichiers).
+- `graphify-out/` non ignoré par git à date — vérifier avant commit ; ne pas committer sans décision 👤.
+
+---
+
 ## État du Projet et Points d'Attention
 
 ### Environment & Deployment
