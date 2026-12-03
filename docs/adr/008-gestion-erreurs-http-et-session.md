@@ -1,7 +1,6 @@
 # ADR 008 — Gestion des erreurs HTTP et de la session
 
 **Date :** 2026-11-04
-**Statut :** Acceptée (Gate #1 GO 👤 du plan 008, 2026-11-04)
 **Statut :** Acceptée (Gate #1 GO 👤 du plan 010, 2026-11-04)
 **Décideurs :** 🟠 ARCos + 👤 Développeur humain
 
@@ -120,6 +119,15 @@ Ce correctif est **bloquant pour la PROD backend** : l'IHM doit être en PROD av
   - `MainPage` attend `auth.isAuthenticated` avant ses appels (cas du F5) ;
   - toasts d'erreur des Analyses passés par `notifierErreur` ;
   - export réservé aux tests retiré du module de production (isolation via `vi.resetModules`).
+
+### Compléments (2026-12-03, plan 013 / issue #776)
+
+Extensions du socle `HttpError` + `messageErreurHttp` (`CallAndNotify.service.ts`), sans changement de la décision. Détail et comportements d'écran : `docs/ARCHITECTURE.md`, section « Conflits de budget et virement incertain (issue #776) ».
+
+- **409** : `classifierConflitBudget` (`HttpError.ts`) classe la réponse d'après le corps : `concurrent` (modification concurrente), `collision` (id d'opération déjà existant sur le compte de destination d'un virement interne) ou `inconnu` (tout autre 409). Chaque classe a son message dédié ; le corps brut n'est jamais affiché. Le backend ne fournit pas encore de code métier distinct entre les deux 409 connus.
+- **503 d'authentification** : `isAuthentificationIndisponible` (`HttpError.ts`) reconnaît un 503 dont le corps est, après `trim`, « Service d'authentification momentanément indisponible ». Message dédié, sans déconnexion ni relance automatique.
+- **Priorité des messages** (`messageErreurHttp`) : `ProtectionVirementError`, 409 classifié, erreur réseau, `messagesParStatut` de l'appelant, 503 d'authentification, messages techniques (503, 500), message par défaut de l'appelant.
+- **Virement incertain** : `ProtectionVirementError` (`HttpError.ts`) porte les refus de protection du virement. `lancerVirementProtege` (`TransferRecovery.service.ts`) pose un marqueur `localStorage` et un verrou Web Locks avant l'envoi, le retire au succès et le conserve à l'échec ; tant qu'il subsiste, aucun nouveau virement n'est envoyé. Le déblocage passe par `rechargerVirement` puis `confirmerExamenVirement`.
 
 ---
 

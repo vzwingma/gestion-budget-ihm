@@ -8,6 +8,9 @@ const STORAGE_KEY = "budget-virement-incertain";
 const LOCK_NAME = "budget-virement-incertain";
 export const TRANSFER_RECOVERY_CHANGED = "budget-virement-incertain-change";
 
+/** Identifiant du virement dont les deux budgets (source et cible) ont été rechargés avec succès et validés, en mémoire uniquement */
+let virementExamine: string | null = null;
+
 export interface VirementIncertain {
     id: string;
     source: string;
@@ -76,6 +79,7 @@ export async function lancerVirementProtege<T>(idBudget: string, cible: string, 
 export async function rechargerVirement(etat: VirementIncertain): Promise<[BudgetMensuelModel, BudgetMensuelModel]> {
     return verifierVerrou().request(LOCK_NAME, { ifAvailable: true }, async (lock) => {
         if (!lock) throw new Error("Le virement est encore en cours");
+        virementExamine = null;
         if (JSON.stringify(lireVirementIncertain()) !== JSON.stringify(etat)) {
             throw new Error("La situation du virement a changé, rechargez à nouveau");
         }
@@ -92,6 +96,7 @@ export async function rechargerVirement(etat: VirementIncertain): Promise<[Budge
                 throw new Error("Le budget rechargé ne correspond pas au virement");
             }
         }
+        virementExamine = etat.id;
         return [budgets[0], budgets[1]];
     });
 }
@@ -102,6 +107,10 @@ export async function confirmerExamenVirement(etat: VirementIncertain): Promise<
         if (JSON.stringify(lireVirementIncertain()) !== JSON.stringify(etat)) {
             throw new Error("La situation du virement a changé, rechargez à nouveau");
         }
+        if (virementExamine !== etat.id) {
+            throw new ProtectionVirementError("Les budgets source et cible doivent être rechargés avec succès avant de confirmer l'examen du virement");
+        }
+        virementExamine = null;
         localStorage.removeItem(STORAGE_KEY);
         notifierChangement();
     });
