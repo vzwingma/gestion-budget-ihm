@@ -60,6 +60,103 @@ describe('Auth.service', () => {
         });
     });
 
+    describe('estTokenExpire — horloge simulée (fake timers)', () => {
+        const maintenant = new Date('2026-11-24T12:00:00Z');
+        const nowSec = maintenant.getTime() / 1000;
+        const b64url = (valeur: string) => btoa(valeur).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        // JWT synthétique non signé : aucun credential réel.
+        const jwt = (claims: unknown) => `e30.${b64url(JSON.stringify(claims))}.c2ln`;
+        let warn: ReturnType<typeof vi.spyOn>;
+
+        beforeEach(() => {
+            vi.useFakeTimers();
+            vi.setSystemTime(maintenant);
+            warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        });
+
+        afterEach(() => {
+            vi.useRealTimers();
+            vi.restoreAllMocks();
+        });
+
+        test('jeton expiré : true, sans avertissement', () => {
+            expect(estTokenExpire(jwt({exp: nowSec - 3600}))).toBe(true);
+            expect(warn).not.toHaveBeenCalled();
+        });
+
+        test('jeton valide : false, sans avertissement', () => {
+            expect(estTokenExpire(jwt({exp: nowSec + 3600}))).toBe(false);
+            expect(warn).not.toHaveBeenCalled();
+        });
+
+        test.each([null, undefined])('jeton absent (%s) : false, sans avertissement', token => {
+            expect(estTokenExpire(token)).toBe(false);
+            expect(warn).not.toHaveBeenCalled();
+        });
+
+        test('exp égal à maintenant : expiré (borne <=)', () => {
+            expect(estTokenExpire(jwt({exp: nowSec}))).toBe(true);
+        });
+
+        test('exp une seconde dans le futur : non expiré ; l\'avancée de l\'horloge le fait expirer', () => {
+            const token = jwt({exp: nowSec + 1});
+            expect(estTokenExpire(token)).toBe(false);
+            vi.setSystemTime(new Date(maintenant.getTime() + 1000));
+            expect(estTokenExpire(token)).toBe(true);
+        });
+
+        test('exp fourni en millisecondes par erreur : considéré non expiré', () => {
+            expect(estTokenExpire(jwt({exp: maintenant.getTime() - 1000}))).toBe(false);
+        });
+
+        test.each([
+            ['2 segments', 'e30.e30'],
+            ['4 segments', 'e30.e30.c2ln.c2ln'],
+            ['chaîne vide', ''],
+            ['hors base64url (espace)', 'e30.e 30.c2ln'],
+            ['hors base64url (+ et /)', 'e30.a+b/c.c2ln']
+        ])('mal formé (%s) : false avec un seul avertissement constant', (_nom, token) => {
+            expect(estTokenExpire(token)).toBe(false);
+            expect(warn).toHaveBeenCalledTimes(1);
+            expect(warn).toHaveBeenCalledWith('Expiration de session indéterminée : format du jeton invalide');
+        });
+
+        test.each([
+            ['sans exp', {sub: 'x'}],
+            ['exp chaîne', {exp: '1'}],
+            ['exp booléen', {exp: true}],
+            ['exp objet', {exp: {}}]
+        ])('claims %s : false avec avertissement constant', (_nom, claims) => {
+            expect(estTokenExpire(jwt(claims))).toBe(false);
+            expect(warn).toHaveBeenCalledTimes(1);
+            expect(warn).toHaveBeenCalledWith('Expiration de session indéterminée : expiration absente ou invalide');
+        });
+
+        test('payload base64url contenant « - » et « _ » : décodé correctement', () => {
+            // Caractères choisis pour produire « + » et « / » en base64 standard, donc « - » et « _ » en base64url.
+            const claims = {exp: nowSec - 10, sub: '>>>???~~~>>>???'};
+            const segment = b64url(JSON.stringify(claims));
+            expect(segment).toMatch(/-/);
+            expect(segment).toMatch(/_/);
+            expect(estTokenExpire(`e30.${segment}.c2ln`)).toBe(true);
+            expect(estTokenExpire(`e30.${b64url(JSON.stringify({...claims, exp: nowSec + 10}))}.c2ln`)).toBe(false);
+            expect(warn).not.toHaveBeenCalled();
+        });
+
+        test.each([
+            ['opaque', 'secret-opaque-xyz'],
+            ['claims sans exp', jwt({sub: 'secret-sub-xyz'})],
+            ['JSON invalide', 'e30.bm90LWpzb24.c2ln']
+        ])('%s : aucun jeton ni claim dans les appels console.warn', (_nom, token) => {
+            expect(estTokenExpire(token)).toBe(false);
+            const sortie = JSON.stringify(warn.mock.calls);
+            expect(sortie).not.toContain(token);
+            expect(sortie).not.toContain('secret-sub-xyz');
+            expect(sortie).not.toContain('secret-opaque-xyz');
+            expect(sortie).not.toContain('bm90LWpzb24');
+        });
+    });
+
     test('retourne null si le token est absent', () => {
         expect(getOAuthToken()).toBeNull();
     });
