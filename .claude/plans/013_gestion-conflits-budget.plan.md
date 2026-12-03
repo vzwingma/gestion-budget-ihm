@@ -2,7 +2,7 @@
 
 **Document :** `.claude/plans/013_gestion-conflits-budget.plan.md`
 **Date de création :** 2026-11-29
-**Statut :** 🔄 Gates #2 à #4 GO 👤 (2026-12-03) — clôture suspendue : rapports `PHASE_1_COMPLETION_REPORT.md` (T1.4) et `PHASE_3_COMPLETION_REPORT.md` (T3.2) absents
+**Statut :** ✅ Clos (2026-12-03) — Gates #0 à #4 GO 👤 ; code mergé (PR #777, #779, #781, #791) ; rapports [`PHASE_1_COMPLETION_REPORT.md`](./013_reports/PHASE_1_COMPLETION_REPORT.md), [`PHASE_3_COMPLETION_REPORT.md`](./013_reports/PHASE_3_COMPLETION_REPORT.md), [`C1_TESTS_REPORT.md`](./013_reports/C1_TESTS_REPORT.md)
 **Objectif prioritaire :** HIGH
 **Issue :** [gestion-budget-ihm #776](https://github.com/vzwingma/gestion-budget-ihm/issues/776)
 **ADR associé :** [ADR 008 — Gestion des erreurs HTTP et de la session](../../docs/adr/008-gestion-erreurs-http-et-session.md), acceptée. Extension des mécanismes existants ; si la conception impose une nouvelle décision structurante, soumettre un ADR avant sa mise en œuvre.
@@ -27,7 +27,7 @@ Adapter l'IHM au verrou optimiste backend et au 503 d'authentification, sans rel
 
 ---
 
-## Phase 1 — Implémentation — réalisée, Gate #2 en attente
+## Phase 1 — Implémentation — réalisée, Gate #2 ✅ GO
 
 **Agent :** 🔵 DEVon. **Prérequis :** Gate #1 GO. Respecter les fonctionnalités existantes et ne pas modifier le backend.
 
@@ -64,7 +64,7 @@ Adapter l'IHM au verrou optimiste backend et au 503 d'authentification, sans rel
 
 ---
 
-## Phase 2 — Tests et non-régression — réalisés, Gate #3 en attente
+## Phase 2 — Tests et non-régression — réalisés, Gate #3 ✅ GO
 
 **Agent :** 🟢 QALvin. **Prérequis :** Gate #2 GO.
 
@@ -94,7 +94,7 @@ Adapter l'IHM au verrou optimiste backend et au 503 d'authentification, sans rel
 
 ---
 
-## Phase 3 — Documentation — réalisée, Gate #4 en attente
+## Phase 3 — Documentation — réalisée, Gate #4 ✅ GO
 
 **Agent :** 🟣 DOCly. **Prérequis :** Gate #3 GO.
 
@@ -182,6 +182,7 @@ Au sein de la phase 1, T1.2 et T1.3 dépendent du contrat T1.1 ; T1.4 suit leur 
 | #3 | 2026-12-03 | Validation des tests | ✅ GO (👤) | Preuves : « Exécution et preuves » ci-dessous et section « Preuves C1 » (79e259c) |
 | #4 | 2026-12-03 | Documentation et clôture | ✅ GO (👤) | Doc : `docs/ARCHITECTURE.md`, note ADR 008 (653f6ef), wiki IHM commité par le 👤. Clôture formelle suspendue par MAINa : rapports de phase T1.4 et T3.2 absents de `013_reports/` (critères d'acceptation non remplis) ; décision 👤 attendue |
 | C1 (gate groupé serverless 008 A + B + C) | 2026-12-03 | Code + tests + doc de la tâche C1 uniquement | ✅ GO | Preuves : section « Preuves C1 ». Docstrings `CallAndNotify.service.ts` alignées après le GO (54 tests verts, lint 0 erreur / 493 warnings). Entrée wiki IHM rédigée par DOCly (commit wiki par le 👤). Ne vaut pas Gates #2 à #4 du plan 013, qui restent au 👤 |
+| Clôture | 2026-12-03 | Rapports de phase manquants (option a) | ✅ GO (👤) | Option (a) : rapports rédigés a posteriori — `013_reports/PHASE_1_COMPLETION_REPORT.md` (T1.4, DEVon : `overrideLibelles` absent de `src/` ; lint 0 erreur / 493 warnings ; 116 fichiers / 1 335 tests verts ; typecheck : 3 TS2428 dans `node_modules` seulement ; build non rejoué) et `013_reports/PHASE_3_COMPLETION_REPORT.md` (T3.2, DOCly : critères 1 à 3 OK, liens vérifiés). Écart constaté : découpage réel des PR ≠ phases (#777 regroupe code, tests et doc ; #779/#781 code). Plan clos |
 
 **Reprise phase 1 (2026-11-29) :** DEVon n'a modifié aucun fichier, faute initialement de contrat backend et d'accès aux commandes. Les détails du contrat ont depuis été vérifiés ci-dessus ; les commandes restent exécutables via l'agent de commandes.
 
