@@ -14,9 +14,14 @@ const MESSAGE_ERREUR_RESEAU = "Serveur injoignable, vérifiez votre connexion";
 const MESSAGE_AUTHENTIFICATION_INDISPONIBLE = "Service d'authentification momentanément indisponible";
 
 /**
- * Message utilisateur pour une erreur HTTP, par priorité : message par statut de l'appelant,
- * message technique (503, 500, réseau), message de l'appelant (`errorMessage`, utilisé tel quel
- * si `e` n'est pas une `HttpError`).
+ * Message utilisateur pour une erreur HTTP, par priorité :
+ * 1. `ProtectionVirementError` : son propre message ;
+ * 2. conflit 409 classifié (`concurrent` / `collision` / `inconnu`) ;
+ * 3. erreur réseau (statut absent) : `MESSAGE_ERREUR_RESEAU` ;
+ * 4. message par statut de l'appelant (`messagesParStatut`) ;
+ * 5. 503 d'authentification (`isAuthentificationIndisponible`) : `MESSAGE_AUTHENTIFICATION_INDISPONIBLE` ;
+ * 6. message technique (503, 500) ;
+ * 7. message de l'appelant (`errorMessage`, aussi utilisé tel quel si `e` n'est pas une `HttpError`).
  */
 export function messageErreurHttp(e: unknown, errorMessage: string, messagesParStatut?: MessagesParStatut): string {
     if (e instanceof ProtectionVirementError) return e.message;
@@ -37,7 +42,8 @@ export function messageErreurHttp(e: unknown, errorMessage: string, messagesParS
 /**
  * Journalise l'erreur (console uniquement : le libellé du backend n'est jamais affiché) et affiche le toast adapté.
  * - 401 / 403 : aucun toast, la déconnexion et le toast « Session expirée » sont gérés ailleurs ;
- * - sinon, par priorité : message par statut de l'appelant, message technique (503, 500, réseau), message de l'appelant.
+ * - sinon, message de `messageErreurHttp`, par priorité : `ProtectionVirementError`, conflit 409, erreur réseau,
+ *   message par statut de l'appelant, 503 d'authentification, message technique (503, 500), message de l'appelant.
  */
 export function notifierErreur(e: unknown, errorMessage: string, toastOptions?: ToastOptions, messagesParStatut?: MessagesParStatut): void {
     if (e instanceof HttpError) {
