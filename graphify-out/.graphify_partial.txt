@@ -1,0 +1,14 @@
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\.claude\agents\Docly.agent.md
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\.claude\skills\compact-context\SKILL.md
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\.claude\skills\fleet-guide\SKILL.md
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\.claude\skills\safety-rules\SKILL.md
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\avatar.webp
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\banques\boursobank.webp
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\banques\ca.webp
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\banques\creditmut.webp
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\banques\ingdirect.webp
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\banques\lcl.webp
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\banques\soprasteria.webp
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\banques\trade.webp
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\favicon64.webp
+C:\Users\vzwingma\IdeaProjects\gestion-budget-workspace\gestion-budget-ihm\public\img\icon.webp
