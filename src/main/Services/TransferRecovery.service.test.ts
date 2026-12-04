@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { call } from "./ClientHTTP.service.ts";
+import { ProtectionVirementError } from "./HttpError.ts";
 import { confirmerExamenVirement, lancerVirementProtege, lireVirementIncertain, rechargerVirement } from "./TransferRecovery.service.ts";
 
 vi.mock("./ClientHTTP.service.ts", () => ({ call: vi.fn() }));
@@ -101,6 +102,40 @@ describe("récupération d'un virement", () => {
         }));
         await expect(rechargerVirement(etat)).rejects.toThrow("ne correspond pas");
         expect(lireVirementIncertain()).toEqual(etat);
+    });
+
+    describe("marqueur corrompu (JSON invalide)", () => {
+        const MARQUEUR_CORROMPU = "budget-virement-incertain";
+        const MESSAGE = "État de récupération du virement invalide";
+        const etatValide = {id: "id-1", source: "source", cible: "cible", annee: 2026, mois: 11};
+
+        beforeEach(() => {
+            localStorage.setItem(MARQUEUR_CORROMPU, "{pas du json");
+        });
+
+        test("lireVirementIncertain lève une erreur explicite avec la SyntaxError en cause", () => {
+            let erreur: unknown;
+            try {
+                lireVirementIncertain();
+            } catch (e) {
+                erreur = e;
+            }
+            expect(erreur).toBeInstanceOf(Error);
+            expect((erreur as Error).message).toBe(MESSAGE);
+            expect((erreur as Error).cause).toBeInstanceOf(SyntaxError);
+        });
+
+        test("confirmerExamenVirement rejette et conserve le marqueur", async () => {
+            await expect(confirmerExamenVirement(etatValide)).rejects.toThrow(MESSAGE);
+            expect(localStorage.getItem(MARQUEUR_CORROMPU)).toBe("{pas du json");
+        });
+
+        test("lancerVirementProtege rejette ProtectionVirementError sans appeler l'action", async () => {
+            const action = vi.fn();
+            await expect(lancerVirementProtege("source_2026_11", "cible", action)).rejects.toBeInstanceOf(ProtectionVirementError);
+            expect(action).not.toHaveBeenCalled();
+            expect(localStorage.getItem(MARQUEUR_CORROMPU)).toBe("{pas du json");
+        });
     });
 
     // Le module porte un état en mémoire (virementExamine) : rechargement du module à chaque cas pour éviter toute fuite.

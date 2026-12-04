@@ -26,7 +26,12 @@ function notifierChangement(): void {
 export function lireVirementIncertain(): VirementIncertain | null {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw === null) return null;
-    const value: unknown = JSON.parse(raw);
+    let value: unknown;
+    try {
+        value = JSON.parse(raw);
+    } catch (e) {
+        throw new Error("État de récupération du virement invalide", { cause: e });
+    }
     if (typeof value !== "object" || value === null
         || !("id" in value) || typeof value.id !== "string" || value.id === ""
         || !("source" in value) || typeof value.source !== "string" || value.source === ""
