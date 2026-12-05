@@ -19,6 +19,23 @@ Google interdit l'automatisation de son écran de login. La suite utilise un **c
 
 Aucune modification du code applicatif ni du backend.
 
+### Lancer `npm run e2e:refresh-token`
+
+Le script a besoin du client OAuth (`E2E_OIDC_CLIENT_ID`, `E2E_OIDC_CLIENT_SECRET`). Trois façons :
+
+- **Fichier local (recommandé, tous OS)** : créer `e2e/.env.e2e` (ignoré par git), lu automatiquement :
+  ```
+  E2E_OIDC_CLIENT_ID=xxx.apps.googleusercontent.com
+  E2E_OIDC_CLIENT_SECRET=yyy
+  ```
+- **Variables du terminal** :
+  - bash / zsh / Git Bash : `E2E_OIDC_CLIENT_ID='xxx' E2E_OIDC_CLIENT_SECRET='yyy' npm run e2e:refresh-token`
+  - PowerShell : `$env:E2E_OIDC_CLIENT_ID='xxx'; $env:E2E_OIDC_CLIENT_SECRET='yyy'; npm run e2e:refresh-token`
+  - cmd : `set "E2E_OIDC_CLIENT_ID=xxx" && set "E2E_OIDC_CLIENT_SECRET=yyy" && npm run e2e:refresh-token`
+- **Saisie** : sans rien définir, le script demande les deux valeurs.
+
+Le port 3000 doit être libre (pas de `npm run start:*` en parallèle).
+
 ## Prérequis (QUA)
 
 - Compte Google de test ; écran de consentement OAuth en mode **« Production »** (en « Testing », le refresh token expire après 7 jours).
