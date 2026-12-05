@@ -2,7 +2,7 @@
 
 **Document :** `.claude/plans/014_gate_e2e_qua_release.plan.md`
 **Date de création :** 2026-12-05
-**Statut :** 📝 Proposé — Gate #0 ✅ GO 👤 (option C) ; **en attente Gate #1**
+**Statut :** 📝 Proposé — Gate #0 ✅ GO 👤 (option C) ; Q1–Q3 tranchées ; **en attente GO Gate #1**
 **Objectif prioritaire :** HIGH
 **Périmètre :** `gestion-budget-ihm` (ce plan, plan maître) + `gestion-budget-serverless` (plan backend [`009_gate_e2e_api_qua_release.plan.md`](https://github.com/vzwingma/gestion-budget-serverless/blob/master/.claude/plans/009_gate_e2e_api_qua_release.plan.md), volet API)
 **ADR associé :** [ADR 010 — Gate e2e QUA avant release PROD](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (`Proposée`) ; côté backend ADR-012 (`Proposée`)
@@ -32,15 +32,15 @@ Aucun test e2e ; tags `vX.Y.Z` manuels, versions indépendantes (IHM v27.x, back
 | D4 | Scénarios : connexion, budget du mois, création/édition d'opération, clôture du mois, analyses. |
 | D5 | e2e intégrés au pipeline QUA (`master`) **et** bouton Release (`workflow_dispatch`) qui relance les e2e puis crée le tag. |
 | D6 | Échec e2e = **bloque** la PROD. |
-| D7 | Push manuel d'un tag **conservé** comme contournement (correctif urgent) — ⚠️ à confirmer au Gate #1 (Q1). |
+| D7 | Push manuel d'un tag **conservé**, mais il passe **aussi** par les e2e QUA (contrôle commit = dernier déploiement QUA vert + e2e) avant la PROD. Pas de contournement sans tests. |
 | D8 | Version **calculée** : dernier tag `vX.Y.Z` + incrément choisi (majeure / mineure / correctif). |
 | D9 | **Approbation manuelle** sur l'environnement GitHub `PROD`, en plus du gate e2e. |
 
-### Questions ouvertes (Gate #1)
+### Réponses 👤 au Gate #1 (2026-12-05)
 
-- **Q1** — D7 : confirmer que le push manuel d'un tag reste possible **sans** passer par les e2e (seule l'approbation PROD s'applique alors).
-- **Q2** — Clôture du mois : action probablement irréversible sur le compte de test. Proposition : la jouer sur un compte bancaire E2E dédié, en avançant d'un mois à chaque exécution (budget du mois courant non touché). OK, ou scénario limité à l'ouverture de la boîte de clôture (sans valider) ?
-- **Q3** — Client OAuth : QUA et PROD partagent-ils le même client ID Google ? Si oui, le compte de test pourra se connecter en PROD (sans données). Acceptable ?
+- **Q1** — Tag manuel : passe quand même par les e2e (D7 révisée).
+- **Q2** — Clôture : scénario inversé → revenir sur le mois précédent (clos), **réouvrir** le budget, puis le **reclôturer**. État final identique à l'état initial.
+- **Q3** — Même client OAuth QUA/PROD : le compte de test pourra se connecter en PROD (sans données) — accepté.
 
 ---
 
@@ -65,10 +65,10 @@ Release (bouton, input: majeure|mineure|correctif)
    → e2e-qua (relance)
    → calcule vX.Y.Z → crée le tag
    → appelle le workflow PROD (workflow_call) → approbation 👤 env PROD → deploy
-Push manuel d'un tag (contournement D7) → workflow PROD direct (approbation 👤)
+Push manuel d'un tag (D7) → contrôle commit = dernier déploiement QUA vert → e2e-qua → workflow PROD (approbation 👤)
 ```
 
-Un tag créé avec `GITHUB_TOKEN` ne déclenche pas `on: push: tags` → `build-on-tags.yml` devient appelable (`workflow_call` + version en input), le déclencheur `push: tags` est conservé (D7).
+Un tag créé avec `GITHUB_TOKEN` ne déclenche pas `on: push: tags` → `build-on-tags.yml` devient appelable (`workflow_call` + version en input) ; sur `push: tags` (D7), il exécute d'abord le contrôle de commit et `e2e-qua` (jobs PROD en `needs`).
 
 ---
 
@@ -91,7 +91,7 @@ Un tag créé avec `GITHUB_TOKEN` ne déclenche pas `on: push: tags` → `build-
   1. Connexion : profil affiché, pas d'écran d'erreur.
   2. Budget du mois : sélection compte E2E + mois courant, soldes et liste affichés.
   3. Opération : lecture → création → édition → suppression (nettoyage en `afterEach` best effort, D3).
-  4. Clôture du mois (selon Q2).
+  4. Réouverture/clôture : mois précédent du compte E2E (clos) → réouvrir → reclôturer ; contrôle de l'état à chaque étape (Q2).
   5. Analyses : page chargée, graphique/données présents.
 - **Acceptation :** `npm run e2e` vert en local contre la QUA ; build, lint, tests unitaires existants verts.
 
@@ -100,7 +100,7 @@ Un tag créé avec `GITHUB_TOKEN` ne déclenche pas `on: push: tags` → `build-
 - **T2.1** Workflow réutilisable `.github/workflows/e2e-qua.yml` (`workflow_call` + `workflow_dispatch`) : install Playwright Chromium, run, upload rapport HTML + traces.
 - **T2.2** `build-on-master.yml` : job `e2e-qua` après `deploy` (attente fin d'invalidation CloudFront), uniquement sur `push` `master`.
 - **T2.3** `release.yml` (`workflow_dispatch`, input `increment`) : contrôle HEAD = dernier run QUA vert, `e2e-qua`, calcul version, création tag (`contents: write`), appel PROD.
-- **T2.4** `build-on-tags.yml` : ajout `workflow_call` (input `version`), conservation `push: tags` ; job deploy sous `environment: PROD`.
+- **T2.4** `build-on-tags.yml` : ajout `workflow_call` (input `version`) ; sur `push: tags`, jobs `verif-commit-qua` + `e2e-qua` en préalable bloquant (D7) ; job deploy sous `environment: PROD`.
 - **Acceptation :** revue auto code + sécurité (secrets jamais loggés, permissions minimales) → **Gate #2**.
 
 ## Phase 3 — Tests de la chaîne — 🟢 QALvin
@@ -108,12 +108,12 @@ Un tag créé avec `GITHUB_TOKEN` ne déclenche pas `on: push: tags` → `build-
 - 3 exécutions consécutives vertes (stabilité, pas de flaky).
 - Échec provoqué (scénario volontairement cassé sur une branche) → ni tag ni PROD.
 - Release nominale : tag créé, workflow PROD en attente d'approbation.
-- Contournement tag manuel (D7) fonctionnel.
+- Tag manuel (D7) : e2e exécutés et bloquants (échec → pas de PROD).
 - Rapport `014_reports/PHASE_3_*.md` → **Gate #3**.
 
 ## Phase 4 — Documentation — 🟣 DOCly
 
-README (lancer les e2e, bouton Release, contournement), `docs/ARCHITECTURE.md` (section CI/CD), procédure de renouvellement du refresh token, ADR 010 `Acceptée`, index des plans → **Gate #4**.
+README (lancer les e2e, bouton Release, tag manuel), `docs/ARCHITECTURE.md` (section CI/CD), procédure de renouvellement du refresh token, ADR 010 `Acceptée`, index des plans → **Gate #4**.
 
 ---
 
@@ -121,7 +121,7 @@ README (lancer les e2e, bouton Release, contournement), `docs/ARCHITECTURE.md` (
 
 | Risque | Mitigation |
 |---|---|
-| Refresh token expiré/révoqué → release bloquée | consentement « Production », erreur explicite, procédure de renouvellement, contournement D7 |
+| Refresh token expiré/révoqué → release bloquée | consentement « Production », erreur explicite, procédure de renouvellement documentée (pas de contournement : D7) |
 | Tests instables (QUA lente, cold start Lambda) | retries 1, timeouts adaptés, warm-up `/_info` avant scénarios |
 | Résidus de données QUA | préfixe `[E2E]`, compte dédié, nettoyage best effort (D3) |
 | Version QUA ≠ commit releasé | contrôle HEAD = dernier déploiement QUA vert (T2.3) |
@@ -134,4 +134,4 @@ README (lancer les e2e, bouton Release, contournement), `docs/ARCHITECTURE.md` (
 | Gate | Date | Décision | Commentaire |
 |---|---|---|---|
 | #0 | 2026-12-05 | ✅ GO | Option C, API backend en Playwright, version calculée, approbation PROD, tag manuel conservé |
-| #1 | — | ⏳ | Q1, Q2, Q3 à trancher |
+| #1 | — | ⏳ | Q1–Q3 tranchées 2026-12-05 ; GO plan attendu |

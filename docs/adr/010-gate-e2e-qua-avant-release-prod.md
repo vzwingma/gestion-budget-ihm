@@ -49,7 +49,7 @@ Un tag `vX.Y.Z` poussé à la main reconstruit et déploie l'IHM (et le backend)
 ### Négatives / Compromis
 - Secret longue durée (refresh token) à gérer et renouveler ; consentement OAuth en mode « Production » requis.
 - Données de test résiduelles en QUA tolérées.
-- Le push manuel d'un tag reste un contournement sans e2e (approbation PROD seule).
+- Le push manuel d'un tag reste possible mais exécute aussi les e2e QUA avant la PROD : aucun chemin vers la PROD sans tests.
 
 ### Neutres
 - Mise à jour `docs/ARCHITECTURE.md` (CI/CD) et README.
