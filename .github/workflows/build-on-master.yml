@@ -149,7 +149,11 @@ jobs:
         # Attente de la fin de l'invalidation : les e2e doivent tester la version déployée (AP 014)
         run: |
           INVALIDATION_ID=$(aws cloudfront create-invalidation --distribution-id E1PBK2ENEPNHGV --paths "/*" --query 'Invalidation.Id' --output text)
-          aws cloudfront wait invalidation-completed --distribution-id E1PBK2ENEPNHGV --id "$INVALIDATION_ID"
+          # Requiert cloudfront:GetInvalidation ; à défaut, attente fixe (invalidation < 2 min en pratique)
+          if ! aws cloudfront wait invalidation-completed --distribution-id E1PBK2ENEPNHGV --id "$INVALIDATION_ID"; then
+            echo "::warning::Attente de l'invalidation CloudFront impossible (droit cloudfront:GetInvalidation ?) : attente fixe de 120 s"
+            sleep 120
+          fi
   # E2E sur la QUA déployée (AP 014) : bloquant pour la release PROD
   e2e-qua:
     name: E2E QUA
