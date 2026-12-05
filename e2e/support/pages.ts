@@ -38,7 +38,8 @@ export function ligneOperation(page: Page, libelle: string): Locator {
 
 /** Ouvre le menu latéral (comptes + sélection du mois) */
 export async function ouvrirMenu(page: Page): Promise<void> {
-    await page.getByTestId('MenuIcon').click();
+    // Icône « menu » de l'en-tête du budget : pas de data-testid en build de production (MUI), ni de nom accessible
+    await page.locator('svg.editableField.MuiSvgIcon-fontSizeLarge').click();
     await expect(page.getByRole('button', { name: 'Fermer le menu' })).toBeVisible();
 }
 
