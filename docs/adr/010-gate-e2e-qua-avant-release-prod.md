@@ -3,7 +3,7 @@
 ---
 
 **Date :** 2026-12-05
-**Statut :** Proposée
+**Statut :** Acceptée (Gate #1 GO 👤, 2026-12-05)
 **Décideurs :** 🟠 ARCos + 👤 Développeur humain
 
 ---

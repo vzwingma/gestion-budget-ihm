@@ -31,3 +31,8 @@ yarn-debug.log*
 yarn-error.log*
 
 .eslintcache
+
+# e2e Playwright (AP 014) : session du compte de test (jeton) et rapports
+/e2e/.auth
+/e2e/test-results
+/e2e/playwright-report

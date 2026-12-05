@@ -10,9 +10,9 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 
 | # | Plan | Statut | Emplacement |
 |---|---|---|---|
-| 014 | Gate e2e Playwright en QUA avant release PROD (bouton Release, tag calculé ; volet API backend : plan serverless 009) | 📝 Proposé — Gate #0 ✅, attente Gate #1 | [`014_gate_e2e_qua_release.plan.md`](./014_gate_e2e_qua_release.plan.md) |
+| 014 | Gate e2e Playwright en QUA avant release PROD (bouton Release, tag calculé ; volet API backend : plan serverless 009) | 🚧 En cours — Gates #0/#1 ✅, Phase 1 | [`014_gate_e2e_qua_release.plan.md`](./014_gate_e2e_qua_release.plan.md) |
 
-ADR associé (014) : [`docs/adr/010-gate-e2e-qua-avant-release-prod.md`](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (Proposée)
+ADR associé (014) : [`docs/adr/010-gate-e2e-qua-avant-release-prod.md`](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (Acceptée)
 
 ---
 

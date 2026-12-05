@@ -29,6 +29,7 @@
   ],
   "exclude": [
     ".claude",
+    "e2e",
     "node_modules",
     "dist"
   ],

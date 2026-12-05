@@ -68,6 +68,25 @@ export default tseslint.config(
     },
   },
   {
+    // Suite e2e Playwright (AP 014) : code Node, pas de React (le `use` des fixtures n'est pas un hook)
+    files: ['e2e/**/*.{ts,mjs}'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+    rules: {
+      'react-hooks/rules-of-hooks': 'off',
+    },
+  },
+  {
+    // Script manuel d'obtention du refresh token : sortie console voulue
+    files: ['e2e/tools/**/*.mjs'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
+  {
     files: ['**/*.test.{ts,tsx}', 'src/setupTests.ts'],
     languageOptions: {
       globals: {
