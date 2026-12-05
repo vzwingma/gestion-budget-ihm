@@ -1,8 +1,13 @@
 /**
  * Obtention UNIQUE (manuelle) du refresh token Google du compte de test e2e (AP 014, prérequis P1).
  *
- * Usage (poste du développeur, jamais en CI) :
- *   E2E_OIDC_CLIENT_ID=... E2E_OIDC_CLIENT_SECRET=... npm run e2e:refresh-token
+ * Usage (poste du développeur, jamais en CI) : `npm run e2e:refresh-token`
+ * Identifiants du client OAuth, au choix (par ordre de priorité) :
+ *   - variables d'environnement E2E_OIDC_CLIENT_ID / E2E_OIDC_CLIENT_SECRET (bash, PowerShell, cmd : voir e2e/README.md) ;
+ *   - fichier local `e2e/.env.e2e` (ignoré par git), lu automatiquement :
+ *       E2E_OIDC_CLIENT_ID=...
+ *       E2E_OIDC_CLIENT_SECRET=...
+ *   - sinon, saisie interactive dans le terminal.
  * 1. Ouvrir l'URL affichée, se connecter avec le COMPTE DE TEST dédié et accepter le consentement.
  * 2. Google redirige vers E2E_REDIRECT_URI (défaut http://localhost:3000/login/response, déjà autorisée
  *    pour le développement local) : le script récupère le code et l'échange.
@@ -12,13 +17,27 @@
  * Prérequis : écran de consentement OAuth en mode « Production » (en « Testing », le jeton expire après 7 jours).
  */
 import http from 'node:http';
+import { createInterface } from 'node:readline/promises';
 
-const clientId = process.env.E2E_OIDC_CLIENT_ID;
-const clientSecret = process.env.E2E_OIDC_CLIENT_SECRET;
+/** Demande une valeur manquante dans le terminal (vide si pas de terminal interactif). */
+async function demander(question) {
+    if (!process.stdin.isTTY) {
+        return '';
+    }
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    try {
+        return (await rl.question(question)).trim();
+    } finally {
+        rl.close();
+    }
+}
+
+const clientId = process.env.E2E_OIDC_CLIENT_ID?.trim() || (await demander('E2E_OIDC_CLIENT_ID : '));
+const clientSecret = process.env.E2E_OIDC_CLIENT_SECRET?.trim() || (await demander('E2E_OIDC_CLIENT_SECRET : '));
 const redirectUri = new URL(process.env.E2E_REDIRECT_URI ?? 'http://localhost:3000/login/response');
 
 if (!clientId || !clientSecret) {
-    console.error('Variables E2E_OIDC_CLIENT_ID et E2E_OIDC_CLIENT_SECRET requises.');
+    console.error('E2E_OIDC_CLIENT_ID et E2E_OIDC_CLIENT_SECRET requis (variables d\'environnement, fichier e2e/.env.e2e ou saisie).');
     process.exit(1);
 }
 

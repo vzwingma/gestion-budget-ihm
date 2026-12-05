@@ -61,7 +61,7 @@
     "e2e": "playwright test -c e2e/playwright.config.ts",
     "e2e:typecheck": "tsc -p e2e/tsconfig.json",
     "e2e:lint": "eslint e2e",
-    "e2e:refresh-token": "node e2e/tools/obtenir-refresh-token.mjs"
+    "e2e:refresh-token": "node --env-file-if-exists=e2e/.env.e2e e2e/tools/obtenir-refresh-token.mjs"
   },
   "browserslist": {
     "production": [
