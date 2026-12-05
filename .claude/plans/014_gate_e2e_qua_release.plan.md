@@ -2,7 +2,7 @@
 
 **Document :** `.claude/plans/014_gate_e2e_qua_release.plan.md`
 **Date de création :** 2026-12-05
-**Statut :** 🚧 En cours — Gates #0 et #1 ✅ GO 👤 (2026-12-05) ; Phase 1 en cours
+**Statut :** 🚧 En cours — Gates #0 et #1 ✅ GO 👤 (2026-12-05) ; Phases 1–2 livrées ([rapport](./014_reports/PHASE_1_2_COMPLETION_REPORT.md)), **attente Gate #2**
 **Objectif prioritaire :** HIGH
 **Périmètre :** `gestion-budget-ihm` (ce plan, plan maître) + `gestion-budget-serverless` (plan backend [`009_gate_e2e_api_qua_release.plan.md`](https://github.com/vzwingma/gestion-budget-serverless/blob/master/.claude/plans/009_gate_e2e_api_qua_release.plan.md), volet API)
 **ADR associé :** [ADR 010 — Gate e2e QUA avant release PROD](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (`Acceptée`) ; côté backend ADR-012 (`Acceptée`)
@@ -77,7 +77,7 @@ Un tag créé avec `GITHUB_TOKEN` ne déclenche pas `on: push: tags` → `build-
 - **P1** Créer le compte Google de test ; passer l'écran de consentement OAuth en « Production » ; récupérer le refresh token (script T1.1).
 - **P2** Créer en base QUA l'utilisateur et au moins un compte bancaire E2E pour ce compte (via l'IHM QUA, connecté avec le compte de test).
 - **P3** Secrets / variables environnement GitHub `QUA` (2 dépôts) : `E2E_GOOGLE_REFRESH_TOKEN` (secret), `E2E_BASE_URL` (var, IHM), `E2E_COMPTE_ID` (var).
-- **P4** Environnement GitHub `PROD` : *required reviewers* = 👤 (D9).
+- **P4** Environnement GitHub `PROD-VALIDATION` (sans secrets) : *required reviewers* = 👤 (D9) — écart validé au Gate #2 : une seule approbation par release (voir rapport Phases 1–2).
 
 ---
 
@@ -135,3 +135,4 @@ README (lancer les e2e, bouton Release, tag manuel), `docs/ARCHITECTURE.md` (sec
 |---|---|---|---|
 | #0 | 2026-12-05 | ✅ GO | Option C, API backend en Playwright, version calculée, approbation PROD, tag manuel conservé |
 | #1 | 2026-12-05 | ✅ GO | Q1–Q3 tranchées ; ADR 010 `Acceptée` |
+| #2 | — | ⏳ | Phases 1–2 livrées : revue code + écarts (PROD-VALIDATION, contrôle QUA) |

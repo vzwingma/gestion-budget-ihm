@@ -146,4 +146,15 @@ jobs:
       - name: Deploy to S3
         run: aws s3 sync dist s3://budget-app-ihm-qua --cache-control no-cache
       - name: Invalidate CloudFront
-        run: aws cloudfront create-invalidation --distribution-id E1PBK2ENEPNHGV --paths "/*"
+        # Attente de la fin de l'invalidation : les e2e doivent tester la version déployée (AP 014)
+        run: |
+          INVALIDATION_ID=$(aws cloudfront create-invalidation --distribution-id E1PBK2ENEPNHGV --paths "/*" --query 'Invalidation.Id' --output text)
+          aws cloudfront wait invalidation-completed --distribution-id E1PBK2ENEPNHGV --id "$INVALIDATION_ID"
+  # E2E sur la QUA déployée (AP 014) : bloquant pour la release PROD
+  e2e-qua:
+    name: E2E QUA
+    needs: [ deploy ]
+    uses: ./.github/workflows/e2e-qua.yml
+    secrets: inherit
+    permissions:
+      contents: read
