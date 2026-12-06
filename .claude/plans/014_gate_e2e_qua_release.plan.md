@@ -119,15 +119,15 @@ README (lancer les e2e, bouton Release, tag manuel), `docs/ARCHITECTURE.md` (sec
 
 > Ajout 👤 (2026-12-06) : rendre le dernier rapport Playwright consultable sans télécharger d'artefact. Pas d'historique : chaque publication écrase la précédente.
 
-- **T5.1** Job `publier-rapport` dans `e2e-qua.yml`, après le job e2e (`if: always()` → un rapport en échec est aussi publié) : `actions/upload-pages-artifact` (dossier `playwright-report/`) puis `actions/deploy-pages` ; `permissions: pages: write, id-token: write` ; environnement `github-pages` ; `concurrency: pages-e2e` (pas d'annulation en cours).
-- **T5.2** Déclencheurs de publication : runs `master`, bouton Release et tag uniquement (les runs de PR gardent l'artefact, pour ne pas écraser le rapport de référence) — à confirmer 👤 (Q5.2).
-- **T5.3** Assainissement avant publication (dépôt **public** → site **public**) : retirer les traces (`data/*.zip` : en-têtes `Authorization` + `X-Api-Key` en clair), garder captures et vidéos des échecs (email du compte de test et données QUA visibles) — à confirmer 👤 (Q5.1).
-- **T5.4** Lien du rapport dans le résumé du job (`$GITHUB_STEP_SUMMARY`) et dans `e2e/README.md`. URL : `https://vzwingma.github.io/gestion-budget-ihm/`.
+- **T5.1** Job `publier-rapport` dans `e2e-qua.yml`, après le job e2e (`if: always()` → un rapport en échec est aussi publié) : `actions/upload-pages-artifact` (site = `playwright/` ← `playwright-report/`, + `index.html` racine redirigeant vers `playwright/`) puis `actions/deploy-pages` ; `permissions: pages: write, id-token: write` ; environnement `github-pages` ; `concurrency: pages-e2e` (pas d'annulation en cours).
+- **T5.2** Déclencheurs de publication : runs `master`, bouton Release et tag uniquement (les runs de PR gardent l'artefact, pour ne pas écraser le rapport de référence) — ✅ 👤 Q5.2.
+- **T5.3** Assainissement avant publication (dépôt **public** → site **public**) : retirer les traces (`data/*.zip` : en-têtes `Authorization` + `X-Api-Key` en clair), garder captures et vidéos des échecs (email du compte de test et données QUA visibles) — ✅ 👤 Q5.1 (rapport public accepté).
+- **T5.4** Lien du rapport dans le résumé du job (`$GITHUB_STEP_SUMMARY`) et dans `e2e/README.md`. URL : `https://vzwingma.github.io/gestion-budget-ihm/playwright/` (sous-URL demandée 👤).
 - **Prérequis 👤** : Settings → Pages → Source = « GitHub Actions » ; règle de déploiement de l'environnement `github-pages` autorisant `master` et les tags `v*`.
 - **Acceptation** : rapport consultable après un run master ; un second run l'écrase ; aucune trace ni en-tête sensible dans le site publié (vérifié par recherche de `Bearer`/`X-Api-Key` dans l'artefact Pages) → **Gate #5**.
 - Backend : même mécanique dans `gestion-budget-serverless` (plan 009, Phase 5).
 
-**Questions 👤 (Gate #5 amont)** : Q5.1 rapport public acceptable (captures avec email du compte de test et données QUA) ? Q5.2 publier aussi les runs de PR ?
+**Décisions 👤 (2026-12-06)** : Q5.1 rapport public ✅ (traces retirées) ; Q5.2 master + Release + tags uniquement ✅ ; publication sous `/playwright`.
 
 ---
 
