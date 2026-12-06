@@ -115,6 +115,20 @@ Un tag créé avec `GITHUB_TOKEN` ne déclenche pas `on: push: tags` → `build-
 
 README (lancer les e2e, bouton Release, tag manuel), `docs/ARCHITECTURE.md` (section CI/CD), procédure de renouvellement du refresh token, ADR 010 `Acceptée`, index des plans → **Gate #4**.
 
+## Phase 5 — Publication des rapports Playwright (GitHub Pages) — 🔵 DEVon puis 🟢 QALvin
+
+> Ajout 👤 (2026-12-06) : rendre le dernier rapport Playwright consultable sans télécharger d'artefact. Pas d'historique : chaque publication écrase la précédente.
+
+- **T5.1** Job `publier-rapport` dans `e2e-qua.yml`, après le job e2e (`if: always()` → un rapport en échec est aussi publié) : `actions/upload-pages-artifact` (dossier `playwright-report/`) puis `actions/deploy-pages` ; `permissions: pages: write, id-token: write` ; environnement `github-pages` ; `concurrency: pages-e2e` (pas d'annulation en cours).
+- **T5.2** Déclencheurs de publication : runs `master`, bouton Release et tag uniquement (les runs de PR gardent l'artefact, pour ne pas écraser le rapport de référence) — à confirmer 👤 (Q5.2).
+- **T5.3** Assainissement avant publication (dépôt **public** → site **public**) : retirer les traces (`data/*.zip` : en-têtes `Authorization` + `X-Api-Key` en clair), garder captures et vidéos des échecs (email du compte de test et données QUA visibles) — à confirmer 👤 (Q5.1).
+- **T5.4** Lien du rapport dans le résumé du job (`$GITHUB_STEP_SUMMARY`) et dans `e2e/README.md`. URL : `https://vzwingma.github.io/gestion-budget-ihm/`.
+- **Prérequis 👤** : Settings → Pages → Source = « GitHub Actions » ; règle de déploiement de l'environnement `github-pages` autorisant `master` et les tags `v*`.
+- **Acceptation** : rapport consultable après un run master ; un second run l'écrase ; aucune trace ni en-tête sensible dans le site publié (vérifié par recherche de `Bearer`/`X-Api-Key` dans l'artefact Pages) → **Gate #5**.
+- Backend : même mécanique dans `gestion-budget-serverless` (plan 009, Phase 5).
+
+**Questions 👤 (Gate #5 amont)** : Q5.1 rapport public acceptable (captures avec email du compte de test et données QUA) ? Q5.2 publier aussi les runs de PR ?
+
 ---
 
 ## Risques
@@ -125,6 +139,7 @@ README (lancer les e2e, bouton Release, tag manuel), `docs/ARCHITECTURE.md` (sec
 | Tests instables (QUA lente, cold start Lambda) | retries 1, timeouts adaptés, warm-up `/_info` avant scénarios |
 | Résidus de données QUA | préfixe `[E2E]`, compte dédié, nettoyage best effort (D3) |
 | Version QUA ≠ commit releasé | contrôle HEAD = dernier déploiement QUA vert (T2.3) |
+| Fuite de secrets via le rapport publié (traces Playwright) | traces retirées avant publication (T5.3), contrôle automatique `Bearer`/`X-Api-Key` |
 | Rupture de contrat introduite par une release backend seule | hors périmètre (option C) ; évolution possible : relancer l'e2e IHM après déploiement backend QUA |
 
 ---
