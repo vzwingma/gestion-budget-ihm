@@ -39,7 +39,7 @@ Le port 3000 doit être libre (pas de `npm run start:*` en parallèle).
 ## Prérequis (QUA)
 
 - Compte Google de test ; écran de consentement OAuth en mode **« Production »** (en « Testing », le refresh token expire après 7 jours).
-- Utilisateur du compte de test en base QUA, avec les droits `DROIT_CLOTURE_BUDGET` et `DROIT_CREATE_OPERATION`.
+- Utilisateur du compte de test en base QUA, avec le droit `DROIT_CLOTURE_BUDGET` (`DROIT_CREATE_OPERATION` est ajouté par l'IHM, pas stocké en base).
 - Compte bancaire `E2E_COMPTE_LIBELLE` appartenant au compte de test, avec un budget du **mois précédent clos** (scénario 4).
 
 ## Variables

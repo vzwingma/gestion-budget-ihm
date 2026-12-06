@@ -2,7 +2,7 @@
 
 **Document :** `.claude/plans/014_gate_e2e_qua_release.plan.md`
 **Date de création :** 2026-12-05
-**Statut :** 🚧 En cours — Gates #0 et #1 ✅ GO 👤 (2026-12-05) ; Phases 1–2 livrées ([rapport](./014_reports/PHASE_1_2_COMPLETION_REPORT.md)), **attente Gate #2**
+**Statut :** 🚧 En cours — Gates #0 et #1 ✅ GO 👤 (2026-12-05) ; Phases 1–2 livrées ([rapport](./014_reports/PHASE_1_2_COMPLETION_REPORT.md)), Gate #2 ✅ GO (2026-12-05) — **Phase 3 (tests de la chaîne) à lancer**
 **Objectif prioritaire :** HIGH
 **Périmètre :** `gestion-budget-ihm` (ce plan, plan maître) + `gestion-budget-serverless` (plan backend [`009_gate_e2e_api_qua_release.plan.md`](https://github.com/vzwingma/gestion-budget-serverless/blob/master/.claude/plans/009_gate_e2e_api_qua_release.plan.md), volet API)
 **ADR associé :** [ADR 010 — Gate e2e QUA avant release PROD](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (`Acceptée`) ; côté backend ADR-012 (`Acceptée`)
@@ -135,4 +135,4 @@ README (lancer les e2e, bouton Release, tag manuel), `docs/ARCHITECTURE.md` (sec
 |---|---|---|---|
 | #0 | 2026-12-05 | ✅ GO | Option C, API backend en Playwright, version calculée, approbation PROD, tag manuel conservé |
 | #1 | 2026-12-05 | ✅ GO | Q1–Q3 tranchées ; ADR 010 `Acceptée` |
-| #2 | — | ⏳ | Phases 1–2 livrées : revue code + écarts (PROD-VALIDATION, contrôle QUA) |
+| #2 | 2026-12-05 | ✅ GO | Suites vertes sur QUA (IHM 5/5, API 10/10) après correctifs PR #800 (sélecteur menu en build prod) et backend #262 ; écarts PROD-VALIDATION et contrôle QUA acceptés |
