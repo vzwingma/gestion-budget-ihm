@@ -319,6 +319,7 @@ Le backend renvoie désormais, pour un compte **inactif** sans budget du mois de
 | Type | Framework | Emplacement | Couverture cible |
 |---|---|---|---|
 | Unitaires | Vitest + React Testing Library | `src/**/*.test.tsx` / `*.test.ts` | ≥80% |
+| e2e QUA | Playwright (`@playwright/test`, Chromium) | `e2e/specs/` (5 scénarios) | — (gate de release, `npm run e2e`) |
 
 Commande pour lancer les tests : `npm run test:coverage`  
 Rapport de couverture : `coverage/lcov.info`  
@@ -357,6 +358,7 @@ Qualité : SonarCloud (organisation `vzwingma-github`, projet `vzwingma_gestion-
 | 007 | [Migration déploiement S3 `reggionick/s3-deploy` → AWS CLI natif](./adr/007-migration-s3-deploy-aws-cli.md) | ✅ Acceptée | 2026-10-25 |
 | 008 | [Gestion des erreurs HTTP et de la session](./adr/008-gestion-erreurs-http-et-session.md) | ✅ Acceptée | 2026-11-04 |
 | 009 | [Expiration de session et routes protégées](./adr/009-expiration-session-routes-protegees.md) | ✅ Acceptée | 2026-11-24 |
+| 010 | [Gate e2e Playwright sur la QUA avant release PROD](./adr/010-gate-e2e-qua-avant-release-prod.md) | ✅ Acceptée | 2026-12-05 |
 
 > 💡 Chaque nouvelle décision architecturale majeure doit faire l'objet d'un ADR. Voir `docs/adr/` pour les détails.
 
@@ -389,12 +391,23 @@ Qualité : SonarCloud (organisation `vzwingma-github`, projet `vzwingma_gestion-
 |---|---|---|
 | Développement | `http://localhost:3000` | `npm run start:dev` |
 | QUA (staging) | CloudFront `E1PBK2ENEPNHGV` | Push sur `master` |
-| Production | CloudFront prod | Tag `v*` |
+| Production | CloudFront prod | Bouton **Release** (`release.yml`) ou tag `v*` poussé à la main — après e2e QUA verts + approbation |
 
 Pipeline CI/CD : GitHub Actions — `.github/workflows/`
-- `build-on-master.yml` : build QUA → lint → tests → SonarCloud → deploy S3 `budget-app-ihm-qua` (eu-west-3)
-- `build-on-tags.yml` : build PROD → deploy S3 prod
+- `build-on-master.yml` : build QUA → lint → tests → SonarCloud → deploy S3 `budget-app-ihm-qua` (eu-west-3) → invalidation CloudFront → **e2e QUA**
+- `e2e-qua.yml` (réutilisable) : tests e2e Playwright sur la QUA réelle (artefact `playwright-report-ihm`)
+- `release.yml` (`workflow_dispatch`, incrément `majeure`/`mineure`/`correctif`) : vérif QUA = HEAD `master` → e2e QUA → version calculée + tag → appel de `build-on-tags.yml`
+- `build-on-tags.yml` : (tag manuel : vérif QUA = commit du tag → e2e QUA) → **approbation** (environnement `PROD-VALIDATION`) → build PROD → deploy S3 prod
 - `build-on-all.yml` : build/lint/tests sur toutes les PRs
+
+### Gate e2e QUA avant PROD (AP 014, [ADR 010](./adr/010-gate-e2e-qua-avant-release-prod.md))
+
+Aucun chemin vers la PROD sans e2e verts sur la QUA :
+
+- **Vérification QUA** (`.github/scripts/verifier-commit-qua.sh`) : le dernier déploiement QUA réussi doit être un *push* sur `master` du commit livré. Les PR (Renovate compris) déploient aussi en QUA : une release lancée juste après est **bloquée** → relancer le pipeline master, puis la release.
+- **Version** (`.github/scripts/calculer-version.sh`) : dernier tag `vX.Y.Z` + incrément ; le tag est créé par `GITHUB_TOKEN` (qui ne déclenche pas `push: tags`) → `release.yml` appelle `build-on-tags.yml` en `workflow_call`, qui saute ses jobs QUA ; `build-ihm` et `deploy` portent `if: ${{ !failure() && !cancelled() }}` (sinon « skipped » propagé, rien n'est déployé).
+- **Approbation** : environnement `PROD-VALIDATION` avec relecteur obligatoire (une seule approbation par release).
+- Tests et compte de test : [`e2e/README.md`](../e2e/README.md). Le volet API backend suit la même chaîne (plan serverless 009).
 
 ---
 
