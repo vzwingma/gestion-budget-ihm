@@ -2,7 +2,7 @@
 
 **Document :** `.claude/plans/014_gate_e2e_qua_release.plan.md`
 **Date de création :** 2026-12-05
-**Statut :** 🚧 En cours — Gates #0 et #1 ✅ GO 👤 (2026-12-05) ; Phases 1–2 livrées ([rapport](./014_reports/PHASE_1_2_COMPLETION_REPORT.md)), Gate #2 ✅ GO (2026-12-05) — Phase 3 ✅ (Gate #3 GO 2026-12-06), Phase 4 (documentation) livrée — **attente Gate #4**, puis Phase 5 (rapports GitHub Pages)
+**Statut :** 🚧 En cours — Gates #0 et #1 ✅ GO 👤 (2026-12-05) ; Phases 1–2 livrées ([rapport](./014_reports/PHASE_1_2_COMPLETION_REPORT.md)), Gate #2 ✅ GO (2026-12-05) — Phase 3 ✅ (Gate #3 GO 2026-12-06), Phase 4 ✅ (Gate #4 GO 2026-12-06), Phase 5 (rapports GitHub Pages) livrée — **attente Gate #5**
 **Objectif prioritaire :** HIGH
 **Périmètre :** `gestion-budget-ihm` (ce plan, plan maître) + `gestion-budget-serverless` (plan backend [`009_gate_e2e_api_qua_release.plan.md`](https://github.com/vzwingma/gestion-budget-serverless/blob/master/.claude/plans/009_gate_e2e_api_qua_release.plan.md), volet API)
 **ADR associé :** [ADR 010 — Gate e2e QUA avant release PROD](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (`Acceptée`) ; côté backend ADR-012 (`Acceptée`)
@@ -127,6 +127,8 @@ README (lancer les e2e, bouton Release, tag manuel), `docs/ARCHITECTURE.md` (sec
 - **Acceptation** : rapport consultable après un run master ; un second run l'écrase ; aucune trace ni en-tête sensible dans le site publié (vérifié par recherche de `Bearer`/`X-Api-Key` dans l'artefact Pages) → **Gate #5**.
 - Backend : même mécanique dans `gestion-budget-serverless` (plan 009, Phase 5).
 
+**Réalisation (2026-12-06)** : préparation dans le job `e2e-qua` (environnement QUA, accès aux secrets pour le contrôle) via `.github/scripts/preparer-rapport-pages.py` (copie sans `*.zip` ni viewer `trace/`, redirection racine, contrôle jetons JWT + valeurs de secrets y compris dans le rapport embarqué en base64 ; testé sur un vrai rapport Playwright) puis `upload-pages-artifact` ; job `publier-rapport` (`deploy-pages`, `continue-on-error` : une panne Pages ne bloque pas la release). Contrôle par **valeurs** plutôt que par noms d'en-têtes (`Bearer`/`X-Api-Key` apparaissent légitimement dans le code des specs). Appelants : `pages: write` + `id-token: write` (y compris `release.yml` → `build-on-tags.yml`).
+
 **Décisions 👤 (2026-12-06)** : Q5.1 rapport public ✅ (traces retirées) ; Q5.2 master + Release + tags uniquement ✅ ; publication sous `/playwright`.
 
 ---
@@ -152,4 +154,5 @@ README (lancer les e2e, bouton Release, tag manuel), `docs/ARCHITECTURE.md` (sec
 | #1 | 2026-12-05 | ✅ GO | Q1–Q3 tranchées ; ADR 010 `Acceptée` |
 | #2 | 2026-12-05 | ✅ GO | Suites vertes sur QUA (IHM 5/5, API 10/10) après correctifs PR #800 (sélecteur menu en build prod) et backend #262 ; écarts PROD-VALIDATION et contrôle QUA acceptés |
 | #3 | 2026-12-06 | ✅ GO | Phase 3 : 3/3 verts, échec provoqué bloquant, release v27.2.2 et tag manuel v27.2.3 en PROD ; correctifs #800/#801 |
-| #4 | — | ⏳ | Phase 4 : README (Release), `docs/ARCHITECTURE.md` (pipeline, gate e2e, tests, ADR 010), `e2e/README.md` (CI, prérequis, pièges) |
+| #4 | 2026-12-06 | ✅ GO | Phase 4 : README (Release), `docs/ARCHITECTURE.md` (pipeline, gate e2e, tests, ADR 010), `e2e/README.md` (CI, prérequis, pièges) — PR #804 |
+| #5 | — | ⏳ | Phase 5 : publication GitHub Pages `/playwright` (à valider après un run `master`) |

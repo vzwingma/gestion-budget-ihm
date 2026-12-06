@@ -48,6 +48,9 @@ jobs:
     secrets: inherit
     permissions:
       contents: read
+      # Publication du rapport Playwright sur GitHub Pages (e2e-qua.yml, Phase 5)
+      pages: write
+      id-token: write
 
   tag:
     name: Version et tag
@@ -85,3 +88,6 @@ jobs:
     permissions:
       contents: read
       actions: write
+      # e2e-qua de build-on-tags.yml (sauté ici) déclare ces droits : un job appelé ne peut pas dépasser l'appelant
+      pages: write
+      id-token: write
