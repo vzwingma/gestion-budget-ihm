@@ -2,7 +2,7 @@
 
 **Document :** `.claude/plans/014_gate_e2e_qua_release.plan.md`
 **Date de création :** 2026-12-05
-**Statut :** 🚧 En cours — Gates #0 et #1 ✅ GO 👤 (2026-12-05) ; Phases 1–2 livrées ([rapport](./014_reports/PHASE_1_2_COMPLETION_REPORT.md)), Gate #2 ✅ GO (2026-12-05) — Phase 3 ✅ (Gate #3 GO 2026-12-06), Phase 4 ✅ (Gate #4 GO 2026-12-06), Phase 5 (rapports GitHub Pages) livrée — **attente Gate #5**
+**Statut :** ✅ Clos (2026-12-06) — Gates #0 à #5 ✅ GO 👤. Gate e2e QUA bloquant avant PROD, bouton Release, rapports Playwright publiés sur <https://vzwingma.github.io/gestion-budget-ihm/playwright/>
 **Objectif prioritaire :** HIGH
 **Périmètre :** `gestion-budget-ihm` (ce plan, plan maître) + `gestion-budget-serverless` (plan backend [`009_gate_e2e_api_qua_release.plan.md`](https://github.com/vzwingma/gestion-budget-serverless/blob/master/.claude/plans/009_gate_e2e_api_qua_release.plan.md), volet API)
 **ADR associé :** [ADR 010 — Gate e2e QUA avant release PROD](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (`Acceptée`) ; côté backend ADR-012 (`Acceptée`)
@@ -155,4 +155,9 @@ README (lancer les e2e, bouton Release, tag manuel), `docs/ARCHITECTURE.md` (sec
 | #2 | 2026-12-05 | ✅ GO | Suites vertes sur QUA (IHM 5/5, API 10/10) après correctifs PR #800 (sélecteur menu en build prod) et backend #262 ; écarts PROD-VALIDATION et contrôle QUA acceptés |
 | #3 | 2026-12-06 | ✅ GO | Phase 3 : 3/3 verts, échec provoqué bloquant, release v27.2.2 et tag manuel v27.2.3 en PROD ; correctifs #800/#801 |
 | #4 | 2026-12-06 | ✅ GO | Phase 4 : README (Release), `docs/ARCHITECTURE.md` (pipeline, gate e2e, tests, ADR 010), `e2e/README.md` (CI, prérequis, pièges) — PR #804 |
-| #5 | — | ⏳ | Phase 5 : publication GitHub Pages `/playwright` (à valider après un run `master`) |
+| #5 | 2026-12-06 | ✅ GO | Phase 5 : rapports publiés depuis `master` (PR #805, correctif Sonar inclus) ; prérequis Pages Source = « GitHub Actions » réglé 👤 (avant : le build Pages depuis la branche écrasait `/playwright`). Clôture du plan |
+
+## Clôture (2026-12-06)
+
+- Livré : e2e Playwright IHM sur QUA (5 scénarios), bloquant sur `master`, bouton Release et tag manuel ; approbation PROD-VALIDATION ; rapport publié sur GitHub Pages (`/playwright`, sans traces, contrôle anti-fuite).
+- Suivis hors plan : e2e de `master` annulable par des runs de PR concurrents (groupe de concurrence `e2e-qua-ihm` partagé, une seule exécution en attente) ; PR Renovate #806/#807 (actions Pages v5) ; `.github/scripts/preparer-rapport-pages.py` dupliqué dans le dépôt backend.

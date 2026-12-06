@@ -10,7 +10,6 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 
 | # | Plan | Statut | Emplacement |
 |---|---|---|---|
-| 014 | Gate e2e Playwright en QUA avant release PROD (bouton Release, tag calculé ; volet API backend : plan serverless 009) | 🚧 En cours — Phases 1–5 livrées (Gate #4 GO), attente Gate #5 (rapports GitHub Pages) | [`014_gate_e2e_qua_release.plan.md`](./014_gate_e2e_qua_release.plan.md) |
 
 ADR associé (014) : [`docs/adr/010-gate-e2e-qua-avant-release-prod.md`](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (Acceptée)
 
@@ -31,6 +30,7 @@ ADR associé (014) : [`docs/adr/010-gate-e2e-qua-avant-release-prod.md`](../../d
 | 011 | Impacts IHM de la Phase 1 backend (bandeau F3, filtre Analyses, codes métier, écrans d'erreur) | ✅ Clos (2026-11-20) — Phases 1, 2 et 3 livrées et mergées (PR #743, #749, #755) ; dette restante (2 items acceptés) dans le plan | [`011_impacts_ihm_phase1_backend.plan.md`](./011_impacts_ihm_phase1_backend.plan.md) |
 | 012 | Correctif doublon de création d'opération (issue #759 : id backend écrasé → « réaliser » insère un doublon) | ✅ Clos (2026-11-24) — Gates #0–#4 ✅ ; code mergé (PR #766) ; B livré (serverless #238/#239) | [`012_correctif_doublon_creation_operation.plan.md`](./012_correctif_doublon_creation_operation.plan.md) |
 | 013 | Conflits de budget et 503 d'authentification (issue #776) | ✅ Clos (2026-12-03) — Gates #0–#4 ✅ ; code mergé (PR #777, #779, #781, #791), clôture et rapports de phase (PR #794) | [`013_gestion-conflits-budget.plan.md`](./013_gestion-conflits-budget.plan.md) |
+| 014 | Gate e2e Playwright en QUA avant release PROD (bouton Release, tag calculé, rapports sur GitHub Pages ; volet API backend : plan serverless 009) | ✅ Clos (2026-12-06) — Gates #0–#5 ✅ ; PR #798, #800–#805 | [`014_gate_e2e_qua_release.plan.md`](./014_gate_e2e_qua_release.plan.md) |
 | 008 (doublon) | `008_gestion_401_auth_oidc_backend.plan.md` — copie périmée du plan 010 (renumérotation du 2026-11-15) | ⛔ Obsolète (audit 2026-12-01), fichier supprimé par le 👤 — référence : plan 010 | — |
 | 009 (doublon) | `009_impacts_ihm_phase1_backend.plan.md` — copie périmée du plan 011 (renumérotation du 2026-11-15) | ⛔ Obsolète (audit 2026-12-01), fichier supprimé par le 👤 — référence : plan 011 | — |
 
