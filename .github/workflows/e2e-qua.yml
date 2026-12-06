@@ -24,9 +24,11 @@ jobs:
     timeout-minutes: 20
     outputs:
       site: ${{ steps.site.outputs.publier }}
-    # Une seule exécution à la fois sur la QUA (données du compte de test partagées)
+    # Une seule exécution à la fois par groupe (données du compte de test partagées).
+    # Groupe PR distinct : GitHub ne garde qu'un run en attente par groupe, une PR remplacerait sinon
+    # l'e2e master/Release/tag en attente (AP 015).
     concurrency:
-      group: e2e-qua-ihm
+      group: ${{ github.event_name == 'pull_request' && 'e2e-qua-ihm-pr' || 'e2e-qua-ihm' }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
