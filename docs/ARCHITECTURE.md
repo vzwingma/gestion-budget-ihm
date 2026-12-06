@@ -395,7 +395,7 @@ Qualité : SonarCloud (organisation `vzwingma-github`, projet `vzwingma_gestion-
 
 Pipeline CI/CD : GitHub Actions — `.github/workflows/`
 - `build-on-master.yml` : build QUA → lint → tests → SonarCloud → deploy S3 `budget-app-ihm-qua` (eu-west-3) → invalidation CloudFront → **e2e QUA**
-- `e2e-qua.yml` (réutilisable) : tests e2e Playwright sur la QUA réelle (artefact `playwright-report-ihm`)
+- `e2e-qua.yml` (réutilisable) : tests e2e Playwright sur la QUA réelle (artefact `playwright-report-ihm` ; dernier rapport de `master`/Release/tag publié sur GitHub Pages sous `/playwright`, sans traces)
 - `release.yml` (`workflow_dispatch`, incrément `majeure`/`mineure`/`correctif`) : vérif QUA = HEAD `master` → e2e QUA → version calculée + tag → appel de `build-on-tags.yml`
 - `build-on-tags.yml` : (tag manuel : vérif QUA = commit du tag → e2e QUA) → **approbation** (environnement `PROD-VALIDATION`) → build PROD → deploy S3 prod
 - `build-on-all.yml` : build/lint/tests sur toutes les PRs

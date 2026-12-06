@@ -162,3 +162,6 @@ jobs:
     secrets: inherit
     permissions:
       contents: read
+      # Publication du rapport Playwright sur GitHub Pages (e2e-qua.yml, Phase 5)
+      pages: write
+      id-token: write

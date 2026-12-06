@@ -74,6 +74,8 @@ Les opérations créées portent le préfixe `[E2E] <run id>` et sont supprimée
 ## Dans la CI
 
 - `e2e-qua.yml` : après chaque déploiement QUA de `master`, et rappelé par le bouton Release (`release.yml`) et le tag manuel (`build-on-tags.yml`). Un échec bloque la PROD. Artefact : `playwright-report-ihm`.
+- Dernier rapport (runs `master`, Release et tags `v*`, réussis ou en échec) publié sur GitHub Pages : <https://vzwingma.github.io/gestion-budget-ihm/playwright/>. Chaque publication écrase la précédente. Les traces (`*.zip`, en-têtes d'authentification en clair) sont retirées et le site est contrôlé (aucun jeton JWT ni valeur de secret, sinon pas de publication) par `.github/scripts/preparer-rapport-pages.py`. Les runs de PR ne publient pas (artefact seulement). Un échec de publication ne bloque pas la release.
+- Prérequis Pages : Settings → Pages → Source = « GitHub Actions » ; environnement `github-pages` autorisant `master` et les tags `v*`.
 - Prérequis GitHub : environnement `QUA` (variables `E2E_BASE_URL`, `E2E_COMPTE_LIBELLE` ; secrets `OIDC_CLIENT_ID`/`OIDC_CLIENT_SECRET`, `E2E_GOOGLE_REFRESH_TOKEN`) ; environnement `PROD-VALIDATION` avec relecteur obligatoire.
 - Le client OAuth du refresh token doit être celui accepté par le backend QUA (`OIDC_JWT_ID_APPUSERCONTENT`) : sinon 401 → déconnexion de l'IHM → tous les scénarios échouent.
 - Sélecteurs : pas de `data-testid` MUI en build de production (retiré par MUI) → rôles, libellés ou classes.
