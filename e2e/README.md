@@ -70,3 +70,10 @@ Relancer `npm run e2e:refresh-token` avec le compte de test, puis mettre à jour
 ## Données
 
 Les opérations créées portent le préfixe `[E2E] <run id>` et sont supprimées en fin de scénario ; un résidu en cas d'échec est toléré (décision 👤).
+
+## Dans la CI
+
+- `e2e-qua.yml` : après chaque déploiement QUA de `master`, et rappelé par le bouton Release (`release.yml`) et le tag manuel (`build-on-tags.yml`). Un échec bloque la PROD. Artefact : `playwright-report-ihm`.
+- Prérequis GitHub : environnement `QUA` (variables `E2E_BASE_URL`, `E2E_COMPTE_LIBELLE` ; secrets `OIDC_CLIENT_ID`/`OIDC_CLIENT_SECRET`, `E2E_GOOGLE_REFRESH_TOKEN`) ; environnement `PROD-VALIDATION` avec relecteur obligatoire.
+- Le client OAuth du refresh token doit être celui accepté par le backend QUA (`OIDC_JWT_ID_APPUSERCONTENT`) : sinon 401 → déconnexion de l'IHM → tous les scénarios échouent.
+- Sélecteurs : pas de `data-testid` MUI en build de production (retiré par MUI) → rôles, libellés ou classes.

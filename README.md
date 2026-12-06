@@ -68,7 +68,20 @@ npm run lint
 
 # Build de production
 npm run build
+
+# Tests e2e Playwright sur la QUA (voir e2e/README.md)
+npm run e2e
 ```
+
+---
+
+## Mise en production (Release)
+
+La PROD n'est déployée qu'après des **tests e2e Playwright verts sur la QUA** (AP 014, [ADR 010](docs/adr/010-gate-e2e-qua-avant-release-prod.md)) :
+
+- **Bouton Release** : Actions → *Release IHM (QUA → PROD)* → *Run workflow* sur `master`, choisir l'incrément. Le workflow vérifie que la QUA exécute HEAD de `master`, relance les e2e, crée le tag `vX.Y.Z` puis attend l'approbation (environnement `PROD-VALIDATION`).
+- **Tag manuel** : `git tag vX.Y.Z origin/master && git push origin vX.Y.Z` → mêmes contrôles (QUA, e2e) puis approbation.
+- Ne pas fusionner/mettre à jour une PR (Renovate compris) juste avant : elle redéploie la QUA et bloque la release.
 
 Voir le [contrat API des enums](docs/ARCHITECTURE.md#contrat-api-des-enums) :
 normalisation des valeurs legacy en requêtes/réponses, sans mutation, valeurs inconnues rejetées.
