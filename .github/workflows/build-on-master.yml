@@ -10,7 +10,8 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Jamais d'annulation d'un run master / tag : seuls les runs de PR sont remplacés (AP 015)
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -128,6 +129,10 @@ jobs:
       contents: read
       actions: write
     name: deploy to S3 QUA
+    # File d'attente sans annulation ; groupe PR distinct pour qu'une PR ne remplace jamais un déploiement master en attente (AP 015)
+    concurrency:
+      group: ${{ github.event_name == 'pull_request' && 'deploy-qua-ihm-pr' || 'deploy-qua-ihm' }}
+      cancel-in-progress: false
     needs: [ build, tests, sonarcloud ]
     steps:
       - uses: actions/checkout@v7
