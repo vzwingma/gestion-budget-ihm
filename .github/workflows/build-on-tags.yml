@@ -84,6 +84,8 @@ jobs:
   # BUILD
   build-ihm:
     needs: [ approbation-prod ]
+    # Les jobs QUA ignorés (appel par le bouton Release) propagent le « skipped » : condition explicite
+    if: ${{ !failure() && !cancelled() }}
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
     environment: PROD
@@ -147,6 +149,8 @@ jobs:
       contents: read
     name: deploy to S3 PROD
     needs: [ build-ihm, tests ]
+    # Les jobs QUA ignorés (appel par le bouton Release) propagent le « skipped » : condition explicite
+    if: ${{ !failure() && !cancelled() }}
     steps:
       - uses: actions/checkout@v7
         with:
