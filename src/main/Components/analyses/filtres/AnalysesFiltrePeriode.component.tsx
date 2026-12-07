@@ -1,31 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import {
-
     Stack,
     Radio,
     RadioGroup,
     FormControlLabel,
     FormControl,
-    Button,
-    ButtonGroup,
     Typography,
     Box,
-    CircularProgress,
-    TextField
+    CircularProgress
 } from '@mui/material';
-import { AnalysesPeriodeModel } from '../../../Models/analyses/AnalysesPeriode.model.ts';
+import type { AnalysesPeriodeModel } from '../../../Models/analyses/AnalysesPeriode.model.ts';
 import { getValidPeriodesForCompte } from '../Analyses.extservices.ts';
 import { debug } from "../../../Utils/Debug.utils.ts";
 import { useFetch } from '../../../hooks/useFetch.ts';
-import CompteBancaireModel from "../../../Models/budgets/CompteBancaire.model.ts";
+import type CompteBancaireModel from "../../../Models/budgets/CompteBancaire.model.ts";
+import { calculerDuree, appliquerRaccourci, normaliserPeriode, formatMonth } from './AnalysesFiltrePeriode.controller.ts';
+import type { TypeRaccourci } from './AnalysesFiltrePeriode.controller.ts';
+import { ChampMoisComponent } from './subcomponents/ChampMois.component.tsx';
+import { RaccourcisPeriodeActionsComponent } from './actions/RaccourcisPeriodeActions.component.tsx';
 
 export interface AnalysesFiltrePeriodeProps {
     periode: AnalysesPeriodeModel;
     selectedCompte: CompteBancaireModel | null;
     onChange: (periode: AnalysesPeriodeModel) => void;
 }
-
-
 
 /**
  * Composant pour le filtre de période dans les analyses.
@@ -57,91 +55,26 @@ export const AnalysesFiltrePeriodeComponent: React.FC<AnalysesFiltrePeriodeProps
     const aujourdhui = new Date();
     const moisCourant = aujourdhui.getMonth();
     const anneeCourante = aujourdhui.getFullYear();
-    const formatMonth = (date: Date): string => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
     const todayMonth = formatMonth(aujourdhui);
     const minBudgetMonth = dateMinBudget ? formatMonth(dateMinBudget) : undefined;
     const maxBudgetMonth = dateMaxBudget ? formatMonth(dateMaxBudget) : todayMonth;
 
-
-    /** Calcule la durée de la période en mois */
-    const calculerDuree = (): number => {
-        if (vuePeriode) {
-            if (dateDebut && dateFin) {
-                const diffMois = (dateFin.getFullYear() - dateDebut.getFullYear()) * 12 +
-                    (dateFin.getMonth() - dateDebut.getMonth()) + 1;
-                return Math.max(1, diffMois);
-            }
-        } else {
-            return 1;
-        }
-        return 0;
-    };
-
-    /** Applique un raccourci de période 
-     * @param moisRecul nombre de mois à reculer pour le raccourci
-     * @param typeRaccourci type de raccourci (optionnel) : 'annee-courante' ou 'annee-precedente'
-     */
-    const appliquerRaccourci = (moisRecul: number, typeRaccourci?: 'annee-courante' | 'annee-precedente') => {
+    /** Applique un raccourci de période (bornes clampées sur l'intervalle valide du compte) */
+    const appliquerRaccourciPeriode = (moisRecul: number, typeRaccourci?: TypeRaccourci) => {
         setVuePeriode(true);
-        let debut: Date;
-        let fin: Date = new Date(anneeCourante, moisCourant, 1);
-
-        if (typeRaccourci === 'annee-courante') {
-            debut = new Date(anneeCourante, 0, 1);
-        } else if (typeRaccourci === 'annee-precedente') {
-            debut = new Date(anneeCourante - 1, 0, 1);
-            fin = new Date(anneeCourante - 1, 11, 1);
-        } else {
-            debut = new Date(anneeCourante, moisCourant - moisRecul + 1, 1);
-        }
-
-        if (dateMinBudget && debut < dateMinBudget) {
-            debut = new Date(dateMinBudget);
-        }
-
-        if (dateMaxBudget && fin > dateMaxBudget) {
-            fin = new Date(dateMaxBudget);
-        }
-
-        if (debut > fin) {
-            if (dateMinBudget && dateMaxBudget) {
-                debut = new Date(dateMinBudget);
-                fin = new Date(dateMaxBudget);
-            } else {
-                debut = new Date(fin);
-            }
-        }
-
+        const { debut, fin } = appliquerRaccourci(moisRecul, typeRaccourci, anneeCourante, moisCourant, dateMinBudget, dateMaxBudget);
         setDateDebut(debut);
         setDateFin(fin);
     };
 
     /** Effet pour notifier le parent du changement de période */
     useEffect(() => {
-        let periodeDebutNormalisee = (dateDebut || new Date());
-        let periodeFinNormalisee = (dateFin || new Date());
-
-        if (vuePeriode && dateDebut && dateFin) {
-            const diffMois = (dateFin.getFullYear() - dateDebut.getFullYear()) * 12 +
-                (dateFin.getMonth() - dateDebut.getMonth()) + 1;
-
-            if (diffMois > 12) {
-                periodeDebutNormalisee = new Date(dateFin.getFullYear(), dateFin.getMonth() - 11, 1);
-
-                if (dateDebut.getTime() !== periodeDebutNormalisee.getTime()) {
-                    setDateDebut(periodeDebutNormalisee);
-                }
-            }
+        const { periodeDebut, periodeFin, dateDebutAjustee } = normaliserPeriode(vuePeriode, dateDebut, dateFin);
+        if (dateDebutAjustee) {
+            setDateDebut(dateDebutAjustee);
         }
-
-        const nouvellePeriode: AnalysesPeriodeModel = {
-            vuePeriode: vuePeriode,
-            periodeDebut: periodeDebutNormalisee,
-            periodeFin: periodeFinNormalisee
-        };
-        onChange(nouvellePeriode);
+        onChange({ vuePeriode, periodeDebut, periodeFin });
     }, [vuePeriode, dateDebut, dateFin, onChange]);
-
 
     return (
         <Stack direction="column" spacing={2} sx={{ paddingLeft: 2 }}>
@@ -156,77 +89,43 @@ export const AnalysesFiltrePeriodeComponent: React.FC<AnalysesFiltrePeriodeProps
             </Stack>
 
             {!vuePeriode && (
-                <TextField
-                    label="Mois" type="month"
-                    variant='standard' size={'small'}
+                <ChampMoisComponent
+                    label="Mois"
                     value={dateFin ? formatMonth(dateFin) : todayMonth}
-                    onChange={(e) => {
-                        const [year, month] = e.target.value.split('-');
-                        setDateDebut(new Date(Number.parseInt(year), Number.parseInt(month) - 1, 1));
-                        setDateFin(new Date(Number.parseInt(year), Number.parseInt(month) - 1, 1));
-                    }}
-                    slotProps={{
-                        inputLabel: { shrink: true },
-                        htmlInput: {
-                            min: minBudgetMonth,
-                            max: maxBudgetMonth
-                        }
-                    }}
+                    min={minBudgetMonth}
+                    max={maxBudgetMonth}
+                    onChange={(date) => { setDateDebut(date); setDateFin(date); }}
                 />
             )}
 
             {vuePeriode && (
                 <>
                     <Stack direction="row" spacing={5}>
-                        <TextField
-                            label="Début" type="month"
-                            variant='standard' size={'small'}
-                            sx={{ minWidth: '45%' }}
+                        <ChampMoisComponent
+                            label="Début"
                             value={dateDebut ? formatMonth(dateDebut) : ''}
-                            onChange={(e) => {
-                                const [year, month] = e.target.value.split('-');
-                                setDateDebut(new Date(Number.parseInt(year), Number.parseInt(month) - 1, 1));
-                            }}
-                            slotProps={{
-                                inputLabel: { shrink: true },
-                                htmlInput: {
-                                    min: minBudgetMonth,
-                                    max: dateFin ? formatMonth(dateFin) : maxBudgetMonth
-                                }
-                            }}
-                        />
-                        <TextField
-                            label="Fin" type="month"
-                            variant='standard' size={'small'}
+                            min={minBudgetMonth}
+                            max={dateFin ? formatMonth(dateFin) : maxBudgetMonth}
                             sx={{ minWidth: '45%' }}
+                            onChange={setDateDebut}
+                        />
+                        <ChampMoisComponent
+                            label="Fin"
                             value={dateFin ? formatMonth(dateFin) : ''}
-                            onChange={(e) => {
-                                const [year, month] = e.target.value.split('-');
-                                setDateFin(new Date(Number.parseInt(year), Number.parseInt(month) - 1, 1));
-                            }}
-                            slotProps={{
-                                inputLabel: { shrink: true },
-                                htmlInput: {
-                                    min: dateDebut ? formatMonth(dateDebut) : minBudgetMonth,
-                                    max: maxBudgetMonth
-                                }
-                            }}
+                            min={dateDebut ? formatMonth(dateDebut) : minBudgetMonth}
+                            max={maxBudgetMonth}
+                            sx={{ minWidth: '45%' }}
+                            onChange={setDateFin}
                         />
                     </Stack>
 
                     <Box>
                         <Typography variant="body2">
-                            Durée : {calculerDuree()} mois
+                            Durée : {calculerDuree(vuePeriode, dateDebut, dateFin)} mois
                         </Typography>
                     </Box>
 
-                    <ButtonGroup variant="outlined" size="small">
-                        <Button onClick={() => appliquerRaccourci(3)}>3 mois</Button>
-                        <Button onClick={() => appliquerRaccourci(6)}>6 mois</Button>
-                        <Button onClick={() => appliquerRaccourci(12)}>12 mois</Button>
-                        <Button onClick={() => appliquerRaccourci(0, 'annee-courante')}>Année courante</Button>
-                        <Button onClick={() => appliquerRaccourci(0, 'annee-precedente')}>Année précédente</Button>
-                    </ButtonGroup>
+                    <RaccourcisPeriodeActionsComponent onRaccourci={appliquerRaccourciPeriode} />
 
                     <Typography variant="caption" color="text.secondary">
                         12 mois maximum
