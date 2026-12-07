@@ -2,7 +2,7 @@ import React from 'react';
 import { renderHook } from '@testing-library/react';
 import { describe, test, expect, vi } from 'vitest';
 import { BudgetContext, useBudgetContext } from './useBudgetContext.ts';
-import * as Provider from '../Models/contextProvider/BudgetContextProvider.tsx';
+import * as Provider from './contextProvider/BudgetContextProvider.tsx';
 
 describe('useBudgetContext', () => {
 

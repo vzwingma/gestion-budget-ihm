@@ -4,7 +4,7 @@ import {render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import {BudgetPage} from './Budget.component.tsx';
-import {BudgetContextProvider} from '../../../Models/contextProvider/BudgetContextProvider.tsx';
+import {BudgetContextProvider} from '../../../hooks/contextProvider/BudgetContextProvider.tsx';
 import BudgetMensuelModel from '../../../Models/budgets/BudgetMensuel.model.ts';
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
 import {OPERATION_ETATS_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';

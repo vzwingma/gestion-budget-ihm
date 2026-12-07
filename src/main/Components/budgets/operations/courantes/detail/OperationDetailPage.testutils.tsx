@@ -8,7 +8,7 @@ import {
     BudgetSelectionContext,
     CurrentBudgetContext,
     useBudgetContext
-} from '../../../../../Models/contextProvider/BudgetContextProvider.tsx';
+} from '../../../../../hooks/contextProvider/BudgetContextProvider.tsx';
 import type { BudgetSelectionContextType, CurrentBudgetContextType } from '../../../../../hooks/useBudgetContext.ts';
 import { FILTRE_OPERATIONS_VIDE } from '../../../../../Utils/OperationsFilter.utils.ts';
 import BudgetMensuelModel from '../../../../../Models/budgets/BudgetMensuel.model.ts';

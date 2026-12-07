@@ -5,7 +5,7 @@ import { OperationDetailCategorieType } from './OperationDetailCategorieType.com
 import { getAffichageIntercompteRO, OperationDetailIntercompte } from './OperationDetailIntercompte.component.tsx';
 import { BUSINESS_GUID } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
 import CompteBancaireModel from '../../../../../../Models/budgets/CompteBancaire.model.ts';
-import { useBudgetContext } from '../../../../../../Models/contextProvider/BudgetContextProvider.tsx';
+import { useBudgetContext } from '../../../../../../hooks/contextProvider/BudgetContextProvider.tsx';
 import { isInCreateMode } from '../OperationDetailPage.controller.ts';
 import { OperationDetailCategoriesSectionProps } from "../OperationDetailPage.props.ts";
 

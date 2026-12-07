@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { useBudgetPageData } from './useBudgetPageData.ts';
-import { BudgetContextProvider, useBudgetContext } from '../../../Models/contextProvider/BudgetContextProvider.tsx';
+import { BudgetContextProvider, useBudgetContext } from '../../../hooks/contextProvider/BudgetContextProvider.tsx';
 import BudgetMensuelModel from '../../../Models/budgets/BudgetMensuel.model.ts';
 import { createNewOperation } from '../../../Models/budgets/Operation.model.ts';
 import { UTILISATEUR_DROITS } from '../../../Utils/AppBusinessEnums.constants.ts';

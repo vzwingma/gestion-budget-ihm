@@ -8,7 +8,7 @@ import {
     useBudgetSelection,
     useCurrentBudget
 } from './useBudgetContext.ts';
-import { BudgetContextProvider } from '../Models/contextProvider/BudgetContextProvider.tsx';
+import { BudgetContextProvider } from './contextProvider/BudgetContextProvider.tsx';
 
 /**
  * Tests de la scission du contexte budget (AP 006 - T6 / T20) :

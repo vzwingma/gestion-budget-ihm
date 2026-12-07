@@ -1,9 +1,9 @@
 import React, {JSX, useMemo, useState} from "react";
-import BudgetMensuelModel from "../budgets/BudgetMensuel.model.ts";
-import OperationModel from "../budgets/Operation.model.ts";
-import CompteBancaireModel from "../budgets/CompteBancaire.model.ts";
-import CategorieOperationModel from "../budgets/CategorieOperation.model.ts";
-import { BudgetContext, BudgetSelectionContext, CurrentBudgetContext } from "../../hooks/useBudgetContext.ts";
+import BudgetMensuelModel from "../../Models/budgets/BudgetMensuel.model.ts";
+import OperationModel from "../../Models/budgets/Operation.model.ts";
+import CompteBancaireModel from "../../Models/budgets/CompteBancaire.model.ts";
+import CategorieOperationModel from "../../Models/budgets/CategorieOperation.model.ts";
+import { BudgetContext, BudgetSelectionContext, CurrentBudgetContext } from "../useBudgetContext.ts";
 import { FILTRE_OPERATIONS_VIDE, FiltreOperations } from "../../Utils/OperationsFilter.utils.ts";
 
 /**
@@ -11,7 +11,7 @@ import { FILTRE_OPERATIONS_VIDE, FiltreOperations } from "../../Utils/Operations
  * (AP 006 - T11). Ré-exportés ici pour conserver la compatibilité avec tous les imports existants
  * (`from ".../BudgetContextProvider.tsx"`).
  */
-export { BudgetContext, BudgetSelectionContext, CurrentBudgetContext, useBudgetContext, useBudgetSelection, useCurrentBudget } from "../../hooks/useBudgetContext.ts";
+export { BudgetContext, BudgetSelectionContext, CurrentBudgetContext, useBudgetContext, useBudgetSelection, useCurrentBudget } from "../useBudgetContext.ts";
 
 /**
  * Budget context provider

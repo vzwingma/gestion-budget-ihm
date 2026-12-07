@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, type Mock, test, vi } from 'vitest';
 
 import { useOperationEditForm } from './useOperationEditForm.ts';
-import { BudgetContextProvider, useBudgetContext } from '../../../../../Models/contextProvider/BudgetContextProvider.tsx';
+import { BudgetContextProvider, useBudgetContext } from '../../../../../hooks/contextProvider/BudgetContextProvider.tsx';
 import { toast } from 'react-toastify';
 import { saveOperation, saveOperationIntercompte } from './OperationDetailPage.extservices.ts';
 import {

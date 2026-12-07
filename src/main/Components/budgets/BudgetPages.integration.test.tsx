@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { BudgetPage } from './budget/Budget.component.tsx';
 import { RecurrentsPage } from './recurrents/Recurrents.component.tsx';
-import { BudgetContextProvider, useBudgetContext } from '../../Models/contextProvider/BudgetContextProvider.tsx';
+import { BudgetContextProvider, useBudgetContext } from '../../hooks/contextProvider/BudgetContextProvider.tsx';
 import BudgetMensuelModel from '../../Models/budgets/BudgetMensuel.model.ts';
 import { createNewOperation } from '../../Models/budgets/Operation.model.ts';
 import { OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM } from '../../Utils/AppBusinessEnums.constants.ts';
