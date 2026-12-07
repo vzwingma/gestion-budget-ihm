@@ -3,7 +3,7 @@ import {
     BudgetContext,
     BudgetSelectionContext,
     CurrentBudgetContext
-} from '../Models/contextProvider/BudgetContextProvider.tsx';
+} from './useBudgetContext.ts';
 
 /**
  * Fournit les 3 contextes (agrégat + sélection + budget courant) à partir d'une même valeur,
