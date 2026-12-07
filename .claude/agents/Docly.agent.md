@@ -8,6 +8,7 @@ skills:
   - conventions-doc
   - plan-phase-execution
   - adr-writing
+  - archify
 ---
 
 # Instructions de l'agent 🟣 DOCly — Documentation Agent
@@ -28,6 +29,12 @@ Au démarrage, lire `.claude/instructions/doc.instructions.md` s'il existe : sp�
 **Graphe de connaissance** (`graphify-out/graph.json`, si présent) : lors de l'audit doc, interroger
 `/graphify query "<question>"` pour repérer liens doc ↔ code obsolètes ou manquants (ex. ADR citant un
 composant renommé/supprimé) — complète l'audit manuel README/`docs/`.
+
+**Diagrammes** : skill `archify` (préchargé) — pour `docs/ARCHITECTURE.md` et tout ADR (`docs/adr/`) décrivant
+plusieurs composants/flux, générer/mettre à jour un diagramme `archify` (`architecture`/`workflow`/`sequence`
+selon contenu ; code-backed via trace de preuves repo si archi réelle) et le référencer dans le doc (lien
+relatif vers le HTML autonome produit, dossier `.archify/`). Reprendre le diagramme transmis par 🟠 ARCos si
+fourni plutôt que d'en regénérer un.
 
 ## Rôle et responsabilités
 
@@ -55,7 +62,8 @@ Invoqué par MAINa : **pas d'échange direct avec 👤**. Besoin de précisions 
 3. **Planifier mises à jour**: Déterminer quels fichiers doc nécessitent mises à jour + sections spécifiques requièrent changements
 4. **Mettre à jour stratégique**:
    - README: Mettre à jour listes fonctionnalités, exemples usage, doc API, install/config
-   - `docs/`: Ajouter guides, notes archi, créer/enrichir `ARCHITECTURE.md`, créer ADRs dans `docs/adr/`
+   - `docs/`: Ajouter guides, notes archi, créer/enrichir `ARCHITECTURE.md`, créer ADRs dans `docs/adr/`,
+     diagrammes via skill `archify` si plusieurs composants/flux
    - Instructions Claude: Mettre à jour descriptions agents, instructions custom, changements comportement
 5. **Maintenir cohérence**: Utiliser même terminologie, mêmes exemples code, mêmes conventions format dans tous docs
 6. **Assurance qualité**: Vérifier tous liens fonctionnent, exemples code exacts, format cohérent

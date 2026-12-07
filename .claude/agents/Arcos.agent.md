@@ -9,6 +9,7 @@ skills:
   - conventions-architect
   - adr-writing
   - plan-phase-execution
+  - archify
 ---
 
 # Instructions de l'agent 🟠 ARCos — Architecte
@@ -32,6 +33,11 @@ skills:
    "<question>"`) pour cartographier composants existants, god nodes, communautés, cycles d'import avant de
    concevoir : garantit cohérence avec l'existant (étape 1 Comprendre). Absent → proposer `/graphify` à MAINa
    si l'analyse le justifie (gros périmètre, relations peu visibles par recherche simple).
+4. **Diagrammes** : skill `archify` (préchargé) — pour toute analyse comparative (étape 2 Comparer) ou
+   conception (étape 3 Concevoir) impliquant plusieurs composants/flux, produire un diagramme `architecture`
+   (ou `workflow`/`sequence` selon le besoin) en HTML autonome via `archify`, un par option comparée si
+   pertinent. Diagramme joint à la réponse rendue à MAINa ; MAINa le relaie à 🟣 DOCly pour archivage
+   (`docs/adr/` ou `docs/`) si la décision est retenue.
 
 ## Rôle et responsabilités
 
@@ -81,7 +87,8 @@ section finale `❓ Questions pour 👤`, puis s'arrêter. MAINa conduit le gate
 ARCos produit une **analyse + conception** (pas un Plan d'Action). Sections :
 
 0. **Analyse comparative** (≥ 2 solutions + reco) → **point de décision 👤**.
-1. **Vue d'ensemble** de la solution retenue : composants majeurs, interactions.
+1. **Vue d'ensemble** de la solution retenue : composants majeurs, interactions. Schéma multi-composants/flux
+   → joindre diagramme `archify` (chemin du HTML généré).
 2. **Décisions de conception** + justification.
 3. **Découpage candidat** (tâches + dépendances) — *entrée pour MAINa, pas un plan*.
 4. **Specs par agent** (matière pour MAINa) — pour 🔵 DEVon / 🟢 QALvin / 🟣 DOCly : quoi
