@@ -1,5 +1,5 @@
 import { TYPES_CATEGORIES_OPERATION_ENUM } from "../../Utils/AppBusinessEnums.constants.ts";
-import CategorieOperationModel from "./CategorieOperation.model.ts";
+import type CategorieOperationModel from "./CategorieOperation.model.ts";
 
 /**
  * Ss Catégorie Opérations model

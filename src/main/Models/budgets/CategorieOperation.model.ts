@@ -1,4 +1,4 @@
-import SsCategorieOperationModel from "./SsCategorieOperation.model.ts";
+import type SsCategorieOperationModel from "./SsCategorieOperation.model.ts";
 
 /**
  * Catégorie Opérations model
