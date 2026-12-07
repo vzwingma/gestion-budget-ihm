@@ -1,7 +1,7 @@
 import BudgetMensuelModel, {Soldes, TotauxParTypeCategorie} from './BudgetMensuel.model.ts';
 import OperationModel, {AutresInfos, createNewOperation} from './Operation.model.ts';
 import OperationEditionModel, {cloneOperation, createNewOperationEdition} from './OperationEdition.model.ts';
-import {OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_CATEGORIES_OPERATION_ENUM, TYPES_OPERATION_ENUM} from '../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_CATEGORIES_OPERATION_ENUM, TYPES_OPERATION_ENUM} from '../../Models/AppBusinessEnums.constants.ts';
 
 describe('Budget models', () => {
 

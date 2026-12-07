@@ -2,7 +2,7 @@ import type { Mock } from 'vitest';
 import {fetchBudget, fetchCategories, fetchPreferenceUtilisateur} from './Budget.extservices.ts';
 import {call} from '../../../Services/ClientHTTP.service.ts';
 import {toast} from 'react-toastify';
-import {UTILISATEUR_DROITS} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {UTILISATEUR_DROITS} from '../../../Models/AppBusinessEnums.constants.ts';
 
 vi.mock('../../../Services/ClientHTTP.service.ts', () => ({
     call: vi.fn()

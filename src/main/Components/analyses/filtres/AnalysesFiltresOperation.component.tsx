@@ -1,6 +1,6 @@
 import React, { JSX } from "react";
 import { Checkbox, FormControlLabel, Grid, Stack, Typography } from "@mui/material";
-import { OPERATION_ETATS_ENUM, TYPES_OPERATION_ENUM } from "../../../Utils/AppBusinessEnums.constants.ts";
+import { OPERATION_ETATS_ENUM, TYPES_OPERATION_ENUM } from "../../../Models/AppBusinessEnums.constants.ts";
 
 export interface AnalysesFiltresOperationProps {
     selectedEtats: OPERATION_ETATS_ENUM[];

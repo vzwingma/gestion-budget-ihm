@@ -2,7 +2,7 @@ import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import SharedOperationsListe, {filterOperationsList} from './OperationsListe.shared.tsx';
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 import {PUCE_ETAT_ENUM, PUCE_SENS_ENUM, PucesFiltre} from '../../../Utils/OperationsFilter.utils.ts';
 
 /** Tests AP 005 - Phase 4 (T4.6) : puces de filtre dans la liste partagée, non-régression texte seul / récurrents */

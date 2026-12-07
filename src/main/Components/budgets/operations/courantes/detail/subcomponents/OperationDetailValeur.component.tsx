@@ -3,7 +3,7 @@ import {InputAdornment, TextField, Typography, useMediaQuery, useTheme} from "@m
 import {EditFormProps, ErrorsFormProps, OPERATION_EDITION_FORM} from "../OperationDetailPage.constants.ts"
 import OperationValue from "../../../../../../Utils/renderers/OperationValue.renderer.tsx"
 import {AddRounded, EuroRounded, RemoveRounded} from '@mui/icons-material'
-import {TYPES_OPERATION_ENUM} from '../../../../../../Utils/AppBusinessEnums.constants.ts'
+import {TYPES_OPERATION_ENUM} from '../../../../../../Models/AppBusinessEnums.constants.ts'
 import { useCurrentBudget } from '../../../../../../hooks/useBudgetContext.ts'
 import OperationEditionModel from '../../../../../../Models/budgets/OperationEdition.model.ts'
 import OperationModel from '../../../../../../Models/budgets/Operation.model.ts'

@@ -1,4 +1,4 @@
-import {UTILISATEUR_DROITS} from './AppBusinessEnums.constants.ts';
+import {UTILISATEUR_DROITS} from '../Models/AppBusinessEnums.constants.ts';
 import {getCompteGroupByOwner, userHasPermission} from './UserData.utils.ts';
 
 describe('UserData.utils', () => {

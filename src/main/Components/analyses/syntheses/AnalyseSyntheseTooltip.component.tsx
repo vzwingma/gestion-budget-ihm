@@ -1,6 +1,6 @@
 import React, { JSX } from "react";
 import { getTypeCategorieRenderer } from "../../shared/OperationItem.renderer.component.tsx";
-import { TYPES_CATEGORIES_OPERATION_ENUM } from "../../../Utils/AppBusinessEnums.constants.ts";
+import { TYPES_CATEGORIES_OPERATION_ENUM } from "../../../Models/AppBusinessEnums.constants.ts";
 import AnalyseTooltip, { AnalyseTooltipRow } from "./AnalyseTooltip.component.tsx";
 
 interface TooltipSyntheseProps {

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import Main from './Main.tsx';
 import { useAuth } from 'react-oidc-context';
-import { BUSINESS_ONGLETS } from './Utils/AppBusinessEnums.constants.ts';
+import { BUSINESS_ONGLETS } from './Models/AppBusinessEnums.constants.ts';
 
 /**
  * Routage de `Main` (React.lazy + Suspense + RouteLoadingFallback).

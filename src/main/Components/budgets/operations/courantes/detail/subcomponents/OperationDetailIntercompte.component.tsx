@@ -9,7 +9,7 @@ import { getOperationIntercompteCatLibelle } from "../../../../../shared/Operati
 import CompteBancaireModel from "../../../../../../Models/budgets/CompteBancaire.model.ts";
 import OperationEditionModel from "../../../../../../Models/budgets/OperationEdition.model.ts";
 import OperationModel from "../../../../../../Models/budgets/Operation.model.ts";
-import { BUSINESS_GUID } from "../../../../../../Utils/AppBusinessEnums.constants.ts";
+import { BUSINESS_GUID } from "../../../../../../Models/AppBusinessEnums.constants.ts";
 import { useAuth } from "react-oidc-context";
 import { getBanqueIconSrc } from "../../../../../../Utils/Banque.utils.ts";
 

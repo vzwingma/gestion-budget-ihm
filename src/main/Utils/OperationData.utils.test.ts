@@ -13,7 +13,7 @@ import {
     sortOperations,
     sortPeriodicOperations
 } from './OperationData.utils.ts';
-import {PERIODES_MENSUALITE_ENUM} from './AppBusinessEnums.constants.ts';
+import {PERIODES_MENSUALITE_ENUM} from '../Models/AppBusinessEnums.constants.ts';
 
 describe('OperationData.utils', () => {
 

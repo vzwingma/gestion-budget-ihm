@@ -7,7 +7,7 @@ import { RecurrentsPage } from './Recurrents.component.tsx';
 import { BudgetContextsWrapper } from '../../../hooks/budgetContexts.testutils.tsx';
 import BudgetMensuelModel from '../../../Models/budgets/BudgetMensuel.model.ts';
 import { createNewOperation } from '../../../Models/budgets/Operation.model.ts';
-import { PERIODES_MENSUALITE_ENUM, UTILISATEUR_DROITS } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { PERIODES_MENSUALITE_ENUM, UTILISATEUR_DROITS } from '../../../Models/AppBusinessEnums.constants.ts';
 
 /**
  * Tests de rendu de RecurrentsPage (filet de sécurité AP 006 - T19, posé avant T1 :

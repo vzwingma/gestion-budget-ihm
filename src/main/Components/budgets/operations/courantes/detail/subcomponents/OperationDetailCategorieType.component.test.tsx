@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { OperationDetailCategorieType } from './OperationDetailCategorieType.component.tsx';
 import { buildBudget, buildOperation, renderWithContexts } from '../OperationDetailPage.testutils.tsx';
 import { cloneOperation } from '../../../../../../Models/budgets/OperationEdition.model.ts';
-import { TYPES_CATEGORIES_OPERATION_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { TYPES_CATEGORIES_OPERATION_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
 describe('OperationDetailCategorieType', () => {
 

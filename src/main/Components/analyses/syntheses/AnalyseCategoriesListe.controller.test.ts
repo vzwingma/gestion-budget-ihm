@@ -4,7 +4,7 @@ import {
     getCategoryTypeColor,
     getSortedSubCategories
 } from './AnalyseCategoriesListe.controller.ts';
-import {TYPES_CATEGORIES_OPERATION_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {TYPES_CATEGORIES_OPERATION_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 import AnalyseCategoriesModel from '../../../Models/analyses/syntheses/AnalyseCategories.model.ts';
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
 

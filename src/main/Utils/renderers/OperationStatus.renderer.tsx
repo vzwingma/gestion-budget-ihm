@@ -4,7 +4,7 @@
 import React, { JSX } from 'react';
 import { FlagCircleRounded, WatchLaterRounded } from '@mui/icons-material';
 import { Tooltip, useMediaQuery, useTheme } from '@mui/material';
-import { OPERATION_STATUS_ENUM } from '../AppBusinessEnums.constants.ts';
+import { OPERATION_STATUS_ENUM } from '../../Models/AppBusinessEnums.constants.ts';
 
 
 interface OperationStatusProps {

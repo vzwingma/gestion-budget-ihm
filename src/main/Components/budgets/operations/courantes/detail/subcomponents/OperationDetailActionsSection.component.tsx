@@ -1,7 +1,7 @@
 import React, { JSX } from 'react'
 import { Button, Grid, Stack, Typography } from "@mui/material";
 import { OperationDetailActions } from '../actions/OperationDetailActions.component.tsx';
-import { OPERATION_ETATS_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_ETATS_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 import { useCurrentBudget } from '../../../../../../hooks/useBudgetContext.ts';
 import { isInCreateMode, isInEditMode } from '../OperationDetailPage.controller.ts';
 import OperationModel from "../../../../../../Models/budgets/Operation.model.ts";

@@ -5,7 +5,7 @@ import { OperationDetailMensualiteSection } from './OperationDetailMensualiteSec
 import { buildOperation, renderWithContexts } from '../OperationDetailPage.testutils.tsx';
 import { createEmptyEditForm, createEmptyErrors } from '../OperationDetailPage.constants.ts';
 import { cloneOperation } from '../../../../../../Models/budgets/OperationEdition.model.ts';
-import { BUSINESS_GUID, PERIODES_MENSUALITE_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { BUSINESS_GUID, PERIODES_MENSUALITE_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
 /** Champ MUI sans label ni nom accessible (select) : accès par id, contrat DOM du formulaire */
 function parId(id: string): HTMLElement | null {

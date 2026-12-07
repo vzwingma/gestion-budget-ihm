@@ -9,7 +9,7 @@ import {
     PERIODES_MENSUALITE_ENUM,
     TYPES_CATEGORIES_OPERATION_ENUM,
     TYPES_OPERATION_ENUM
-} from "../../../../../Utils/AppBusinessEnums.constants.ts";
+} from "../../../../../Models/AppBusinessEnums.constants.ts";
 import { getEventTargetId } from "../../../../../Utils/OperationData.utils.ts";
 import {
     createEmptyErrors,

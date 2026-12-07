@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest';
 import OperationModel from '../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM} from './AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../Models/AppBusinessEnums.constants.ts';
 import {
     ETATS_PAR_PUCE,
     FILTRE_OPERATIONS_VIDE,

@@ -4,7 +4,7 @@ import {render, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import OperationsFilterBar from './OperationsFilterBar.component.tsx';
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 import {
     FILTRE_OPERATIONS_VIDE,
     FiltreOperations,

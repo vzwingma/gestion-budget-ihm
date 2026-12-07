@@ -5,7 +5,7 @@ import {getOperationLibelle} from './OperationItem.renderer.component.tsx';
 import SharedOperationItem from '../budgets/operations/courantes/OperationsListItem.shared.tsx';
 import CompteBancaireModel from '../../Models/budgets/CompteBancaire.model.ts';
 import OperationModel from '../../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM} from '../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../Models/AppBusinessEnums.constants.ts';
 
 const TOUCH_QUERY = '(hover: none) and (pointer: coarse)';
 

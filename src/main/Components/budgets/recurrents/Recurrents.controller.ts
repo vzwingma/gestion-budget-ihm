@@ -1,6 +1,6 @@
 import OperationModel from "../../../Models/budgets/Operation.model.ts";
 import {sortPeriodicOperations} from "../../../Utils/OperationData.utils.ts";
-import {OPERATION_STATUS_ENUM, PERIODES_MENSUALITE_ENUM} from "../../../Utils/AppBusinessEnums.constants.ts";
+import {OPERATION_STATUS_ENUM, PERIODES_MENSUALITE_ENUM} from "../../../Models/AppBusinessEnums.constants.ts";
 import { isDerniereEcheanceRO } from "../operations/recurrentes/details/OperationRecurrenteDetailPage.constants.ts";
 
 /**

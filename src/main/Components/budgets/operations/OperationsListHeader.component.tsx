@@ -1,7 +1,7 @@
 import React, {JSX} from 'react'
 import {Box} from "@mui/material";
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 import {addEndingZeros} from '../../../Utils/OperationData.utils.ts';
 import {getLabelJourSemaineFRFromDate} from '../../../Utils/Date.utils.ts';
 import {GROUPE_A_VALIDER} from '../budget/Budget.controller.ts';

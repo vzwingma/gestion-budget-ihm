@@ -6,7 +6,7 @@ import { saveOperation } from '../OperationDetailPage.extservices.ts';
 import { buildBudget, buildOperation } from '../OperationDetailPage.testutils.tsx';
 import type OperationModel from '../../../../../../Models/budgets/Operation.model.ts';
 import { cloneOperation } from '../../../../../../Models/budgets/OperationEdition.model.ts';
-import { OPERATION_ETATS_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_ETATS_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
 /**
  * Compléments de OperationDetailActions.controller.test.ts : dates selon l'état cible (création / édition),

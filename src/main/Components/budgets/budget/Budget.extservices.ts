@@ -1,5 +1,5 @@
 import CompteBancaireModel from "../../../Models/budgets/CompteBancaire.model.ts";
-import {UTILISATEUR_DROITS} from "../../../Utils/AppBusinessEnums.constants.ts";
+import {UTILISATEUR_DROITS} from "../../../Models/AppBusinessEnums.constants.ts";
 import {call} from "../../../Services/ClientHTTP.service.ts";
 import {callWithNotify} from "../../../Services/CallAndNotify.service.ts";
 import {BACKEND_ENUM, METHODE_HTTP, SERVICES_URL} from "../../../Utils/AppTechEnums.constants.ts";

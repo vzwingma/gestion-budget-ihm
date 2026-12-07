@@ -2,7 +2,7 @@ import {beforeEach, describe, expect, test, vi} from 'vitest';
 import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {MainPage} from './MainPage.component.tsx';
-import {BUSINESS_ONGLETS} from '../../Utils/AppBusinessEnums.constants.ts';
+import {BUSINESS_ONGLETS} from '../../Models/AppBusinessEnums.constants.ts';
 import {fetchComptes} from './MainPage.extservices.ts';
 
 const {setSelectedCompte, state} = vi.hoisted(() => ({setSelectedCompte: vi.fn(), state: {comptes: [] as {id: string, libelle: string}[]}}));

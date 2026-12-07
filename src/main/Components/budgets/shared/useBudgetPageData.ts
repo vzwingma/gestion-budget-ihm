@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BudgetMensuelModel from "../../../Models/budgets/BudgetMensuel.model.ts";
 import OperationModel from "../../../Models/budgets/Operation.model.ts";
-import { UTILISATEUR_DROITS } from "../../../Utils/AppBusinessEnums.constants.ts";
+import { UTILISATEUR_DROITS } from "../../../Models/AppBusinessEnums.constants.ts";
 import { debug } from "../../../Utils/Debug.utils.ts";
 import { getLabelFRFromDate } from "../../../Utils/Date.utils.ts";
 import { useBudgetSelection, useCurrentBudget } from "../../../hooks/useBudgetContext.ts";

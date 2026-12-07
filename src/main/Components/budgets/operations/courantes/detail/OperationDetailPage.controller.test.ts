@@ -5,7 +5,7 @@ import {
     isInCreateMode,
     isInEditMode
 } from './OperationDetailPage.controller.ts';
-import {BUSINESS_GUID, OPERATION_ETATS_ENUM} from '../../../../../Utils/AppBusinessEnums.constants.ts';
+import {BUSINESS_GUID, OPERATION_ETATS_ENUM} from '../../../../../Models/AppBusinessEnums.constants.ts';
 import {createNewOperationEdition} from '../../../../../Models/budgets/OperationEdition.model.ts';
 import {saveOperation, saveOperationIntercompte} from './OperationDetailPage.extservices.ts';
 

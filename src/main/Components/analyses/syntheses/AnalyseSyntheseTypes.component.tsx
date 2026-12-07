@@ -1,7 +1,7 @@
 import React, { JSX, useMemo } from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { TYPES_CATEGORIES_OPERATION_ENUM } from "../../../Utils/AppBusinessEnums.constants.ts";
+import { TYPES_CATEGORIES_OPERATION_ENUM } from "../../../Models/AppBusinessEnums.constants.ts";
 import { getTypeCategorieRenderer } from "../../shared/OperationItem.renderer.component.tsx";
 import AnalyseSyntheseTooltip from "./AnalyseSyntheseTooltip.component.tsx";
 import OperationModel from "../../../Models/budgets/Operation.model.ts";

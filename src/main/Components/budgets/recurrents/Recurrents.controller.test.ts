@@ -1,5 +1,5 @@
 import {getOperationsRecurrentesGroupedByPeriodicity} from './Recurrents.controller.ts';
-import {PERIODES_MENSUALITE_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {PERIODES_MENSUALITE_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 
 vi.mock('../../../Utils/OperationData.utils.ts', () => ({
     sortPeriodicOperations: vi.fn(() => 0)

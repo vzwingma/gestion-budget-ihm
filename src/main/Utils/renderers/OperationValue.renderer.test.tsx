@@ -1,7 +1,7 @@
 import {describe, expect, test} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import OperationValue, {getStyleOperation} from './OperationValue.renderer.tsx';
-import {OPERATION_ETATS_ENUM} from '../AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../Models/AppBusinessEnums.constants.ts';
 import OperationModel from '../../Models/budgets/Operation.model.ts';
 
 describe('OperationValue - explicitPlus', () => {

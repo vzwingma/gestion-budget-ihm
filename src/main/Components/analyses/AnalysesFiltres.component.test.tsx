@@ -5,7 +5,7 @@ import { describe, expect, test, vi } from 'vitest';
 
 import AnalysesFiltres from './AnalysesFiltres.component.tsx';
 import { getDefaultAnalysesFilters } from '../../Models/analyses/AnalysesFilters.model.ts';
-import { OPERATION_ETATS_ENUM, TYPES_OPERATION_ENUM } from '../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_ETATS_ENUM, TYPES_OPERATION_ENUM } from '../../Models/AppBusinessEnums.constants.ts';
 
 /** Filtre de période mocké (service réseau et champs de dates couverts par son propre test) : un bouton de changement */
 vi.mock('./filtres/AnalysesFiltrePeriode.component.tsx', () => ({

@@ -13,7 +13,7 @@ import React, { JSX, useState } from 'react';
 
 import { AddchartRounded, LockOpenRounded, LockRounded, RestartAltRounded } from "@mui/icons-material";
 import { useBudgetSelection, useCurrentBudget } from '../../../../hooks/useBudgetContext.ts';
-import { ACTIONS_BUDGET_ENUM, UTILISATEUR_DROITS } from "../../../../Utils/AppBusinessEnums.constants.ts";
+import { ACTIONS_BUDGET_ENUM, UTILISATEUR_DROITS } from "../../../../Models/AppBusinessEnums.constants.ts";
 import { getEventTargetId } from '../../../../Utils/OperationData.utils.ts';
 import { userHasPermission } from '../../../../Utils/UserData.utils.ts';
 import { CenterComponent } from '../../../shared/CenterComponent.tsx';

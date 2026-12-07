@@ -1,7 +1,7 @@
 import React, { JSX } from 'react';
 import { Box, Typography } from '@mui/material';
 import { getTypeCategorieRenderer } from '../../shared/OperationItem.renderer.component.tsx';
-import { TYPES_CATEGORIES_OPERATION_ENUM } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { TYPES_CATEGORIES_OPERATION_ENUM } from '../../../Models/AppBusinessEnums.constants.ts';
 
 export interface AnalysesFiltreTypesCategoriesProps {
     selectedTypes: TYPES_CATEGORIES_OPERATION_ENUM[];

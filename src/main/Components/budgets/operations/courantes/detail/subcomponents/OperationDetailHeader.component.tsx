@@ -4,7 +4,7 @@ import { CenterComponent } from '../../../../../shared/CenterComponent.tsx';
 import { getCategorieColor, getCategorieIcon } from '../../../../../../Utils/renderers/CategorieItem.renderer.tsx';
 import OperationDetailStatus from '../../../../../../Utils/renderers/OperationDetailStatus.renderer.tsx';
 import OperationEditionModel from '../../../../../../Models/budgets/OperationEdition.model.ts';
-import { OPERATION_STATUS_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_STATUS_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
 interface OperationDetailHeaderProps {
     /** Opération en édition (catégorie affichée en direct) */

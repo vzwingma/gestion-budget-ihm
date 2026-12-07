@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { BudgetActionsButtonGroupComponent } from './BudgetActionsButtonGroup.component.tsx';
 import { callReinitBudget, callReopenCloseBudget } from './BudgetActionsButtonGroup.extservices.ts';
 import { buildBudget, renderWithContexts } from '../../operations/courantes/detail/OperationDetailPage.testutils.tsx';
-import { UTILISATEUR_DROITS } from '../../../../Utils/AppBusinessEnums.constants.ts';
+import { UTILISATEUR_DROITS } from '../../../../Models/AppBusinessEnums.constants.ts';
 
 vi.mock('./BudgetActionsButtonGroup.extservices.ts', () => ({
     callReinitBudget: vi.fn(),

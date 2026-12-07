@@ -6,7 +6,7 @@ import { OperationDetailActionsSection } from './OperationDetailActionsSection.c
 import { buildBudget, buildOperation, renderWithContexts } from '../OperationDetailPage.testutils.tsx';
 import { createEmptyEditForm } from '../OperationDetailPage.constants.ts';
 import { cloneOperation } from '../../../../../../Models/budgets/OperationEdition.model.ts';
-import { OPERATION_ETATS_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_ETATS_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
 vi.mock('../OperationDetailPage.extservices.ts', () => ({ saveOperation: vi.fn() }));
 

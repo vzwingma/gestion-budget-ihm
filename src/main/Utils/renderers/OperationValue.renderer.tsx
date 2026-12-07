@@ -3,7 +3,7 @@
  */
 import React, {JSX} from 'react';
 import OperationModel from '../../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM} from '../AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../Models/AppBusinessEnums.constants.ts';
 import { addEndingZeros } from '../OperationData.utils.ts';
 
 /**

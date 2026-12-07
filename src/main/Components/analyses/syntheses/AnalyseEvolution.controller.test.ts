@@ -1,5 +1,5 @@
 import {extractUniqueCategories, getMonthYearFromOperation, prepareGraphDataFromOperations} from './AnalyseEvolution.controller.ts';
-import {OPERATION_ETATS_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 import BudgetMensuelAnalyseConsolideModel from "../../../Models/budgets/BudgetMensuel.analyse.consolide.model.ts";
 import OperationModel from "../../../Models/budgets/Operation.model.ts";
 
