@@ -4,7 +4,7 @@ import { useBudgetSelection } from '../../../hooks/useBudgetContext.ts';
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
 import { getCategorieColor, getCategorieIcon } from '../../../Utils/renderers/CategorieItem.renderer.tsx';
 import { CenterComponent } from '../../shared/CenterComponent.tsx';
-import { getOperationLibelle } from '../../../Utils/renderers/OperationItem.renderer.tsx';
+import { getOperationLibelle } from '../../shared/OperationItem.renderer.component.tsx';
 import OperationValue from '../../../Utils/renderers/OperationValue.renderer.tsx';
 import { getLabelMonthFRFromDate } from '../../../Utils/Date.utils.ts';
 /**

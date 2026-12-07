@@ -1,5 +1,5 @@
 import React, {JSX} from 'react'
-import {getOperationStateColor} from '../../../../Utils/renderers/OperationItem.renderer.tsx';
+import {getOperationStateColor} from '../../../shared/OperationItem.renderer.component.tsx';
 import SharedOperationItem from './OperationsListItem.shared.tsx';
 import OperationModel from '../../../../Models/budgets/Operation.model.ts';
 import { OperationItemProps } from "../shared/OperationItem.props.ts";

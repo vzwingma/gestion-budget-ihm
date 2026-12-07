@@ -1,7 +1,7 @@
 import React, { JSX } from 'react'
 import { Grid, Typography } from "@mui/material";
 import { OperationDetailDate } from './OperationDetailDateOperation.component.tsx';
-import { getOperationStateColor } from '../../../../../../Utils/renderers/OperationItem.renderer.tsx';
+import { getOperationStateColor } from '../../../../../shared/OperationItem.renderer.component.tsx';
 import { OperationDetailEtatSectionProps } from "../OperationDetailPage.props.ts";
 
 /**

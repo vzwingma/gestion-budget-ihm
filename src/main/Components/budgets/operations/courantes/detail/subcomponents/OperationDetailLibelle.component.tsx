@@ -1,7 +1,7 @@
 import React, { JSX, useEffect, useState } from 'react'
 import { OPERATION_EDITION_FORM } from "../OperationDetailPage.constants.ts"
 import { Autocomplete, FormControl, FormHelperText, TextField, Typography, useMediaQuery, useTheme } from '@mui/material'
-import { getOperationLibelle } from '../../../../../../Utils/renderers/OperationItem.renderer.tsx'
+import { getOperationLibelle } from '../../../../../shared/OperationItem.renderer.component.tsx'
 import { useBudgetContext } from '../../../../../../Models/contextProvider/BudgetContextProvider.tsx'
 import { INTERCOMPTE_LIBELLE_REGEX } from "../../../../../../Utils/OperationData.utils.ts";
 import LibelleCategorieOperationModel from "../../../../../../Models/budgets/LibelleCategorieOperation.model.ts";

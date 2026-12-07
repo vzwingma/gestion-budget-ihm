@@ -2,7 +2,7 @@ import React, {JSX} from "react";
 import {Box, Chip} from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import {OPERATION_ETATS_ENUM} from "../../../Utils/AppBusinessEnums.constants.ts";
-import {getOperationStateColor, getOperationStateLabel} from "../../../Utils/renderers/OperationItem.renderer.tsx";
+import {getOperationStateColor, getOperationStateLabel} from "../../shared/OperationItem.renderer.component.tsx";
 import {PUCE_ETAT_ENUM, PUCE_SENS_ENUM, PucesFiltre, togglePuce} from "../../../Utils/OperationsFilter.utils.ts";
 
 /** Hauteur visuelle des puces (px) ; la zone cliquable est étendue à 44 px (cf. `::after`, 28 + 2 x 8) */

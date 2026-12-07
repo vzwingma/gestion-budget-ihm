@@ -1,7 +1,7 @@
 import React, {JSX} from 'react'
 import {MenuItem, TextField, Typography} from "@mui/material"
 import {OPERATION_EDITION_FORM} from "../OperationDetailPage.constants.ts"
-import {getPeriodeRenderer} from '../../../../../../Utils/renderers/OperationItem.renderer.tsx'
+import {getPeriodeRenderer} from '../../../../../shared/OperationItem.renderer.component.tsx'
 import {PERIODES_MENSUALITE_ENUM} from '../../../../../../Utils/AppBusinessEnums.constants.ts'
 import { useCurrentBudget } from '../../../../../../hooks/useBudgetContext.ts'
 

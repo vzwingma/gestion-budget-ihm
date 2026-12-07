@@ -1,5 +1,5 @@
 import React, { JSX } from "react";
-import { getTypeCategorieRenderer } from "../../../Utils/renderers/OperationItem.renderer.tsx";
+import { getTypeCategorieRenderer } from "../../shared/OperationItem.renderer.component.tsx";
 import { TYPES_CATEGORIES_OPERATION_ENUM } from "../../../Utils/AppBusinessEnums.constants.ts";
 import AnalyseTooltip, { AnalyseTooltipRow } from "./AnalyseTooltip.component.tsx";
 

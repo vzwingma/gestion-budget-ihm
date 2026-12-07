@@ -1,10 +1,10 @@
-import {OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_CATEGORIES_OPERATION_ENUM} from "../AppBusinessEnums.constants.ts";
+import {OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_CATEGORIES_OPERATION_ENUM} from "../../Utils/AppBusinessEnums.constants.ts";
 import {Box} from "@mui/material";
-import TapTooltip from "../../Components/shared/TapTooltip.component.tsx";
+import TapTooltip from "./TapTooltip.component.tsx";
 import React, {JSX} from "react";
 import CompteBancaireModel from "../../Models/budgets/CompteBancaire.model.ts";
-import {INTERCOMPTE_LIBELLE_REGEX, operationIsIntercompteFromLibelle} from "../OperationData.utils.ts";
-import { getBanqueIconSrc } from "../Banque.utils.ts";
+import {INTERCOMPTE_LIBELLE_REGEX, operationIsIntercompteFromLibelle} from "../../Utils/OperationData.utils.ts";
+import { getBanqueIconSrc } from "../../Utils/Banque.utils.ts";
 
 /**
  * Couleur d'une opération selon son état

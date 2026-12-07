@@ -5,7 +5,7 @@ import {
     OPERATION_EDITION_FORM,
 } from "../OperationDetailPage.constants.ts";
 import { operationIsIntercompteFromLibelle } from "../../../../../../Utils/OperationData.utils.ts";
-import { getOperationIntercompteCatLibelle } from "../../../../../../Utils/renderers/OperationItem.renderer.tsx";
+import { getOperationIntercompteCatLibelle } from "../../../../../shared/OperationItem.renderer.component.tsx";
 import CompteBancaireModel from "../../../../../../Models/budgets/CompteBancaire.model.ts";
 import OperationEditionModel from "../../../../../../Models/budgets/OperationEdition.model.ts";
 import OperationModel from "../../../../../../Models/budgets/Operation.model.ts";

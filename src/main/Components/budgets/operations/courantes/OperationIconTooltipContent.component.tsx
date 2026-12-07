@@ -1,7 +1,7 @@
 import React, {JSX} from 'react'
 import {Box, Typography} from "@mui/material";
 import OperationModel from '../../../../Models/budgets/Operation.model.ts';
-import {getOperationStateLabel, getPeriodeRenderer} from '../../../../Utils/renderers/OperationItem.renderer.tsx';
+import {getOperationStateLabel, getPeriodeRenderer} from '../../../shared/OperationItem.renderer.component.tsx';
 
 /** Signification de l'anneau autour de l'icône : état de l'opération (courantes) ou périodicité (récurrentes) */
 export type OperationRingMeaning = 'etat' | 'periode';

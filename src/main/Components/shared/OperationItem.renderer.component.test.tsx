@@ -5,8 +5,8 @@ import {
     getOperationLibelle,
     getOperationStateColor,
     getOperationStateLabel
-} from './OperationItem.renderer.tsx';
-import {OPERATION_ETATS_ENUM} from '../AppBusinessEnums.constants.ts';
+} from './OperationItem.renderer.component.tsx';
+import {OPERATION_ETATS_ENUM} from '../../Utils/AppBusinessEnums.constants.ts';
 import CompteBancaireModel from '../../Models/budgets/CompteBancaire.model.ts';
 
 const comptes = [{id: 'cpt1', libelle: 'Livret A', itemIcon: 'livret'}] as unknown as CompteBancaireModel[];

@@ -4,7 +4,7 @@ import OperationValue from "../../../../Utils/renderers/OperationValue.renderer.
 import { CenterComponent } from '../../../shared/CenterComponent.tsx';
 import {getCategorieColor, getCategorieIcon} from '../../../../Utils/renderers/CategorieItem.renderer.tsx';
 import { useBudgetSelection } from '../../../../hooks/useBudgetContext.ts';
-import {getOperationLibelle, getOperationStateLabel} from '../../../../Utils/renderers/OperationItem.renderer.tsx';
+import {getOperationLibelle, getOperationStateLabel} from '../../../shared/OperationItem.renderer.component.tsx';
 import OperationModel from '../../../../Models/budgets/Operation.model.ts';
 import OperationStatus from '../../../../Utils/renderers/OperationStatus.renderer.tsx';
 import TapTooltip from '../../../shared/TapTooltip.component.tsx';

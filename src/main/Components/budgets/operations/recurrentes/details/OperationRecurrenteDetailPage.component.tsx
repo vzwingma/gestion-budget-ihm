@@ -6,7 +6,7 @@ import { CenterComponent } from '../../../../shared/CenterComponent.tsx';
 import { useBudgetContext } from '../../../../../Models/contextProvider/BudgetContextProvider.tsx';
 import CompteBancaireModel from '../../../../../Models/budgets/CompteBancaire.model.ts';
 import { operationIsIntercompteFromLibelle } from '../../../../../Utils/OperationData.utils.ts';
-import { getOperationLibelle, getPeriodeRenderer } from '../../../../../Utils/renderers/OperationItem.renderer.tsx';
+import { getOperationLibelle, getPeriodeRenderer } from '../../../../shared/OperationItem.renderer.component.tsx';
 import { getCategorieColor, getCategorieIcon } from '../../../../../Utils/renderers/CategorieItem.renderer.tsx';
 import OperationValue from '../../../../../Utils/renderers/OperationValue.renderer.tsx';
 import { OperationDetailDateFin } from '../../shared/OperationRecurrenteDetailDateFin.component.tsx';

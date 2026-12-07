@@ -2,7 +2,7 @@ import OperationValue from '../../../Utils/renderers/OperationValue.renderer.tsx
 import {Stack, Typography, useMediaQuery, useTheme, Box, Table, TableBody, TableCell, TableHead, TableRow} from "@mui/material";
 import React, {JSX} from "react";
 import { useCurrentBudget } from '../../../hooks/useBudgetContext.ts';
-import { getTypeCategorieRenderer } from '../../../Utils/renderers/OperationItem.renderer.tsx';
+import { getTypeCategorieRenderer } from '../../shared/OperationItem.renderer.component.tsx';
 import TapTooltip from '../../shared/TapTooltip.component.tsx';
 import { TYPES_CATEGORIES_OPERATION_ENUM } from '../../../Utils/AppBusinessEnums.constants.ts';
 

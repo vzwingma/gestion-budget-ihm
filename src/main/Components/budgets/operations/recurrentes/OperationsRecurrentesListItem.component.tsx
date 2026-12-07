@@ -1,5 +1,5 @@
 import React, {JSX} from 'react'
-import {getPeriodeRenderer} from '../../../../Utils/renderers/OperationItem.renderer.tsx';
+import {getPeriodeRenderer} from '../../../shared/OperationItem.renderer.component.tsx';
 import SharedOperationItem from '../courantes/OperationsListItem.shared.tsx';
 import OperationModel from '../../../../Models/budgets/Operation.model.ts';
 import { OperationItemProps } from "../shared/OperationItem.props.ts";
