@@ -79,7 +79,7 @@ npm run e2e
 
 La PROD n'est déployée qu'après des **tests e2e Playwright verts sur la QUA** (AP 014, [ADR 010](docs/adr/010-gate-e2e-qua-avant-release-prod.md)) :
 
-- **Bouton Release** : Actions → *Release IHM (QUA → PROD)* → *Run workflow* sur `master`, choisir l'incrément. Le workflow vérifie que la QUA exécute HEAD de `master`, relance les e2e, crée le tag `vX.Y.Z` puis attend l'approbation (environnement `PROD-VALIDATION`).
+- **Bouton Release** : Actions → *Release IHM (QUA → PROD)* → *Run workflow* sur `master`, choisir l'incrément. Le workflow vérifie que la QUA exécute HEAD de `master`, relance les e2e, crée le tag `vX.Y.Z` puis attend l'approbation (environnement `PROD-VALIDATION`). Après déploiement PROD réussi, une GitHub Release est créée avec notes générées automatiquement (un tag poussé à la main n'en crée pas).
 - **Tag manuel** : `git tag vX.Y.Z origin/master && git push origin vX.Y.Z` → mêmes contrôles (QUA, e2e) puis approbation.
 - Ne pas fusionner/mettre à jour une PR (Renovate compris) juste avant : elle redéploie la QUA et bloque la release.
 
