@@ -4,7 +4,7 @@ import {
     PERIODES_MENSUALITE_ENUM,
     TYPES_CATEGORIES_OPERATION_ENUM,
     TYPES_OPERATION_ENUM
-} from "../../Utils/AppBusinessEnums.constants.ts";
+} from "../../Models/AppBusinessEnums.constants.ts";
 import CategorieOperationModel from "./CategorieOperation.model.ts";
 import SsCategorieOperationModel from "./SsCategorieOperation.model.ts";
 

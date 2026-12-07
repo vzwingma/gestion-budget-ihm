@@ -3,7 +3,7 @@ import {render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import SharedOperationItem, {OPERATION_ROW_HEIGHT} from './OperationsListItem.shared.tsx';
 import OperationModel from '../../../../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM} from '../../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../../../Models/AppBusinessEnums.constants.ts';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 

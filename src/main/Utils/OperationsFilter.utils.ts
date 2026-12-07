@@ -1,5 +1,5 @@
 import OperationModel from "../Models/budgets/Operation.model.ts";
-import {OPERATION_ETATS_ENUM} from "./AppBusinessEnums.constants.ts";
+import {OPERATION_ETATS_ENUM} from "../Models/AppBusinessEnums.constants.ts";
 
 /** Puces de filtre « État » (AP 005 - Phase 4) */
 export enum PUCE_ETAT_ENUM {

@@ -3,7 +3,7 @@ import AnalyseCategoriesModel from "../Models/analyses/syntheses/AnalyseCategori
 import AnalyseSsCategoriesModel from "../Models/analyses/syntheses/AnalyseSsCategories.model.ts";
 import OperationModel from "../Models/budgets/Operation.model.ts";
 import SsCategorieOperationModel from "../Models/budgets/SsCategorieOperation.model.ts";
-import * as AppConstants from "./AppBusinessEnums.constants.ts";
+import * as AppConstants from "../Models/AppBusinessEnums.constants.ts";
 
 export type AnalyseCategoriesSortColumn = 'type' | 'libelle' | 'somme' | 'operations' | 'pourcentage';
 export type SortDirection = 'asc' | 'desc';

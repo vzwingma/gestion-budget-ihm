@@ -14,7 +14,7 @@ import {
     Typography
 } from "@mui/material";
 import {OIDC_ENUM} from "./Utils/AppTechEnums.constants.ts";
-import {BUSINESS_ONGLETS} from "./Utils/AppBusinessEnums.constants.ts";
+import {BUSINESS_ONGLETS} from "./Models/AppBusinessEnums.constants.ts";
 import PrivateNavLinks from "./Components/menuTopBar/PrivateNavLinks.component.tsx";
 import Profile from "./Components/menuTopBar/Profile.component.tsx";
 import {BudgetContextProvider} from "./hooks/contextProvider/BudgetContextProvider.tsx";

@@ -2,7 +2,7 @@ import {getDefaultAnalysesFilters} from './AnalysesFilters.model.ts';
 import AnalyseCategoriesModel from './syntheses/AnalyseCategories.model.ts';
 import AnalyseSsCategoriesModel from './syntheses/AnalyseSsCategories.model.ts';
 import AnalyseSoldesCategorie from './syntheses/AnalyseSoldesCategorie.model.ts';
-import {OPERATION_ETATS_ENUM, TYPES_CATEGORIES_OPERATION_ENUM, TYPES_OPERATION_ENUM} from '../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM, TYPES_CATEGORIES_OPERATION_ENUM, TYPES_OPERATION_ENUM} from '../../Models/AppBusinessEnums.constants.ts';
 
 describe('Analyses models', () => {
 

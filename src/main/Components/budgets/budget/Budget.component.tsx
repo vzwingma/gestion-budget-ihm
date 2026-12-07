@@ -4,7 +4,7 @@ import { Grid } from "@mui/material";
 import BudgetMensuelModel from "../../../Models/budgets/BudgetMensuel.model.ts";
 import OperationModel, { createNewOperation } from "../../../Models/budgets/Operation.model.ts";
 import { fetchCategories } from "./Budget.extservices.ts";
-import { PERIODES_MENSUALITE_ENUM, UTILISATEUR_DROITS } from "../../../Utils/AppBusinessEnums.constants.ts";
+import { PERIODES_MENSUALITE_ENUM, UTILISATEUR_DROITS } from "../../../Models/AppBusinessEnums.constants.ts";
 import { BudgetActionsButtonGroupComponent } from "./actions/BudgetActionsButtonGroup.component.tsx";
 import OperationsListe from "../operations/OperationsListe.component.tsx";
 import OperationDetailPage from "../operations/courantes/detail/OperationDetailPage.component.tsx";

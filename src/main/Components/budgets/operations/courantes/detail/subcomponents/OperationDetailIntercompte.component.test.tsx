@@ -10,7 +10,7 @@ import {
 import { buildComptes, buildOperation } from '../OperationDetailPage.testutils.tsx';
 import { createEmptyErrors } from '../OperationDetailPage.constants.ts';
 import { cloneOperation } from '../../../../../../Models/budgets/OperationEdition.model.ts';
-import { BUSINESS_GUID } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { BUSINESS_GUID } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
 // Utilisateur connecté : vincent@test.fr (les comptes d'un autre propriétaire sont préfixés par son prénom)
 vi.mock('react-oidc-context', () => ({ useAuth: () => ({ user: { profile: { email: 'vincent@test.fr' } } }) }));

@@ -2,7 +2,7 @@ import CategorieOperationModel from "../../../../../Models/budgets/CategorieOper
 import OperationEditionModel from "../../../../../Models/budgets/OperationEdition.model.ts";
 import { OPERATION_EDITION_FORM, EditFormProps, ErrorsFormProps } from "./OperationDetailPage.constants.ts";
 import { OPERATION_RECURRENTE_EDITION_FORM } from "../../recurrentes/details/OperationRecurrenteDetailPage.constants.ts";
-import { OPERATION_ETATS_ENUM } from "../../../../../Utils/AppBusinessEnums.constants.ts";
+import { OPERATION_ETATS_ENUM } from "../../../../../Models/AppBusinessEnums.constants.ts";
 
 /** Props communes aux sections de rendu de la page de détail d'une opération */
 export interface OperationDetailSectionProps {

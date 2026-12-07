@@ -3,7 +3,7 @@ import {fireEvent, render, screen, waitFor, within} from '@testing-library/react
 import userEvent from '@testing-library/user-event';
 import SharedOperationItem, {OPERATION_ROW_HEIGHT} from './OperationsListItem.shared.tsx';
 import OperationModel from '../../../../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM} from '../../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM} from '../../../../Models/AppBusinessEnums.constants.ts';
 
 /**
  * B1 : infobulle de l'icône d'opération (catégorie, sous-catégorie, statut/périodicité).

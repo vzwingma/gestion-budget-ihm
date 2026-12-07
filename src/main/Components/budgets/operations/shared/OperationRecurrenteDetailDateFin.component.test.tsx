@@ -6,7 +6,7 @@ import { OperationDetailDateFin, validateFormDateFinPeriode } from './OperationR
 import { CurrentBudgetContext } from '../../../../hooks/useBudgetContext.ts';
 import BudgetMensuelModel from '../../../../Models/budgets/BudgetMensuel.model.ts';
 import { OPERATION_RECURRENTE_EDITION_FORM } from '../recurrentes/details/OperationRecurrenteDetailPage.constants.ts';
-import { OPERATION_STATUS_ENUM } from '../../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_STATUS_ENUM } from '../../../../Models/AppBusinessEnums.constants.ts';
 
 /**
  * Composant déplacé vers operations/shared/ (AP 006) et lisant CurrentBudgetContext (T6).

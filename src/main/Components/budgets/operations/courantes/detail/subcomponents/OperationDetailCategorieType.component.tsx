@@ -2,7 +2,7 @@ import React, {JSX} from 'react'
 import {MenuItem, TextField, Typography} from "@mui/material"
 import {OPERATION_EDITION_FORM} from "../OperationDetailPage.constants.ts"
 import {getTypeCategorieRenderer} from '../../../../../shared/OperationItem.renderer.component.tsx'
-import {TYPES_CATEGORIES_OPERATION_ENUM} from '../../../../../../Utils/AppBusinessEnums.constants.ts'
+import {TYPES_CATEGORIES_OPERATION_ENUM} from '../../../../../../Models/AppBusinessEnums.constants.ts'
 import { useCurrentBudget } from '../../../../../../hooks/useBudgetContext.ts'
 import { debug } from "../../../../../../Utils/Debug.utils.ts";
 import OperationEditionModel from "../../../../../../Models/budgets/OperationEdition.model.ts";

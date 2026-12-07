@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { OperationDetailHeader } from './OperationDetailHeader.component.tsx';
 import { buildOperation } from '../OperationDetailPage.testutils.tsx';
 import { cloneOperation } from '../../../../../../Models/budgets/OperationEdition.model.ts';
-import { OPERATION_STATUS_ENUM, TYPES_CATEGORIES_OPERATION_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_STATUS_ENUM, TYPES_CATEGORIES_OPERATION_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
 describe('OperationDetailHeader', () => {
 

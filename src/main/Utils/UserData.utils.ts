@@ -1,5 +1,5 @@
 import CompteBancaireModel from "../Models/budgets/CompteBancaire.model.ts";
-import { UTILISATEUR_DROITS } from "./AppBusinessEnums.constants.ts";
+import { UTILISATEUR_DROITS } from "../Models/AppBusinessEnums.constants.ts";
 
 
 /**

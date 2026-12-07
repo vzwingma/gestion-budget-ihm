@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 import CompteItem from './CompteItem.component.tsx';
 import { fetchSoldesBudget } from './CompteItem.controller.ts';
-import { BUSINESS_ONGLETS } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { BUSINESS_ONGLETS } from '../../../Models/AppBusinessEnums.constants.ts';
 
 // Contrôleur mocké : évite tout appel réseau, le solde est la valeur résolue de la promesse (useFetch)
 vi.mock('./CompteItem.controller.ts', () => ({ fetchSoldesBudget: vi.fn() }));

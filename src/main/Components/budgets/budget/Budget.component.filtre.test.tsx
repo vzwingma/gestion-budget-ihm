@@ -7,7 +7,7 @@ import {BudgetPage} from './Budget.component.tsx';
 import {BudgetContextProvider} from '../../../hooks/contextProvider/BudgetContextProvider.tsx';
 import BudgetMensuelModel from '../../../Models/budgets/BudgetMensuel.model.ts';
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 
 /**
  * AP 005 - Phase 4 (T4.6) : intégration BudgetPage + filtre (texte + puces) dans le Context.

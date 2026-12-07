@@ -5,7 +5,7 @@
 import OperationModel from "../../../Models/budgets/Operation.model.ts";
 import { GraphAnalyseTimelineItemModel } from "../../../Models/analyses/syntheses/GraphAnalyseMensuel.model.ts";
 import { GraphAnalyseTimelineModel } from "../../../Models/analyses/syntheses/GraphAnalyseTimeline.model.ts";
-import { OPERATION_ETATS_ENUM } from "../../../Utils/AppBusinessEnums.constants.ts";
+import { OPERATION_ETATS_ENUM } from "../../../Models/AppBusinessEnums.constants.ts";
 import BudgetMensuelAnalyseConsolideModel from "../../../Models/budgets/BudgetMensuel.analyse.consolide.model.ts";
 import { debug } from "../../../Utils/Debug.utils.ts";
 import { Soldes } from "../../../Models/budgets/BudgetMensuel.model.ts";

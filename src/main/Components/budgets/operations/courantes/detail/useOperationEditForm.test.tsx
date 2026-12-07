@@ -13,7 +13,7 @@ import {
 } from './OperationDetailPage.testutils.tsx';
 import { OPERATION_EDITION_FORM } from './OperationDetailPage.constants.ts';
 import { createNewOperation } from '../../../../../Models/budgets/Operation.model.ts';
-import { BUSINESS_GUID, OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_OPERATION_ENUM } from '../../../../../Utils/AppBusinessEnums.constants.ts';
+import { BUSINESS_GUID, OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_OPERATION_ENUM } from '../../../../../Models/AppBusinessEnums.constants.ts';
 
 // Toast mocké : seul `warn` (repli de la résolution d'opération créée) est observé
 vi.mock('react-toastify', () => ({ toast: { warn: vi.fn(), success: vi.fn(), error: vi.fn() } }));

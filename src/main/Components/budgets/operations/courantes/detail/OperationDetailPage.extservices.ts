@@ -3,7 +3,7 @@ import {v7 as uuid} from "uuid";
 import OperationModel from "../../../../../Models/budgets/Operation.model.ts";
 import BudgetMensuelModel from "../../../../../Models/budgets/BudgetMensuel.model.ts";
 import {BACKEND_ENUM, METHODE_HTTP, SERVICES_URL} from "../../../../../Utils/AppTechEnums.constants.ts";
-import {OPERATION_ETATS_ENUM} from "../../../../../Utils/AppBusinessEnums.constants.ts";
+import {OPERATION_ETATS_ENUM} from "../../../../../Models/AppBusinessEnums.constants.ts";
 import {call} from "../../../../../Services/ClientHTTP.service.ts";
 import {callAndNotify, MessagesParStatut} from "../../../../../Services/CallAndNotify.service.ts";
 import LibelleCategorieOperationModel from "../../../../../Models/budgets/LibelleCategorieOperation.model.ts";

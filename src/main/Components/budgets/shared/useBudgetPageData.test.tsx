@@ -6,7 +6,7 @@ import { useBudgetPageData } from './useBudgetPageData.ts';
 import { BudgetContextProvider, useBudgetContext } from '../../../hooks/contextProvider/BudgetContextProvider.tsx';
 import BudgetMensuelModel from '../../../Models/budgets/BudgetMensuel.model.ts';
 import { createNewOperation } from '../../../Models/budgets/Operation.model.ts';
-import { UTILISATEUR_DROITS } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { UTILISATEUR_DROITS } from '../../../Models/AppBusinessEnums.constants.ts';
 import { fetchBudget, fetchPreferenceUtilisateur } from '../budget/Budget.extservices.ts';
 import { signalerConflitBudget } from '../../../Services/BudgetConflict.service.ts';
 import { HttpError } from '../../../Services/HttpError.ts';

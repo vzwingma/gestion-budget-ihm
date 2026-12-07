@@ -1,7 +1,7 @@
 import React, {JSX} from "react";
 import {Box, Chip} from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
-import {OPERATION_ETATS_ENUM} from "../../../Utils/AppBusinessEnums.constants.ts";
+import {OPERATION_ETATS_ENUM} from "../../../Models/AppBusinessEnums.constants.ts";
 import {getOperationStateColor, getOperationStateLabel} from "../../shared/OperationItem.renderer.component.tsx";
 import {PUCE_ETAT_ENUM, PUCE_SENS_ENUM, PucesFiltre, togglePuce} from "../../../Utils/OperationsFilter.utils.ts";
 

@@ -6,7 +6,7 @@ import BudgetMensuelModel from "../../../../../Models/budgets/BudgetMensuel.mode
 import CategorieOperationModel from "../../../../../Models/budgets/CategorieOperation.model.ts";
 import OperationModel from "../../../../../Models/budgets/Operation.model.ts";
 import OperationEditionModel, { cloneOperation, createNewOperationEdition } from "../../../../../Models/budgets/OperationEdition.model.ts";
-import { OPERATION_ETATS_ENUM } from "../../../../../Utils/AppBusinessEnums.constants.ts";
+import { OPERATION_ETATS_ENUM } from "../../../../../Models/AppBusinessEnums.constants.ts";
 import {
     createEmptyEditForm,
     createEmptyErrors,

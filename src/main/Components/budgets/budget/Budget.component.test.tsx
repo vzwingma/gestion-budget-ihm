@@ -7,7 +7,7 @@ import { BudgetPage } from './Budget.component.tsx';
 import { BudgetContextsWrapper } from '../../../hooks/budgetContexts.testutils.tsx';
 import BudgetMensuelModel from '../../../Models/budgets/BudgetMensuel.model.ts';
 import { createNewOperation } from '../../../Models/budgets/Operation.model.ts';
-import { OPERATION_ETATS_ENUM, UTILISATEUR_DROITS } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_ETATS_ENUM, UTILISATEUR_DROITS } from '../../../Models/AppBusinessEnums.constants.ts';
 import { FILTRE_OPERATIONS_VIDE } from '../../../Utils/OperationsFilter.utils.ts';
 
 /**

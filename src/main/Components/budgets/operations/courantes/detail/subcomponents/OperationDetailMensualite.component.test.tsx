@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { OperationDetailMensualite } from './OperationDetailMensualite.component.tsx';
 import { buildBudget, buildOperation, renderWithContexts } from '../OperationDetailPage.testutils.tsx';
-import { PERIODES_MENSUALITE_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { PERIODES_MENSUALITE_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
 describe('OperationDetailMensualite', () => {
 

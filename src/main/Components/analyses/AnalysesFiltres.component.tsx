@@ -6,7 +6,7 @@ import { AnalysesFiltresOperation } from "./filtres/AnalysesFiltresOperation.com
 import { AnalysesFiltreCategories } from "./filtres/AnalysesFiltreCategories.component.tsx";
 import CategorieOperationModel from "../../Models/budgets/CategorieOperation.model.ts";
 import { AnalysesPeriodeModel } from "../../Models/analyses/AnalysesPeriode.model.ts";
-import { OPERATION_ETATS_ENUM, TYPES_CATEGORIES_OPERATION_ENUM, TYPES_OPERATION_ENUM } from "../../Utils/AppBusinessEnums.constants.ts";
+import { OPERATION_ETATS_ENUM, TYPES_CATEGORIES_OPERATION_ENUM, TYPES_OPERATION_ENUM } from "../../Models/AppBusinessEnums.constants.ts";
 import CompteBancaireModel from "../../Models/budgets/CompteBancaire.model.ts";
 import { AnalysesFiltersModel } from "../../Models/analyses/AnalysesFilters.model.ts";
 

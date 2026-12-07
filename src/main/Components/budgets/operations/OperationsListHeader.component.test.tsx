@@ -3,7 +3,7 @@ import {render, screen} from '@testing-library/react';
 import OperationsListHeader, {getTotalLabel} from './OperationsListHeader.component.tsx';
 import {GROUPE_A_VALIDER} from '../budget/Budget.controller.ts';
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
-import {OPERATION_ETATS_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 
 const ope = (valeur: number, etat: OPERATION_ETATS_ENUM = OPERATION_ETATS_ENUM.REALISEE, date: Date | null = null): OperationModel =>
     ({id: 'x' + valeur + etat, valeur, etat, autresInfos: {dateOperation: date}}) as unknown as OperationModel;

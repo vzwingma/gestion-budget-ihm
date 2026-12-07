@@ -1,4 +1,4 @@
-import { TYPES_CATEGORIES_OPERATION_ENUM } from "../../Utils/AppBusinessEnums.constants.ts";
+import { TYPES_CATEGORIES_OPERATION_ENUM } from "../../Models/AppBusinessEnums.constants.ts";
 import type CategorieOperationModel from "./CategorieOperation.model.ts";
 
 /**

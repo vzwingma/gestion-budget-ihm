@@ -7,7 +7,7 @@ import { EditRFormProps, ErrorsRFormProps, isDerniereEcheanceRO, OPERATION_RECUR
 import BudgetMensuelModel from '../../../../Models/budgets/BudgetMensuel.model.ts'
 import OperationEditionModel from '../../../../Models/budgets/OperationEdition.model.ts'
 import OperationModel from '../../../../Models/budgets/Operation.model.ts'
-import { OPERATION_STATUS_ENUM } from '../../../../Utils/AppBusinessEnums.constants.ts'
+import { OPERATION_STATUS_ENUM } from '../../../../Models/AppBusinessEnums.constants.ts'
 import { OperationDetailDateProps } from "./OperationDetailDate.props.ts";
 
 

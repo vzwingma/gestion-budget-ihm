@@ -18,7 +18,7 @@ import {
     DeleteForeverRounded,
     HistoryRounded
 } from "@mui/icons-material";
-import {OPERATION_ETATS_ENUM} from "../../../../../../Utils/AppBusinessEnums.constants.ts";
+import {OPERATION_ETATS_ENUM} from "../../../../../../Models/AppBusinessEnums.constants.ts";
 import { CenterComponent } from "../../../../../shared/CenterComponent.tsx";
 import { useCurrentBudget } from "../../../../../../hooks/useBudgetContext.ts";
 import { handleOperationAction } from "./OperationDetailActions.controller.ts";

@@ -2,7 +2,7 @@ import React from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import OperationStatus from './OperationStatus.renderer.tsx';
-import { OPERATION_STATUS_ENUM } from '../AppBusinessEnums.constants.ts';
+import { OPERATION_STATUS_ENUM } from '../../Models/AppBusinessEnums.constants.ts';
 
 /** Simule `matchMedia` : `matches` pilote `useMediaQuery(down('lg'))` (true = mobile) */
 function stubMatchMedia(matches: boolean) {

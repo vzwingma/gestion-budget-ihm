@@ -6,7 +6,7 @@ import { OperationDetailValeur, validateFormMontant } from './OperationDetailVal
 import { buildBudget, buildOperation, renderWithContexts } from '../OperationDetailPage.testutils.tsx';
 import { createEmptyEditForm, createEmptyErrors } from '../OperationDetailPage.constants.ts';
 import { cloneOperation } from '../../../../../../Models/budgets/OperationEdition.model.ts';
-import { TYPES_OPERATION_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { TYPES_OPERATION_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
 describe('OperationDetailValeur - composant', () => {
 

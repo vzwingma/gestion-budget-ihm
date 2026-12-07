@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import AnalyseOperationItem from './AnalyseOperationItem.component.tsx';
 import { buildOperation, renderWithContexts } from '../../budgets/operations/courantes/detail/OperationDetailPage.testutils.tsx';
-import { OPERATION_ETATS_ENUM, TYPES_OPERATION_ENUM } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_ETATS_ENUM, TYPES_OPERATION_ENUM } from '../../../Models/AppBusinessEnums.constants.ts';
 
 describe('AnalyseOperationItem', () => {
 

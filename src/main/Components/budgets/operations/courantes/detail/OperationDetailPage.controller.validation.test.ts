@@ -12,7 +12,7 @@ import { saveOperation, saveOperationIntercompte } from './OperationDetailPage.e
 import BudgetMensuelModel from '../../../../../Models/budgets/BudgetMensuel.model.ts';
 import { createNewOperation } from '../../../../../Models/budgets/Operation.model.ts';
 import { cloneOperation } from '../../../../../Models/budgets/OperationEdition.model.ts';
-import { BUSINESS_GUID, OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_OPERATION_ENUM } from '../../../../../Utils/AppBusinessEnums.constants.ts';
+import { BUSINESS_GUID, OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_OPERATION_ENUM } from '../../../../../Models/AppBusinessEnums.constants.ts';
 
 /**
  * Compléments de OperationDetailPage.controller.test.ts : ici les validateurs des sous-composants sont RÉELS

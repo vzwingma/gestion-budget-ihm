@@ -7,7 +7,7 @@ import { call } from '../../../../../Services/ClientHTTP.service.ts';
 import { buildOperation, renderPage } from './OperationDetailPage.testutils.tsx';
 import BudgetMensuelModel from '../../../../../Models/budgets/BudgetMensuel.model.ts';
 import { createNewOperation } from '../../../../../Models/budgets/Operation.model.ts';
-import { OPERATION_ETATS_ENUM } from '../../../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_ETATS_ENUM } from '../../../../../Models/AppBusinessEnums.constants.ts';
 import { BACKEND_ENUM, METHODE_HTTP, SERVICES_URL } from '../../../../../Utils/AppTechEnums.constants.ts';
 
 /**

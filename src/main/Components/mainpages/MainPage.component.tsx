@@ -2,7 +2,7 @@ import React, {JSX, useCallback, useEffect, useState} from "react";
 import {Box, Container, Divider, Drawer, IconButton, Stack, useMediaQuery, useTheme} from "@mui/material";
 import CloseIcon from '@mui/icons-material/Close';
 import {ToastContainer} from "react-toastify";
-import {BUSINESS_ONGLETS} from "../../Utils/AppBusinessEnums.constants.ts";
+import {BUSINESS_ONGLETS} from "../../Models/AppBusinessEnums.constants.ts";
 import {fetchComptes} from "./MainPage.extservices.ts";
 import CompteBancaireModel from "../../Models/budgets/CompteBancaire.model.ts";
 import CompteItem from "./menuSlideBar/CompteItem.component.tsx";

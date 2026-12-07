@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 
 import { AnalysesFiltreTypesCategories } from './AnalysesFiltreTypesCategories.component.tsx';
-import { TYPES_CATEGORIES_OPERATION_ENUM } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { TYPES_CATEGORIES_OPERATION_ENUM } from '../../../Models/AppBusinessEnums.constants.ts';
 
 const TOUS_LES_TYPES = Object.values(TYPES_CATEGORIES_OPERATION_ENUM);
 

@@ -1,5 +1,5 @@
 import {handleOperationAction} from './OperationDetailActions.controller.ts';
-import {OPERATION_ETATS_ENUM} from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM} from '../../../../../../Models/AppBusinessEnums.constants.ts';
 import {saveOperation} from '../OperationDetailPage.extservices.ts';
 import {toast} from 'react-toastify';
 

@@ -1,7 +1,7 @@
 import { getLabelFRFromDate } from "../../../Utils/Date.utils.ts";
 import OperationModel from "../../../Models/budgets/Operation.model.ts";
 import { sortOperations } from "../../../Utils/OperationData.utils.ts";
-import { OPERATION_ETATS_ENUM, OPERATION_STATUS_ENUM } from "../../../Utils/AppBusinessEnums.constants.ts";
+import { OPERATION_ETATS_ENUM, OPERATION_STATUS_ENUM } from "../../../Models/AppBusinessEnums.constants.ts";
 import CategorieOperationModel from "../../../Models/budgets/CategorieOperation.model.ts";
 
 /**

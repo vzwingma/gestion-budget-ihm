@@ -1,7 +1,7 @@
 import React, {JSX} from 'react'
 import OperationModel from '../../../../Models/budgets/Operation.model.ts';
 import { getPeriodeRenderer } from '../../../shared/OperationItem.renderer.component.tsx';
-import { PERIODES_MENSUALITE_ENUM } from '../../../../Utils/AppBusinessEnums.constants.ts';
+import { PERIODES_MENSUALITE_ENUM } from '../../../../Models/AppBusinessEnums.constants.ts';
 import SharedOperationsListe from '../OperationsListe.shared.tsx';
 import OperationRecurrenteItem from './OperationsRecurrentesListItem.component.tsx';
 

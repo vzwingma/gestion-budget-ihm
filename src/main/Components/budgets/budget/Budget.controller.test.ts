@@ -1,6 +1,6 @@
 import {GROUPE_A_VALIDER, getOperationsGroupedByDateOperation, populateAllCategories, updateOperationsStatus} from './Budget.controller.ts';
 import {getLabelFRFromDate} from '../../../Utils/Date.utils.ts';
-import {OPERATION_ETATS_ENUM, OPERATION_STATUS_ENUM} from '../../../Utils/AppBusinessEnums.constants.ts';
+import {OPERATION_ETATS_ENUM, OPERATION_STATUS_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 
 describe('Budget.controller', () => {
 

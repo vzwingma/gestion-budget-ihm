@@ -6,7 +6,7 @@ import AnalyseEvolutionTooltip from './AnalyseEvolutionTooltip.component.tsx';
 import AnalyseSyntheseTooltip from './AnalyseSyntheseTooltip.component.tsx';
 import AnalyseTreeMapTooltip from './AnalyseTreeMapTooltip.component.tsx';
 import AnalyseTreeMapContent from './AnalyseTreeMapContent.component.tsx';
-import { TYPES_CATEGORIES_OPERATION_ENUM } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { TYPES_CATEGORIES_OPERATION_ENUM } from '../../../Models/AppBusinessEnums.constants.ts';
 
 describe('AnalyseTooltip (générique)', () => {
 

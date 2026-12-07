@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 
 import { AnalysesFiltresOperation } from './AnalysesFiltresOperation.component.tsx';
-import { OPERATION_ETATS_ENUM, TYPES_OPERATION_ENUM } from '../../../Utils/AppBusinessEnums.constants.ts';
+import { OPERATION_ETATS_ENUM, TYPES_OPERATION_ENUM } from '../../../Models/AppBusinessEnums.constants.ts';
 
 function afficherFiltre(etats: OPERATION_ETATS_ENUM[], types: TYPES_OPERATION_ENUM[]) {
     const onChange = vi.fn();

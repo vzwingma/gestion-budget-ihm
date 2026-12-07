@@ -1,4 +1,4 @@
-import {OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_CATEGORIES_OPERATION_ENUM} from "../../Utils/AppBusinessEnums.constants.ts";
+import {OPERATION_ETATS_ENUM, PERIODES_MENSUALITE_ENUM, TYPES_CATEGORIES_OPERATION_ENUM} from "../../Models/AppBusinessEnums.constants.ts";
 import {Box} from "@mui/material";
 import TapTooltip from "./TapTooltip.component.tsx";
 import React, {JSX} from "react";

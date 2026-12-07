@@ -2,7 +2,7 @@ import React, { JSX } from 'react'
 import { Grid, Typography } from "@mui/material";
 import { OperationDetailMensualite } from './OperationDetailMensualite.component.tsx';
 import { OperationDetailDateFin } from '../../../shared/OperationRecurrenteDetailDateFin.component.tsx';
-import { BUSINESS_GUID, PERIODES_MENSUALITE_ENUM } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { BUSINESS_GUID, PERIODES_MENSUALITE_ENUM } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 import { OperationDetailMensualiteSectionProps } from "../OperationDetailPage.props.ts";
 
 /**

@@ -3,7 +3,7 @@ import { Grid, Typography } from "@mui/material";
 import { OperationDetailCategories } from './OperationDetailCategories.component.tsx';
 import { OperationDetailCategorieType } from './OperationDetailCategorieType.component.tsx';
 import { getAffichageIntercompteRO, OperationDetailIntercompte } from './OperationDetailIntercompte.component.tsx';
-import { BUSINESS_GUID } from '../../../../../../Utils/AppBusinessEnums.constants.ts';
+import { BUSINESS_GUID } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 import CompteBancaireModel from '../../../../../../Models/budgets/CompteBancaire.model.ts';
 import { useBudgetContext } from '../../../../../../hooks/contextProvider/BudgetContextProvider.tsx';
 import { isInCreateMode } from '../OperationDetailPage.controller.ts';
