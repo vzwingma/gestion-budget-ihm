@@ -8,6 +8,18 @@ import {
 import CategorieOperationModel from "./CategorieOperation.model.ts";
 import SsCategorieOperationModel from "./SsCategorieOperation.model.ts";
 
+/** Niveau d'alerte d'une réserve, calculé par l'API (ADR-014) */
+export type ReserveAlerte = "AUCUNE" | "PRE_ALERTE" | "DEPASSEMENT";
+
+/**
+ * Réserve mensuelle (enveloppe d'une sous-catégorie) : le montant prévu est la valeur de l'opération,
+ * le restant et l'alerte sont calculés par l'API (jamais par l'IHM). L'état d'une réserve est figé à « prévue ».
+ */
+export interface ReserveModel {
+    restant?: number | null;
+    alerte?: ReserveAlerte | null;
+}
+
 /**
  * Opérations model
  */
@@ -28,6 +40,8 @@ class OperationModel {
         dateFin?: Date | null;
     };
     statuts?: OPERATION_STATUS_ENUM[] | null;
+    /** Réserve mensuelle : absent = opération normale */
+    reserve?: ReserveModel | null;
 
     /** */
     constructor(id: string, libelle: string, typeOperation: TYPES_OPERATION_ENUM, etat: OPERATION_ETATS_ENUM, valeur: number, mensualite: {
@@ -101,6 +115,7 @@ export function cloneOperationModel(operation: OperationModel): OperationModel {
         ssCategorie: {...operation.ssCategorie},
         mensualite: {...operation.mensualite},
         autresInfos: {...operation.autresInfos},
-        statuts: operation.statuts ? [...operation.statuts] : operation.statuts
+        statuts: operation.statuts ? [...operation.statuts] : operation.statuts,
+        reserve: operation.reserve ? {...operation.reserve} : operation.reserve
     };
 }

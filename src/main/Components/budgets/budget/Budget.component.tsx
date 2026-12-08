@@ -14,6 +14,7 @@ import { useBudgetSelection, useCurrentBudget } from "../../../hooks/useBudgetCo
 import { useBudgetPageData } from "../shared/useBudgetPageData.ts";
 import { useFetch } from "../../../hooks/useFetch.ts";
 import { messageErreurHttp } from "../../../Services/CallAndNotify.service.ts";
+import ReservesBlock from "../reserves/ReservesBlock.component.tsx";
 import BudgetSoldes from "./BudgetSoldes.component.tsx";
 import BudgetPageShell from "../shared/BudgetPageShell.component.tsx";
 import OperationsFilterBar from "../shared/OperationsFilterBar.component.tsx";
@@ -158,12 +159,15 @@ export const BudgetPage: React.FC<BudgetPageProps> = ({ onOpenMenu }: BudgetPage
                 /** Liste des opérations **/
                 currentBudget == null ? <></>
                     :
-                    <OperationsListe
-                        operationGroupedByDate={operationsGroupedByDateOperation}
-                        filterOperations={filtreOperations.texte}
-                        filterPuces={filtreOperations}
-                        onClick={handleOperationSelect}
-                        selectedOperationId={currentOperation?.id} />
+                    <>
+                        <ReservesBlock onClick={handleOperationSelect} />
+                        <OperationsListe
+                            operationGroupedByDate={operationsGroupedByDateOperation}
+                            filterOperations={filtreOperations.texte}
+                            filterPuces={filtreOperations}
+                            onClick={handleOperationSelect}
+                            selectedOperationId={currentOperation?.id} />
+                    </>
             }
             rightContent={
                 currentBudget != null && currentOperation != null ?

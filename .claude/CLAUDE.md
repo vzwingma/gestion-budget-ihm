@@ -171,6 +171,7 @@ src/main/
 - Pages budget (`BudgetPage`, `RecurrentsPage`) : données communes via `useBudgetPageData` (`Components/budgets/shared/`) ; `groupOperations` / `prepareBudget` à référence stable.
 - Icône de banque (`itemIcon` de l'API) : toujours via `getBanqueIconSrc` (`Utils/Banque.utils.ts`), jamais concaténée dans `<img src>`.
 - Saisie de formule (champ Montant) : évaluer via `evaluateEquation` (`Utils/Equation.utils.ts`), jamais `eval` / `new Function`.
+- Réserve mensuelle (`operation.reserve`, ADR-014 backend) : restant/alerte calculés par l'API, affichés via `Utils/renderers/Reserve.renderer.tsx` ; état figé « prévue » (aucune action d'état) ; ne jamais recalculer le restant côté IHM.
 - Items de liste en `React.memo` + handlers `useCallback`. Routes `MainPage`/`Infos` en `React.lazy` + `Suspense`.
 - Material-UI 9 (`@mui/material`) seule lib UI. `Box`/`Grid` layout; `useMediaQuery`/`useTheme` responsive.
 
