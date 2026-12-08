@@ -72,5 +72,5 @@ Décidé : **pré-alerte à 80 %** en plus du dépassement (valeur `alerte` four
 | #0 | 2026-12-08 | GO | Option A (réserve = ligne d'opération + sous-objet `reserve`, état figé « prévue »), règle de solde validée, config en base, pré-alerte 80 % |
 | #1 | 2026-12-08 | GO | Plan validé ; dev IHM lancé par le 👤 pendant la CI de la PR backend #274 |
 | #2 | 2026-12-08 | GO | Rapport : `016_reports/PHASE_2_implementation.md` |
-| #3 | — | en attente | Tests : 22 tests IHM dédiés (renderer, bloc, liste, actions, case, controller) ; suite complète verte |
+| #3 | — | en attente | Tests : 18 tests IHM dédiés (suite : 1405 verts) (renderer, bloc, liste, actions, case, controller) ; suite complète verte |
 | #4 | — | en attente | Doc : ARCHITECTURE, CLAUDE.md ; PR IHM après déploiement QUA du backend |

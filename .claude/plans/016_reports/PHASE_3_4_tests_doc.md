@@ -2,7 +2,7 @@
 
 **Date :** 2026-12-08
 
-## Tests (22 dédiés, suite complète verte)
+## Tests (18 dédiés, suite complète verte : 123 fichiers, 1405 tests)
 - `Reserve.renderer.test.tsx` (5) : helpers prévu / restant / formatage, libellés et icône d'alerte accessibles.
 - `ReservesBlock.component.test.tsx` (2) : masqué sans réserve ; restant / prévu, alerte, réserve supprimée ignorée, clic.
 - `OperationsListItem.reserve.test.tsx` (3) : classe spéciale, restant / prévu, alerte, opération normale inchangée.
