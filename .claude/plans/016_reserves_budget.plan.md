@@ -1,7 +1,7 @@
 # Plan d'Action 016 — Réserves de budget (issue #215), volet IHM
 
 **Date création :** 2026-12-08
-**Statut :** 📝 Proposé — dépend du Gate #0/#1 du plan backend 013
+**Statut :** 📝 Gate #0 GO (2026-12-08) — en attente Gate #1 (validation du plan)
 **Porteur :** ⚫ MAINa
 **Origine :** issue #215 (dépôt `gestion-budget-serverless`) « intégrer la notion de réserve (avec maj auto du décompte) ».
 **Plan jumeau backend :** `gestion-budget-serverless/.claude/plans/013_reserves_budget.plan.md`
@@ -69,8 +69,8 @@ Décidé : **pré-alerte à 80 %** en plus du dépassement (valeur `alerte` four
 ## 📒 Journal des gates
 | Gate | Date | Décision 👤 | Notes |
 |---|---|---|---|
-| #0 | — | — | — |
-| #1 | — | — | — |
+| #0 | 2026-12-08 | GO | Option A (réserve = ligne d'opération + sous-objet `reserve`, état figé « prévue »), règle de solde validée, config en base, pré-alerte 80 % |
+| #1 | — | en attente | Validation du plan |
 | #2 | — | — | — |
 | #3 | — | — | — |
 | #4 | — | — | — |
