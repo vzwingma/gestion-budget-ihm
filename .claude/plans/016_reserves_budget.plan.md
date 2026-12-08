@@ -1,7 +1,7 @@
 # Plan d'Action 016 — Réserves de budget (issue #215), volet IHM
 
 **Date création :** 2026-12-08
-**Statut :** 🚧 Phase 2 livrée (code sur la branche, sans PR) — en attente Gate #2
+**Statut :** 🚧 Gate #2 GO ; tests et doc livrés — en attente Gates #3 et #4 (PR après backend en QUA)
 **Porteur :** ⚫ MAINa
 **Origine :** issue #215 (dépôt `gestion-budget-serverless`) « intégrer la notion de réserve (avec maj auto du décompte) ».
 **Plan jumeau backend :** `gestion-budget-serverless/.claude/plans/013_reserves_budget.plan.md`
@@ -71,6 +71,6 @@ Décidé : **pré-alerte à 80 %** en plus du dépassement (valeur `alerte` four
 |---|---|---|---|
 | #0 | 2026-12-08 | GO | Option A (réserve = ligne d'opération + sous-objet `reserve`, état figé « prévue »), règle de solde validée, config en base, pré-alerte 80 % |
 | #1 | 2026-12-08 | GO | Plan validé ; dev IHM lancé par le 👤 pendant la CI de la PR backend #274 |
-| #2 | — | en attente | Rapport : `016_reports/PHASE_2_implementation.md` |
-| #3 | — | — | — |
-| #4 | — | — | — |
+| #2 | 2026-12-08 | GO | Rapport : `016_reports/PHASE_2_implementation.md` |
+| #3 | — | en attente | Tests : 22 tests IHM dédiés (renderer, bloc, liste, actions, case, controller) ; suite complète verte |
+| #4 | — | en attente | Doc : ARCHITECTURE, CLAUDE.md ; PR IHM après déploiement QUA du backend |

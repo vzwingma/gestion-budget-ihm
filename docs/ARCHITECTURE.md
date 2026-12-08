@@ -115,6 +115,15 @@ création → saveOperation → budget retourné → resolveCreatedOperation(ava
 
 **Résolution IHM conservée comme filet de sécurité** : aucun changement de code IHM. `resolveCreatedOperation` reste valide : avec le correctif backend, le diff d'ids trouve normalement un seul id nouveau, qui est l'id client (ou l'id régénéré par le backend en cas de collision). Le repli par champs et la fermeture du détail + `toast.warn` restent en dernier recours (le repli par champs peut échouer si plusieurs opérations nouvelles sont indiscernables). Voir [plan 012](../.claude/plans/012_correctif_doublon_creation_operation.plan.md).
 
+### Réserves mensuelles (plan 016, issue [serverless#215](https://github.com/vzwingma/gestion-budget-serverless/issues/215), ADR-014 backend)
+
+Une **réserve** est une opération portant un sous-objet optionnel `reserve` (`restant`, `alerte`) fourni par l'API : enveloppe mensuelle d'une sous-catégorie. Le montant prévu est `|valeur|` ; **le restant et l'alerte sont calculés par le backend**, jamais par l'IHM.
+
+- **Affichage** : opération « spéciale » (fond grisé hachuré, italique) ; `restant / prévu` remplace le montant (`SharedOperationItem`, helpers `Utils/renderers/Reserve.renderer.tsx`). Alerte `PRE_ALERTE` (≥ 80 %) ou `DEPASSEMENT` : icône + texte accessible, jamais la couleur seule. Le restant est plafonné à 0 par l'API.
+- **Bloc « Réserves »** (`Components/budgets/reserves/ReservesBlock.component.tsx`) au-dessus de la liste de la page budget ; masqué sans réserve ; un clic ouvre le détail.
+- **État figé** : aucune action Valider / Prévoir / Reporter / Annuler (seule la suppression reste) ; l'état envoyé est toujours « prévue ». Création via la case « Réserve mensuelle » (`OperationEditionModel.estReserve`, saisie `OPERATION_EDITION_FORM.RESERVE`, désactivée après création) ; montant et libellé s'éditent comme pour toute opération.
+- **Contrat** : champ optionnel (absent = opération normale), rétrocompatible. Le backend refuse (400) une sous-catégorie non autorisée (`reserveAutorisee` en base) et une 2ᵉ réserve sur la même sous-catégorie du mois (409) ; l'erreur passe par le circuit d'erreur existant.
+
 ---
 
 ## 📂 Structure des Dossiers
