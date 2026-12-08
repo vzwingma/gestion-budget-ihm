@@ -154,6 +154,11 @@ export function applyCategorieParente(editOperation: OperationEditionModel, ssCa
     next.ssCategorie.id = ssCat.id;
     next.ssCategorie.libelle = ssCat.libelle;
     next.ssCategorie.type = ssCat.type;
+    // Réserve : seulement sur une sous-catégorie qui l'autorise
+    next.ssCategorie.reserveAutorisee = ssCat.reserveAutorisee;
+    if (ssCat.reserveAutorisee !== true) {
+        next.estReserve = false;
+    }
     return next;
 }
 

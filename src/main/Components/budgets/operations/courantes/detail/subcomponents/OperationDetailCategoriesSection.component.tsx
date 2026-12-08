@@ -1,5 +1,6 @@
 import React, { JSX } from 'react'
-import { Grid, Typography } from "@mui/material";
+import { Checkbox, FormControlLabel, Grid, Typography } from "@mui/material";
+import { OPERATION_EDITION_FORM } from "../OperationDetailPage.constants.ts";
 import { OperationDetailCategories } from './OperationDetailCategories.component.tsx';
 import { OperationDetailCategorieType } from './OperationDetailCategorieType.component.tsx';
 import { getAffichageIntercompteRO, OperationDetailIntercompte } from './OperationDetailIntercompte.component.tsx';
@@ -61,6 +62,20 @@ export const OperationDetailCategoriesSection: React.FC<OperationDetailCategorie
                             : getAffichageIntercompteRO(editOperation.libelle, autresComptes, isMobile)}
                     </Grid>
                 </>
+            }
+
+            { /** RESERVE : même emplacement que le compte de transfert (jamais affichés ensemble) ; seulement si la sous-catégorie l'autorise **/}
+            {(editOperation.ssCategorie.reserveAutorisee || editOperation.estReserve) &&
+                BUSINESS_GUID.SS_CAT_VIREMENT_INTERNE !== editOperation.ssCategorie.id &&
+                <Grid size={{ md: 12, xl: 12 }}>
+                    <FormControlLabel
+                        label="Réserve mensuelle"
+                        control={<Checkbox
+                            checked={!!editOperation.estReserve}
+                            disabled={!isInCreateMode(editForm)}
+                            onChange={(event) => fillOperationForm(OPERATION_EDITION_FORM.RESERVE, String(event.target.checked))}
+                            slotProps={{ input: { "aria-label": "Réserve mensuelle" } }} />} />
+                </Grid>
             }
         </>
     )
