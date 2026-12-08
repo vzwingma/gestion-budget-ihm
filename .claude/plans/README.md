@@ -10,7 +10,7 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 
 | # | Plan | Statut | Emplacement |
 |---|---|---|---|
-| 016 | [`016_reserves_budget.plan.md`](./016_reserves_budget.plan.md) — Réserves de budget (issue #215), volet IHM : opération spéciale hachurée sans état, bloc restant/prévu, alerte | 📝 Proposé (attente Gate #0, jumeau backend 013) | `.claude/plans/` |
+| 016 | [`016_reserves_budget.plan.md`](./016_reserves_budget.plan.md) — Réserves de budget (issue #215), volet IHM : opération spéciale hachurée sans état, bloc restant/prévu, alerte | ✅ Plan validé (Gate #1 GO, 2026-12-08 ; jumeau backend 013) | `.claude/plans/` |
 
 ADR associé (014) : [`docs/adr/010-gate-e2e-qua-avant-release-prod.md`](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (Acceptée)
 

@@ -1,11 +1,11 @@
 # Plan d'Action 016 — Réserves de budget (issue #215), volet IHM
 
 **Date création :** 2026-12-08
-**Statut :** 📝 Gate #0 GO (2026-12-08) — en attente Gate #1 (validation du plan)
+**Statut :** ✅ Plan validé (Gate #1 GO, 2026-12-08) — implémentation non démarrée
 **Porteur :** ⚫ MAINa
 **Origine :** issue #215 (dépôt `gestion-budget-serverless`) « intégrer la notion de réserve (avec maj auto du décompte) ».
 **Plan jumeau backend :** `gestion-budget-serverless/.claude/plans/013_reserves_budget.plan.md`
-**ADR :** décision d'architecture portée par l'ADR-014 backend (`Proposée`). ADR IHM seulement si un choix UI structurant apparaît (ex. écran dédié).
+**ADR :** décision d'architecture portée par l'ADR-014 backend (`Acceptée`, Gate #1). ADR IHM seulement si un choix UI structurant apparaît (ex. écran dédié).
 
 ---
 
@@ -70,7 +70,7 @@ Décidé : **pré-alerte à 80 %** en plus du dépassement (valeur `alerte` four
 | Gate | Date | Décision 👤 | Notes |
 |---|---|---|---|
 | #0 | 2026-12-08 | GO | Option A (réserve = ligne d'opération + sous-objet `reserve`, état figé « prévue »), règle de solde validée, config en base, pré-alerte 80 % |
-| #1 | — | en attente | Validation du plan |
+| #1 | 2026-12-08 | GO | Plan validé ; implémentation non démarrée (en attente du lancement explicite de la Phase 2) |
 | #2 | — | — | — |
 | #3 | — | — | — |
 | #4 | — | — | — |
