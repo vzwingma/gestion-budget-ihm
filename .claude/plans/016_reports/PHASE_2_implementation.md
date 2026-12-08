@@ -10,7 +10,7 @@
 | T2.2 | `OperationDetailActions.component.tsx` | Aucune action d'état pour une réserve (réalisée, prévue, reportée, annulée masquées) ; suppression conservée |
 | T2.3 | `Reserve.renderer.tsx` | Pré-alerte (≥ 80 %) et dépassement : icône + texte accessible (aria-label), jamais la couleur seule ; valeurs de l'API |
 | T2.4 | `OperationDetailEtatSection`, `OperationDetailPage.controller.ts` | Case « Réserve mensuelle » à la création (désactivée ensuite) ; état forcé à prévue, ponctuelle ; brouillon porte `reserve` ; création et modification comme une opération normale (libellé, montant) |
-| T2.5 | `reserves/ReservesBlock.component.tsx`, `Budget.component.tsx` | Bloc « Réserves » au-dessus de la liste : restant / prévu, alerte, clic = détail ; masqué sans réserve |
+| T2.5 (retiré ensuite, voir journal du plan) | `reserves/ReservesBlock.component.tsx`, `Budget.component.tsx` | Bloc « Réserves » au-dessus de la liste : restant / prévu, alerte, clic = détail ; masqué sans réserve |
 
 Le restant n'est jamais calculé par l'IHM : affichage de `reserve.restant` (à défaut du contrat, le montant prévu). Le montant prévu est `|valeur|`.
 
