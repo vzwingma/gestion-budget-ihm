@@ -70,7 +70,7 @@ Décidé : **pré-alerte à 80 %** en plus du dépassement (valeur `alerte` four
 | Gate | Date | Décision 👤 | Notes |
 |---|---|---|---|
 | #0 | 2026-12-08 | GO | Option A (réserve = ligne d'opération + sous-objet `reserve`, état figé « prévue »), règle de solde validée, config en base, pré-alerte 80 % |
-| #1 | 2026-12-08 | GO | Plan validé ; implémentation non démarrée (en attente du lancement explicite de la Phase 2) |
+| #1 | 2026-12-08 | GO | Plan validé ; dev IHM lancé par le 👤 pendant la CI de la PR backend #274 |
 | #2 | — | en attente | Rapport : `016_reports/PHASE_2_implementation.md` |
 | #3 | — | — | — |
 | #4 | — | — | — |
