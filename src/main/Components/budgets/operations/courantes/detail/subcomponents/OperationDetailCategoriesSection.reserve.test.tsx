@@ -8,7 +8,7 @@ import { createEmptyEditForm, createEmptyErrors, OPERATION_EDITION_FORM } from '
 import { cloneOperation } from '../../../../../../Models/budgets/OperationEdition.model.ts';
 import { BUSINESS_GUID } from '../../../../../../Models/AppBusinessEnums.constants.ts';
 
-/** Case « Réserve mensuelle » : seulement si la sous-catégorie l'autorise, au niveau du compte de transfert */
+/** Case « Réserve » : seulement si la sous-catégorie l'autorise, au niveau du compte de transfert */
 describe('OperationDetailCategoriesSection - case Réserve', () => {
     function rendre(creation: boolean, over: { autorisee?: boolean, estReserve?: boolean, virement?: boolean } = {}, fill = vi.fn()) {
         const edition = cloneOperation(buildOperation());
@@ -25,13 +25,13 @@ describe('OperationDetailCategoriesSection - case Réserve', () => {
 
     test('sous-catégorie non autorisée : case absente', () => {
         rendre(true);
-        expect(screen.queryByRole('checkbox', { name: 'Réserve mensuelle' })).toBeNull();
+        expect(screen.queryByRole('checkbox', { name: 'Réserve' })).toBeNull();
     });
 
     test('sous-catégorie autorisée, création : libellé court, case active, cocher déclenche la saisie RESERVE', async () => {
         const fill = rendre(true, { autorisee: true });
-        const box = screen.getByRole('checkbox', { name: 'Réserve mensuelle' });
-        expect(screen.getByText('Réserve mensuelle')).toBeInTheDocument();
+        const box = screen.getByRole('checkbox', { name: 'Réserve' });
+        expect(screen.getByText('Réserve')).toBeInTheDocument();
         expect(screen.queryByText(/état figé/)).toBeNull();
         expect(box).toBeEnabled();
         await userEvent.click(box);
@@ -40,13 +40,13 @@ describe('OperationDetailCategoriesSection - case Réserve', () => {
 
     test('édition d\'une réserve existante : case cochée et figée', () => {
         rendre(false, { autorisee: true, estReserve: true });
-        const box = screen.getByRole('checkbox', { name: 'Réserve mensuelle' });
+        const box = screen.getByRole('checkbox', { name: 'Réserve' });
         expect(box).toBeDisabled();
         expect(box).toBeChecked();
     });
 
     test('virement interne : case absente (emplacement du compte de transfert)', () => {
         rendre(true, { autorisee: true, virement: true });
-        expect(screen.queryByRole('checkbox', { name: 'Réserve mensuelle' })).toBeNull();
+        expect(screen.queryByRole('checkbox', { name: 'Réserve' })).toBeNull();
     });
 });

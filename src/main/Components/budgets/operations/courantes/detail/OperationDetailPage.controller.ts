@@ -256,11 +256,11 @@ export function fillOperationField(editOperation: OperationEditionModel, field: 
             next.intercompte = value;
             break;
         case OPERATION_EDITION_FORM.RESERVE:
-            // Une réserve est toujours « prévue » et n'est jamais périodique ni intercompte
+            // Une réserve est toujours « prévue », sans date d'opération (périodicité libre)
             next.estReserve = value === "true";
             if (next.estReserve) {
                 next.etat = OPERATION_ETATS_ENUM.PREVUE;
-                next.mensualite.periode = PERIODES_MENSUALITE_ENUM.PONCTUELLE;
+                next.autresInfos.dateOperation = null;
             }
             break;
         default:

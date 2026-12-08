@@ -21,13 +21,14 @@ describe('réserve : modèle et saisie', () => {
         expect(copie.reserve).not.toBe(op.reserve);
     });
 
-    test('cocher « réserve » : état prévue, ponctuelle, sans muter l\'original', () => {
+    test('cocher « réserve » : état prévue, sans date, périodicité conservée, sans muter l\'original', () => {
         const original = {...cloneOperation(buildOperation()), etat: OPERATION_ETATS_ENUM.REALISEE};
         original.mensualite = {...original.mensualite, periode: PERIODES_MENSUALITE_ENUM.MENSUELLE};
         const next = fillOperationField(original, OPERATION_EDITION_FORM.RESERVE, 'true', buildCategories());
         expect(next.estReserve).toBe(true);
         expect(next.etat).toBe(OPERATION_ETATS_ENUM.PREVUE);
-        expect(next.mensualite.periode).toBe(PERIODES_MENSUALITE_ENUM.PONCTUELLE);
+        expect(next.mensualite.periode).toBe(PERIODES_MENSUALITE_ENUM.MENSUELLE);
+        expect(next.autresInfos.dateOperation).toBeNull();
         expect(original.estReserve).toBeFalsy();
         expect(original.etat).toBe(OPERATION_ETATS_ENUM.REALISEE);
         expect(original.mensualite.periode).toBe(PERIODES_MENSUALITE_ENUM.MENSUELLE);

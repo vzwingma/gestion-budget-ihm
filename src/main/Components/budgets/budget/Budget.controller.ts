@@ -26,13 +26,16 @@ export function updateOperationsStatus(listeOperations: OperationModel[]): void 
 /** Clé du groupe « À valider » (opérations PREVUE + REPORTEE), placé en tête de liste */
 export const GROUPE_A_VALIDER = "A_VALIDER";
 
+/** Clé du groupe « Réserve » (réserves mensuelles), placé juste après « À valider » */
+export const GROUPE_RESERVE = "RESERVE";
+
 /**
  * @param operation opération
  * @returns true si l'opération est « à valider » : état PREVUE ou REPORTEE et sans date d'opération.
  * Dès qu'une date lui est donnée, elle rejoint son groupe de date.
  */
 function isOperationAValider(operation: OperationModel): boolean {
-    return (operation.etat === OPERATION_ETATS_ENUM.PREVUE || operation.etat === OPERATION_ETATS_ENUM.REPORTEE)
+    return operation.reserve == null && (operation.etat === OPERATION_ETATS_ENUM.PREVUE || operation.etat === OPERATION_ETATS_ENUM.REPORTEE)
         && operation.autresInfos.dateOperation == null;
 }
 
@@ -51,8 +54,13 @@ export function getOperationsGroupedByDateOperation(listeOperations: OperationMo
         ? {[GROUPE_A_VALIDER]: operationsAValider}
         : {};
 
+    const reserves = operationsTriees.filter((operation: OperationModel) => operation.reserve != null);
+    if (reserves.length > 0) {
+        groupesInitiaux[GROUPE_RESERVE] = reserves;
+    }
+
     return operationsTriees
-        .filter((operation: OperationModel) => !isOperationAValider(operation))
+        .filter((operation: OperationModel) => !isOperationAValider(operation) && operation.reserve == null)
         .reduce((group: { [key: string]: OperationModel[] }, operation: OperationModel) => {
             const opDateOperation: Date | null = operation.autresInfos.dateOperation;
             const dateOperation: string = (opDateOperation == null) ? "null" : getLabelFRFromDate(new Date(opDateOperation));
