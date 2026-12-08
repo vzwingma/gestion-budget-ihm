@@ -73,4 +73,4 @@ Décidé : **pré-alerte à 80 %** en plus du dépassement (valeur `alerte` four
 | #1 | 2026-12-08 | GO | Plan validé ; dev IHM lancé par le 👤 pendant la CI de la PR backend #274 |
 | #2 | 2026-12-08 | GO | Rapport : `016_reports/PHASE_2_implementation.md` |
 | #3 | 2026-12-08 | GO | Tests : 18 tests IHM dédiés (suite : 1405 verts) (renderer, bloc, liste, actions, case, controller) ; suite complète verte |
-| #4 | 2026-12-08 | GO (clôture) | Doc : ARCHITECTURE, CLAUDE.md. Contrôle visuel QUA : hachurage OK ; retouches #816/#817 (case « Réserve », état/date masqués, groupe « Réserve ») ; bandeau « Réserves » retiré (redondant, `ReservesBlock` conservé non utilisé) |
+| #4 | 2026-12-08 | GO (clôture) | Doc : ARCHITECTURE, CLAUDE.md. Contrôle visuel QUA : hachurage OK ; retouches #816/#817 (case « Réserve », état/date masqués, groupe « Réserve ») ; bandeau « Réserves » retiré (redondant ; composant `ReservesBlock` et son test supprimés par le 👤) |

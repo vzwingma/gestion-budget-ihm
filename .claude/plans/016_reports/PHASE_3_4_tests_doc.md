@@ -4,7 +4,7 @@
 
 ## Tests (18 dédiés, suite complète verte : 123 fichiers, 1405 tests)
 - `Reserve.renderer.test.tsx` (5) : helpers prévu / restant / formatage, libellés et icône d'alerte accessibles.
-- `ReservesBlock.component.test.tsx` (2) : masqué sans réserve ; restant / prévu, alerte, réserve supprimée ignorée, clic.
+- ~~`ReservesBlock.component.test.tsx` (2)~~ (supprimé avec le composant) : masqué sans réserve ; restant / prévu, alerte, réserve supprimée ignorée, clic.
 - `OperationsListItem.reserve.test.tsx` (3) : classe spéciale, restant / prévu, alerte, opération normale inchangée.
 - `OperationDetailActions.reserve.test.tsx` (2) : suppression seule en édition, aucune action d'état en création.
 - `OperationDetailEtatSection.reserve.test.tsx` (2) : case active à la création (saisie `RESERVE`), figée ensuite.
