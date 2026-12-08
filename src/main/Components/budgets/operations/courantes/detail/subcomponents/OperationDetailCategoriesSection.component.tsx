@@ -69,12 +69,12 @@ export const OperationDetailCategoriesSection: React.FC<OperationDetailCategorie
                 BUSINESS_GUID.SS_CAT_VIREMENT_INTERNE !== editOperation.ssCategorie.id &&
                 <Grid size={{ md: 12, xl: 12 }}>
                     <FormControlLabel
-                        label="Réserve mensuelle"
+                        label="Réserve"
                         control={<Checkbox
                             checked={!!editOperation.estReserve}
                             disabled={!isInCreateMode(editForm)}
                             onChange={(event) => fillOperationForm(OPERATION_EDITION_FORM.RESERVE, String(event.target.checked))}
-                            slotProps={{ input: { "aria-label": "Réserve mensuelle" } }} />} />
+                            slotProps={{ input: { "aria-label": "Réserve" } }} />} />
                 </Grid>
             }
         </>

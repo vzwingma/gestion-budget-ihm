@@ -10,6 +10,10 @@ import { OperationDetailEtatSectionProps } from "../OperationDetailPage.props.ts
 export const OperationDetailEtatSection: React.FC<OperationDetailEtatSectionProps> = ({
     etat, editForm, editOperation, errors, fillOperationForm, resetKey
 }: OperationDetailEtatSectionProps): JSX.Element => {
+    // Réserve : état forcé « prévue » et date d'opération inutile → section masquée
+    if (editOperation.estReserve) {
+        return <></>;
+    }
     return (
         <>
             <Grid size={{ md: 8, xl: 8 }}>

@@ -1,4 +1,4 @@
-import {GROUPE_A_VALIDER, getOperationsGroupedByDateOperation, populateAllCategories, updateOperationsStatus} from './Budget.controller.ts';
+import {GROUPE_A_VALIDER, GROUPE_RESERVE, getOperationsGroupedByDateOperation, populateAllCategories, updateOperationsStatus} from './Budget.controller.ts';
 import {getLabelFRFromDate} from '../../../Utils/Date.utils.ts';
 import {OPERATION_ETATS_ENUM, OPERATION_STATUS_ENUM} from '../../../Models/AppBusinessEnums.constants.ts';
 
@@ -104,6 +104,14 @@ describe('Budget.controller', () => {
 
             o.autresInfos.dateOperation = null;
             expect(ids(getOperationsGroupedByDateOperation([o])[GROUPE_A_VALIDER])).toEqual(['p']);
+        });
+
+        test('une réserve (prévue, sans date) va dans le groupe « Réserve », après « À valider »', () => {
+            const res = {...ope('res', OPERATION_ETATS_ENUM.PREVUE, null), reserve: {}};
+            const grouped = getOperationsGroupedByDateOperation([res, ope('p', OPERATION_ETATS_ENUM.PREVUE, null)]);
+            expect(ids(grouped[GROUPE_RESERVE])).toEqual(['res']);
+            expect(ids(grouped[GROUPE_A_VALIDER])).toEqual(['p']);
+            expect(Object.keys(grouped)).toEqual([GROUPE_A_VALIDER, GROUPE_RESERVE]);
         });
     });
 
