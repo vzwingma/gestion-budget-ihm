@@ -9,13 +9,15 @@
 
 ---
 
-## 🎯 Besoin (cadrage 👤, 2026-12-08)
+## 🎯 Besoin (cadrage 👤, 2026-12-08, complété après Gate #0)
 
-- Voir pour chaque réserve (enveloppe mensuelle par sous-catégorie, ex. Courses) un indicateur **restant / prévu**.
-- **Alerte** visible quand la réserve est dépassée (restant négatif, la saisie n'est jamais bloquée).
-- Remplacer le geste actuel : opération « Courses - Prévision (300€) » ajustée à la main.
-- Écran de gestion dédié **seulement si nécessaire** : privilégier une solution très rapide (création/édition d'une réserve depuis la liste et le détail d'opération existants).
-- Décompte calculé par le backend (opérations réalisées) : l'IHM affiche, ne recalcule pas.
+- La réserve est illustrée comme une **opération « spéciale »** : fond grisé ou **hachurage** distinctif dans la liste (et le détail), sans reposer sur la seule couleur.
+- Elle **n'a pas d'actions d'état** (pas de « à valider », « validé », « à reporter ») : ces boutons/menus sont masqués ou désactivés pour une réserve. Elle compte dans les soldes de fin de mois comme une opération prévue (calcul côté API).
+- Création et modification **comme une opération normale** (libellé, montant de réserve) ; le **restant est calculé par l'API**, jamais par l'IHM.
+- **Bloc « Réserves »** dans la page budget : affiche **restant / prévu** par réserve. Pas d'écran dédié.
+- **Alerte** quand les opérations de la sous-catégorie dépassent la réserve : le restant est alors affiché à **0** (pas de négatif). La saisie n'est jamais bloquée.
+- Une seule réserve par sous-catégorie et par mois ; sous-catégories concernées initialement : « Supermarché / Epicerie » (Alimentation & Restau), « Carburant » et « Recharge » (Transport). La reconduction du mois suivant est gérée par le backend (montant repris tel quel).
+- Remplace le geste actuel : opération « Courses - Prévision (300€) » ajustée à la main.
 
 ## 🔎 Impact IHM (état des lieux)
 
@@ -27,32 +29,32 @@
 
 ## ❓ Points ouverts (à trancher aux Gates)
 
-1. Écran dédié ou simple bloc « Réserves » dans la page budget ?
-2. Où marquer une opération comme réserve : case/type dans le formulaire de détail ?
-3. Représentation de l'alerte : couleur + icône (accessibilité, pas la couleur seule), seuil unique (dépassé) ou aussi pré-alerte (ex. > 80 %) ?
-4. Réajustement mensuel : édition du montant prévu depuis la liste suffit-elle ?
+1. Création : case « Réserve » dans le formulaire, limitée aux sous-catégories autorisées (liste fournie par l'API/paramétrage), ou action dédiée « Ajouter une réserve » dans le bloc ?
+2. Hachurage vs fond grisé : maquette légère à valider (thème clair/sombre, contraste).
+3. Pré-alerte (ex. > 80 %) en plus de l'alerte de dépassement ?
+4. Absence d'état côté contrat (état dédié ou sous-objet) : impact sur filtres, tri et totaux de la liste.
 
 ---
 
 ## Phase 0 — Alignement contrat (🟠 ARCos / ⚫ MAINa) → **Gate #0 groupé avec backend**
 - T0.1 Valider les champs du contrat avec le plan 013 (noms, optionnalité, `restant`, `alerte`).
-- T0.2 Choisir la forme UI minimale (bloc dans page budget vs écran).
+- T0.2 Forme UI actée : bloc « Réserves » dans la page budget (pas d'écran).
 
 ## Phase 1 — Plan → **Gate #1**
 - T1.1 Figer ce plan selon les décisions ; mise à jour de l'index.
 
 ## Phase 2 — Implémentation (🔵 DEVon) → **Gate #2** (après livraison backend en QUA)
 - T2.1 Modèle + mapping + clone (champ optionnel).
-- T2.2 Indicateur restant/prévu dans la ligne d'opération et le détail (`React.memo`, handlers `useCallback`).
+- T2.2 Rendu « opération spéciale » (hachurage/fond grisé) et masquage des actions d'état pour une réserve (`React.memo`, handlers `useCallback`).
 - T2.3 Alerte dépassement (couleur + icône + texte alternatif).
 - T2.4 Marquage / édition de la réserve dans `useOperationEditForm` (immuable, commit au succès).
-- T2.5 Récapitulatif réserves + projection de solde dans la page budget (via `useBudgetPageData`).
+- T2.5 Bloc « Réserves » (restant/prévu) dans la page budget via `useBudgetPageData` ; affichage des soldes fournis par l'API.
 - **Preuves :** `npm run lint`, `npm run build`, tests existants verts, revue code + sécurité.
 
 ## Phase 3 — Tests (🟢 QALvin) → **Gate #3**
 - Nominal : affichage restant/prévu, projection.
 - Erreurs : champ absent (opération normale), réponse API partielle.
-- Limites : restant négatif, 0, montants décimaux, clonage, édition annulée (aucune mutation du contexte).
+- Limites : dépassement (restant 0 + alerte), réserve sans action d'état, montants décimaux, clonage, édition annulée (aucune mutation du contexte).
 - Couverture ≥ 80 % ; e2e QUA (gate plan 014) si scénario adapté.
 
 ## Phase 4 — Documentation (🟣 DOCly) → **Gate #4 (clôture)**
