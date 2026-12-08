@@ -38,3 +38,18 @@ describe('réserve : modèle et saisie', () => {
         expect(fillOperationField(edition, OPERATION_EDITION_FORM.RESERVE, 'false', buildCategories()).estReserve).toBe(false);
     });
 });
+
+describe('réserve : sous-catégorie autorisée', () => {
+    test('choisir une sous-catégorie non autorisée décoche la réserve ; autorisée mémorise le flag', async () => {
+        const { applyCategorieParente } = await import('./OperationDetailPage.controller.ts');
+        const edition = { ...cloneOperation(buildOperation()), estReserve: true };
+        const sans = applyCategorieParente(edition, { id: 's1', libelle: 'Autres', reserveAutorisee: false });
+        expect(sans.estReserve).toBe(false);
+        expect(sans.ssCategorie.reserveAutorisee).toBe(false);
+        expect(applyCategorieParente(edition, { id: 's3', libelle: 'Sans info' }).estReserve).toBe(false);
+        const avec = applyCategorieParente(edition, { id: 's2', libelle: 'Carburant', reserveAutorisee: true });
+        expect(avec.estReserve).toBe(true);
+        expect(avec.ssCategorie.reserveAutorisee).toBe(true);
+        expect(edition.ssCategorie.reserveAutorisee).toBeUndefined();
+    });
+});
