@@ -26,6 +26,8 @@ class OperationEditionModel {
         periode: PERIODES_MENSUALITE_ENUM;
         dateFin?: Date | null;
     };
+    /** L'opération est une réserve mensuelle (état figé à « prévue ») */
+    estReserve?: boolean;
 
     /** */
     constructor(id: string, libelle: string, typeOperation: TYPES_OPERATION_ENUM, etat: OPERATION_ETATS_ENUM, valeur: string, mensualite: {
@@ -79,7 +81,8 @@ export function cloneOperation(operation: OperationModel): OperationEditionModel
         autresInfos: {
             dateOperation: operation.autresInfos.dateOperation
         },
-        intercompte: operation.intercompte
+        intercompte: operation.intercompte,
+        estReserve: !!operation.reserve
     }
 }
 

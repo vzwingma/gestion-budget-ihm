@@ -8,6 +8,7 @@ import {getOperationLibelle, getOperationStateLabel} from '../../../shared/Opera
 import OperationModel from '../../../../Models/budgets/Operation.model.ts';
 import OperationStatus from '../../../../Utils/renderers/OperationStatus.renderer.tsx';
 import TapTooltip from '../../../shared/TapTooltip.component.tsx';
+import {formatReserveRestantPrevu, isReserve, RESERVE_BACKGROUND, ReserveAlerteIcon} from '../../../../Utils/renderers/Reserve.renderer.tsx';
 import OperationIconTooltipContent, {OperationRingMeaning} from './OperationIconTooltipContent.component.tsx';
 
 /**
@@ -50,17 +51,19 @@ const SharedOperationItem: React.FC<SharedOperationItemProps> = ({
     const isMobile = useMediaQuery(useTheme().breakpoints.down('lg'));
     const ringColor = getBorderColor(operation);
     const categorieColor = getCategorieColor(operation.categorie.id);
+    const reserve = isReserve(operation);
 
     return (
         <Box key={"liste_" + operation.id}
              onClick={() => handleOperationSelect(operation)}
-             className={"operation-list-item" + (isSelected ? " operation-list-item--selected" : "")}
+             className={"operation-list-item" + (isSelected ? " operation-list-item--selected" : "") + (reserve ? " operation-list-item--reserve" : "")}
              sx={{
                  height: OPERATION_ROW_HEIGHT,
                  minHeight: OPERATION_ROW_HEIGHT,
                  flexShrink: 0,
                  boxSizing: "border-box",
                  overflow: "hidden",
+                 ...(reserve ? {background: RESERVE_BACKGROUND, fontStyle: "italic"} : {}),
                  ...(isOneSelected && !isSelected ? {opacity: 0.75} : {})
              }}>
             <Grid container sx={{height: "100%", alignItems: 'center'}}>
@@ -117,7 +120,12 @@ const SharedOperationItem: React.FC<SharedOperationItemProps> = ({
                 </Grid>
                 <Grid  size={{md: 2.5, xl: 2.5}}>
                     <Typography variant={"subtitle1"} component="div" sx={{textAlign: "right", paddingRight: isMobile ? 1 : 2, whiteSpace: "nowrap"}}>
-                        <OperationValue id={operation.id} operation={operation} valueOperation={operation.valeur} showSign={true} explicitPlus={true}/>
+                        {reserve ?
+                            <span data-testid={"reserve-restant-" + operation.id}>
+                                <ReserveAlerteIcon alerte={operation.reserve?.alerte}/>
+                                {formatReserveRestantPrevu(operation)}
+                            </span>
+                            : <OperationValue id={operation.id} operation={operation} valueOperation={operation.valeur} showSign={true} explicitPlus={true}/>}
                     </Typography>
                 </Grid>
             </Grid>

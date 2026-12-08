@@ -61,12 +61,14 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
     }
     // En création, l'état est porté par l'opération en cours d'édition (le contexte n'est pas modifié)
     const etat = (isInCreateMode ? editOperation?.etat : undefined) ?? operation.etat;
+    // Réserve : état figé (prévue), seules la suppression reste possible
+    const reserve = operation.reserve != null || !!editOperation?.estReserve;
 
     return (
         <ButtonGroup
             variant="contained"
             onClick={(e) => handleOperationAction(e, operation, budget, isInCreateMode, editOperation, handleDateOperationFromCreateAction, onOperationChange, setShowModale, onOperationCommit)}>
-            {etat !== OPERATION_ETATS_ENUM.REALISEE &&
+            {!reserve && etat !== OPERATION_ETATS_ENUM.REALISEE &&
                 <Tooltip title="Valider l'opération">
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.REALISEE}
@@ -77,7 +79,7 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
                     </IconButton>
                 </Tooltip>
             }
-            {etat !== OPERATION_ETATS_ENUM.PREVUE &&
+            {!reserve && etat !== OPERATION_ETATS_ENUM.PREVUE &&
                 <Tooltip title="Prévoir l'opération">
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.PREVUE}
@@ -88,7 +90,7 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
                     </IconButton>
                 </Tooltip>
             }
-            {etat !== OPERATION_ETATS_ENUM.REPORTEE &&
+            {!reserve && etat !== OPERATION_ETATS_ENUM.REPORTEE &&
                 <Tooltip title="Reporter l'opération">
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.REPORTEE}
@@ -99,7 +101,7 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
                     </IconButton>
                 </Tooltip>
             }
-            {etat !== OPERATION_ETATS_ENUM.ANNULEE && !isInCreateMode &&
+            {!reserve && etat !== OPERATION_ETATS_ENUM.ANNULEE && !isInCreateMode &&
                 <Tooltip title="Annuler l'opération">
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.ANNULEE}

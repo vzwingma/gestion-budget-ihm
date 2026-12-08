@@ -250,6 +250,14 @@ export function fillOperationField(editOperation: OperationEditionModel, field: 
         case OPERATION_EDITION_FORM.INTERCOMPTES:
             next.intercompte = value;
             break;
+        case OPERATION_EDITION_FORM.RESERVE:
+            // Une réserve est toujours « prévue » et n'est jamais périodique ni intercompte
+            next.estReserve = value === "true";
+            if (next.estReserve) {
+                next.etat = OPERATION_ETATS_ENUM.PREVUE;
+                next.mensualite.periode = PERIODES_MENSUALITE_ENUM.PONCTUELLE;
+            }
+            break;
         default:
             break;
     }
@@ -276,6 +284,13 @@ export function validateForm(budget: BudgetMensuelModel, editOperation: Operatio
     validateFormMontant(editOperation, operation, editForm, errors);
     // Etat et sens (portés par l'édition : choix des boutons d'action en création, de la catégorie)
     operation.etat = editOperation.etat;
+    // Réserve (ADR-014) : état figé à « prévue » ; restant et alerte sont calculés par l'API
+    if (editOperation.estReserve) {
+        operation.reserve = operation.reserve ?? {};
+        operation.etat = OPERATION_ETATS_ENUM.PREVUE;
+    } else {
+        operation.reserve = undefined;
+    }
     operation.typeOperation = editOperation.typeOperation ?? operation.typeOperation;
     // DateOperation
     operation.autresInfos.dateOperation = editOperation.autresInfos.dateOperation;
