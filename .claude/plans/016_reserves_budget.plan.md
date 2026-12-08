@@ -29,10 +29,11 @@
 
 ## ❓ Points ouverts (à trancher aux Gates)
 
-1. Création : case « Réserve » dans le formulaire, limitée aux sous-catégories autorisées (liste fournie par l'API/paramétrage), ou action dédiée « Ajouter une réserve » dans le bloc ?
+1. Création : case « Réserve » dans le formulaire, limitée aux sous-catégories autorisées renvoyées par l'API (configurées en base côté backend, sans écran), ou action « Ajouter une réserve » dans le bloc ?
 2. Hachurage vs fond grisé : maquette légère à valider (thème clair/sombre, contraste).
-3. Pré-alerte (ex. > 80 %) en plus de l'alerte de dépassement ?
-4. Absence d'état côté contrat (état dédié ou sous-objet) : impact sur filtres, tri et totaux de la liste.
+3. Absence d'état : recommandation sous-objet `reserve` + état figé `PREVUE` (ADR-014) — aucun impact sur filtres et tri existants.
+
+Décidé : **pré-alerte à 80 %** en plus du dépassement (valeur `alerte` fournie par l'API : aucune / pré-alerte / dépassement) ; règle de solde validée.
 
 ---
 
@@ -46,7 +47,7 @@
 ## Phase 2 — Implémentation (🔵 DEVon) → **Gate #2** (après livraison backend en QUA)
 - T2.1 Modèle + mapping + clone (champ optionnel).
 - T2.2 Rendu « opération spéciale » (hachurage/fond grisé) et masquage des actions d'état pour une réserve (`React.memo`, handlers `useCallback`).
-- T2.3 Alerte dépassement (couleur + icône + texte alternatif).
+- T2.3 Pré-alerte (80 %) et alerte de dépassement (couleur + icône + texte alternatif), d'après le champ `alerte` de l'API.
 - T2.4 Marquage / édition de la réserve dans `useOperationEditForm` (immuable, commit au succès).
 - T2.5 Bloc « Réserves » (restant/prévu) dans la page budget via `useBudgetPageData` ; affichage des soldes fournis par l'API.
 - **Preuves :** `npm run lint`, `npm run build`, tests existants verts, revue code + sécurité.
