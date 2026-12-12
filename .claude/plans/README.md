@@ -10,6 +10,7 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 
 | # | Plan | Statut | Emplacement |
 |---|---|---|---|
+| 017 | [`017_types_ts_depuis_openapi.plan.md`](./017_types_ts_depuis_openapi.plan.md) — Types TS générés depuis l'OpenAPI backend (Protobuf écarté), ADR 011 `Proposée` ; jumeau backend 014 | 📝 Proposé — attente Gate #1 | `.claude/plans/` |
 | 016 | [`016_reserves_budget.plan.md`](./016_reserves_budget.plan.md) — Réserves de budget (issue #215), volet IHM : opération spéciale hachurée sans état, bloc restant/prévu, alerte | ✅ Clos (Gates #0→#4 GO ; jumeau backend 013) | `.claude/plans/` |
 
 ADR associé (014) : [`docs/adr/010-gate-e2e-qua-avant-release-prod.md`](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (Acceptée)

@@ -1,0 +1,36 @@
+# Plan d'Action 017 — Types TS générés depuis l'OpenAPI du backend
+
+**Date création :** 2026-12-12
+**Statut :** 📝 Proposé — attente Gate #1 (validation plan par 👤)
+**Porteur :** ⚫ MAINa
+**Origine :** étude Protobuf vs OpenAPI (Gate #0 : option 2). Plan jumeau backend : 014 (prérequis : schéma publié).
+**ADR :** [ADR 011](../../docs/adr/011-types-ts-generes-depuis-openapi.md) `Proposée`.
+
+## Objectif
+Remplacer progressivement les modèles TS écrits à la main par des types générés, pour détecter les décalages IHM/API en CI.
+
+## Critères d'acceptation
+- `npm run gen:api` génère les types depuis les 4 schémas ; check de dérive en CI.
+- Modèles `Models/budgets` (Operation, BudgetMensuel, CompteBancaire, catégories) dérivés des types générés ; aucun changement de comportement.
+- `ClientHTTP.service.ts` / `callWithNotify` inchangés ; lint, tests et Sonar verts ; e2e Playwright inchangés et verts.
+
+## Phases
+| Phase | Agent | Tâches |
+|---|---|---|
+| 1 Spike | 🟠 ARCos / 🔵 DEVon | T1.1 choix outil (`openapi-typescript` vs alternatives, compat TS 6/Vite 8) ; T1.2 génération sur 1 service ; T1.3 écarts vs modèles manuels |
+| 2 Implémentation | 🔵 DEVon | T2.1 script + config ; T2.2 migration modèles (comptes, params, utilisateurs, operations) ; T2.3 job CI de dérive |
+| 3 Tests | 🟢 QALvin | T3.1 tests de modèles/clone adaptés (`Operation.clone.test.ts`, `OperationEnumContract`) ; T3.2 e2e inchangés |
+| 4 Doc | 🟣 DOCly | T4.1 `docs/ARCHITECTURE.md`, README, ADR 011 → `Acceptée`, index plans |
+
+Gates : #1 plan → #2 code → #3 tests → #4 doc/clôture.
+
+## Risques
+- Schéma backend incomplet : phase 1 dépend du plan 014 (T2.2 backend).
+- Types générés trop larges (champs optionnels) : adaptateurs minces conservés.
+- Hors périmètre : transport, Protobuf, client généré.
+
+## Journal des gates
+| Gate | Date | Décision | Commentaire |
+|---|---|---|---|
+| #0 | 2026-12-12 | ✅ GO | 👤 : « Plan 2 » |
+| #1 | — | ⏳ | — |
