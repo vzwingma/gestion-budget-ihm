@@ -1,7 +1,7 @@
 # Plan d'Action 017 — Types TS générés depuis l'OpenAPI du backend
 
 **Date création :** 2026-12-12
-**Statut :** 🚧 Phases 1-4 livrées dans la PR #826 — attente Gates #2/#3/#4 (merge par le 👤)
+**Statut :** ✅ Clos côté IHM (2026-12-12) — Phases 1-4 livrées, PR #826 fusionnée ; reste la PR de documentation backend #281 (plan jumeau 014)
 **Porteur :** ⚫ MAINa
 **Origine :** étude Protobuf vs OpenAPI (Gate #0 : option 2). Plan jumeau backend : 014 (prérequis : schéma publié).
 **ADR :** [ADR 011](../../docs/adr/011-types-ts-generes-depuis-openapi.md) `Acceptée`.
