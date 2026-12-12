@@ -79,6 +79,21 @@ sa compatibilité avec cet ancien serveur n'est pas assurée.
 Suivi : gestion-budget-ihm#782 et gestion-budget-serverless#245.
 Le timeout MongoDB, indépendant, reste non résolu par ce correctif ; ce n'est pas un correctif réseau.
 
+### Types du contrat API générés (plan 017, [ADR 011](./adr/011-types-ts-generes-depuis-openapi.md))
+
+Les types TS du contrat sont **générés** depuis les schémas OpenAPI versionnés du backend
+(`gestion-budget-serverless`, `docs/openapi/<service>.json`, ADR-015 backend) : `npm run gen:api`
+(`scripts/gen-api.mjs`, `openapi-typescript`, types seuls) écrit `src/main/Models/api/<service>.api.ts`
+(versionnés, exclus de Sonar). `OPENAPI_REF` choisit la branche du backend (défaut `master`), `OPENAPI_DIR` un dossier local.
+
+- **Pas de client généré** : `ClientHTTP.service.ts` / `callWithNotify` restent l'unique accès HTTP.
+- **Contrat vérifié à la compilation** (`Models/api/ApiContract.test.ts`, `npm run typecheck`) : toute valeur d'enum de l'API
+  absente des enums IHM, ou tout champ de `LigneOperation` absent d'`OperationModel`, fait échouer le typecheck.
+- **CI** (`build-on-all.yml`) : « Contrôle de dérive du contrat API » = `gen:api` puis `git diff --exit-code`.
+- **Dates** : types générés en `string` (`date-time` / `date`) ; les modèles IHM gardent `Date` (conversion existante).
+- **Évolution du backend** : après fusion côté backend, lancer `npm run gen:api`, corriger les écarts signalés par le typecheck, committer.
+- `package.json` : `overrides` de `openapi-typescript` (peer `typescript ^5.x` levé pour TS 6).
+
 ### Édition d'une opération
 
 L'état d'édition est **immuable** : l'opération du contexte (`currentOperation`) n'est jamais mutée pendant l'édition.
