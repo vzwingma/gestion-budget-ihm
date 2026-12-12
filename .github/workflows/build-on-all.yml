@@ -36,6 +36,9 @@ jobs:
         name: Set env DEV
       - run: npm ci --ignore-scripts
         name: CI Install
+      # Contrat API (ADR 011) : types régénérés depuis docs/openapi du backend (master) ; échec si dérive → `npm run gen:api` et commit
+      - run: npm run gen:api && git diff --exit-code -- src/main/Models/api
+        name: Contrôle de dérive du contrat API
       - run: npm run build --if-present
         name: Build
 

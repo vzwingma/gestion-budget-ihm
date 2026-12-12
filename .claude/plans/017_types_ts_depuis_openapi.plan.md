@@ -34,4 +34,6 @@ Gates : #1 plan → #2 code → #3 tests → #4 doc/clôture.
 |---|---|---|---|
 | #0 | 2026-12-12 | ✅ GO | 👤 : « Plan 2 » |
 | #1 | 2026-12-12 | ✅ GO | 👤 : « Go pour les Plans » |
-| #1bis | — | ⏳ | Phase 1 (spike partiel) : [`017_reports/PHASE_1_spike.md`](./017_reports/PHASE_1_spike.md) — attente GO Phase 2 (après schéma backend) |
+| #1bis | 2026-12-12 | ✅ GO Phase 2 | 👤 « Go » ; implémentation : [`017_reports/PHASE_2_implementation.md`](./017_reports/PHASE_2_implementation.md) |
+| #2 | — | ⏳ | validation code (PR IHM) |
+| (ancien #1bis) | — | ⏳ | Phase 1 (spike partiel) : [`017_reports/PHASE_1_spike.md`](./017_reports/PHASE_1_spike.md) — attente GO Phase 2 (après schéma backend) |
