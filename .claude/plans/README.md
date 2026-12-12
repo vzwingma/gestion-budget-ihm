@@ -8,10 +8,8 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 
 ## 📂 Plans Actifs / En Cours
 
-| # | Plan | Statut | Emplacement |
-|---|---|---|---|
-| 017 | [`017_types_ts_depuis_openapi.plan.md`](./017_types_ts_depuis_openapi.plan.md) — Types TS générés depuis l'OpenAPI backend (Protobuf écarté), ADR 011 `Proposée` ; jumeau backend 014 | 🚧 Phases 1-4 livrées (PR #826), attente fusion / Gate #4 | `.claude/plans/` |
-| 016 | [`016_reserves_budget.plan.md`](./016_reserves_budget.plan.md) — Réserves de budget (issue #215), volet IHM : opération spéciale hachurée sans état, bloc restant/prévu, alerte | ✅ Clos (Gates #0→#4 GO ; jumeau backend 013) | `.claude/plans/` |
+Aucun plan actif.
+
 
 ADR associé (014) : [`docs/adr/010-gate-e2e-qua-avant-release-prod.md`](../../docs/adr/010-gate-e2e-qua-avant-release-prod.md) (Acceptée)
 
@@ -33,7 +31,9 @@ ADR associé (014) : [`docs/adr/010-gate-e2e-qua-avant-release-prod.md`](../../d
 | 012 | Correctif doublon de création d'opération (issue #759 : id backend écrasé → « réaliser » insère un doublon) | ✅ Clos (2026-11-24) — Gates #0–#4 ✅ ; code mergé (PR #766) ; B livré (serverless #238/#239) | [`012_correctif_doublon_creation_operation.plan.md`](./012_correctif_doublon_creation_operation.plan.md) |
 | 013 | Conflits de budget et 503 d'authentification (issue #776) | ✅ Clos (2026-12-03) — Gates #0–#4 ✅ ; code mergé (PR #777, #779, #781, #791), clôture et rapports de phase (PR #794) | [`013_gestion-conflits-budget.plan.md`](./013_gestion-conflits-budget.plan.md) |
 | 014 | Gate e2e Playwright en QUA avant release PROD (bouton Release, tag calculé, rapports sur GitHub Pages ; volet API backend : plan serverless 009) | ✅ Clos (2026-12-06) — Gates #0–#5 ✅ ; PR #798, #800–#805 | [`014_gate_e2e_qua_release.plan.md`](./014_gate_e2e_qua_release.plan.md) |
-| 015 | Concurrence CI : les runs PR n'annulent plus les e2e/déploiements QUA de master (plan jumeau serverless 011) | 🚧 En cours (2026-12-06) — PR ouverte | [`015_concurrence_e2e_pr_master.plan.md`](./015_concurrence_e2e_pr_master.plan.md) |
+| 015 | Concurrence CI : les runs PR n'annulent plus les e2e/déploiements QUA de master (plan jumeau serverless 011) | ✅ Clos (2026-12-06) — PR #809 | [`015_concurrence_e2e_pr_master.plan.md`](./015_concurrence_e2e_pr_master.plan.md) |
+| 016 | [`016_reserves_budget.plan.md`](./016_reserves_budget.plan.md) — Réserves de budget (issue #215), volet IHM : opération spéciale hachurée sans état, bloc restant/prévu, alerte | ✅ Clos (2026-12-08) — Gates #0→#4 GO ; PR #815 à #819 ; jumeau backend 013 | `.claude/plans/` |
+| 017 | [`017_types_ts_depuis_openapi.plan.md`](./017_types_ts_depuis_openapi.plan.md) — Types TS générés depuis l'OpenAPI backend (Protobuf écarté), ADR 011 `Proposée` ; jumeau backend 014 | ✅ Clos côté IHM (2026-12-12) — PR #826 fusionnée ; reste la PR doc backend #281 | `.claude/plans/` |
 | 008 (doublon) | `008_gestion_401_auth_oidc_backend.plan.md` — copie périmée du plan 010 (renumérotation du 2026-11-15) | ⛔ Obsolète (audit 2026-12-01), fichier supprimé par le 👤 — référence : plan 010 | — |
 | 009 (doublon) | `009_impacts_ihm_phase1_backend.plan.md` — copie périmée du plan 011 (renumérotation du 2026-11-15) | ⛔ Obsolète (audit 2026-12-01), fichier supprimé par le 👤 — référence : plan 011 | — |
 
@@ -116,5 +116,5 @@ Pour contribuer ou modifier un plan existant :
 
 ---
 
-**Dernière mise à jour :** 2026-12-03 (plans 010 et 013 clos, Gate #4 GO 👤 ; audit du 2026-12-01 : doublons 005/006/008 retirés des plans actifs, plans 008/009 d'avant renumérotation obsolètes, supprimés par le 👤 ; aucun plan actif)
+**Dernière mise à jour :** 2026-12-12 (plans 015, 016, 017 en « Archivés » ; aucun plan actif)
 **Gestionnaire des Plans :** ARCos (🟠) & 👤 Développeur humain
