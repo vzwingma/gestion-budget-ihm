@@ -1,7 +1,7 @@
 # Plan d'Action 017 — Types TS générés depuis l'OpenAPI du backend
 
 **Date création :** 2026-12-12
-**Statut :** 📝 Proposé — attente Gate #1 (validation plan par 👤)
+**Statut :** 🚧 Phase 1 livrée — Gate #1 GO ; attente GO Phase 2
 **Porteur :** ⚫ MAINa
 **Origine :** étude Protobuf vs OpenAPI (Gate #0 : option 2). Plan jumeau backend : 014 (prérequis : schéma publié).
 **ADR :** [ADR 011](../../docs/adr/011-types-ts-generes-depuis-openapi.md) `Proposée`.
@@ -33,4 +33,5 @@ Gates : #1 plan → #2 code → #3 tests → #4 doc/clôture.
 | Gate | Date | Décision | Commentaire |
 |---|---|---|---|
 | #0 | 2026-12-12 | ✅ GO | 👤 : « Plan 2 » |
-| #1 | — | ⏳ | — |
+| #1 | 2026-12-12 | ✅ GO | 👤 : « Go pour les Plans » |
+| #1bis | — | ⏳ | Phase 1 (spike partiel) : [`017_reports/PHASE_1_spike.md`](./017_reports/PHASE_1_spike.md) — attente GO Phase 2 (après schéma backend) |
