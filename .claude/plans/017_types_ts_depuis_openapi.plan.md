@@ -1,10 +1,10 @@
 # Plan d'Action 017 — Types TS générés depuis l'OpenAPI du backend
 
 **Date création :** 2026-12-12
-**Statut :** 🚧 Phase 1 livrée — Gate #1 GO ; attente GO Phase 2
+**Statut :** 🚧 Phases 1-4 livrées dans la PR #826 — attente Gates #2/#3/#4 (merge par le 👤)
 **Porteur :** ⚫ MAINa
 **Origine :** étude Protobuf vs OpenAPI (Gate #0 : option 2). Plan jumeau backend : 014 (prérequis : schéma publié).
-**ADR :** [ADR 011](../../docs/adr/011-types-ts-generes-depuis-openapi.md) `Proposée`.
+**ADR :** [ADR 011](../../docs/adr/011-types-ts-generes-depuis-openapi.md) `Acceptée`.
 
 ## Objectif
 Remplacer progressivement les modèles TS écrits à la main par des types générés, pour détecter les décalages IHM/API en CI.
@@ -35,5 +35,7 @@ Gates : #1 plan → #2 code → #3 tests → #4 doc/clôture.
 | #0 | 2026-12-12 | ✅ GO | 👤 : « Plan 2 » |
 | #1 | 2026-12-12 | ✅ GO | 👤 : « Go pour les Plans » |
 | #1bis | 2026-12-12 | ✅ GO Phase 2 | 👤 « Go » ; implémentation : [`017_reports/PHASE_2_implementation.md`](./017_reports/PHASE_2_implementation.md) |
-| #2 | — | ⏳ | validation code (PR IHM) |
+| #2 | 2026-12-12 | ✅ GO | 👤 « Go » ; CI verte (build + dérive, lint, tests, Sonar) |
+| #3 | 2026-12-12 | ✅ (CI) | test de contrat compilé (`ApiContract.test.ts`, échec provoqué vérifié) ; tests de modèles inchangés |
+| #4 | — | ⏳ | doc livrée (`docs/ARCHITECTURE.md`, ADR 011 `Acceptée`) ; clôture à la fusion de #826 |
 | (ancien #1bis) | — | ⏳ | Phase 1 (spike partiel) : [`017_reports/PHASE_1_spike.md`](./017_reports/PHASE_1_spike.md) — attente GO Phase 2 (après schéma backend) |
