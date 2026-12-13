@@ -108,8 +108,7 @@ Usage **ponctuel** pendant les travaux (analyse de logs, déploiement QUA, tests
 - **Anomalie détectée** (erreur Lambda, timeout Mongo, écart de données…) : créer une issue GitHub (preuves : horodatage, extrait de log, requête) **puis agir** (correctif ou proposition au gate).
 - Rôles : ⚫ MAINa / 🔵 DEVon / 🟢 QALvin utilisent les connecteurs (diagnostic, vérif QUA, e2e) ; 🟠 ARCos et 🟣 DOCly
   n'en ont pas l'usage (analyse/doc sur preuves rapportées par les autres).
-- Frontmatter `tools:` des agents sans entrée `mcp__…` : sous-agents sans accès MCP par défaut → ajouter le serveur
-  (`mcp__AWS_MCP`, `mcp__MongoDB_Atlas`) au frontmatter = décision 👤 ; sinon l'agent principal exécute et transmet le résultat.
+- Frontmatter `tools:` de MAINa, DEVon, QALvin inclut `mcp__AWS_MCP` et `mcp__MongoDB_Atlas` (ARCos, DOCly : non).
 - IHM : sert à vérifier les données/endpoints QUA consommés (e2e Playwright, contrats API) ; aucune ressource AWS/Mongo propre à l'IHM (hébergement S3/CloudFront : lecture seule, déploiement via CI).
 
 ---
