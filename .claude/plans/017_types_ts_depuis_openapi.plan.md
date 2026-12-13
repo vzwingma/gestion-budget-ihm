@@ -1,7 +1,7 @@
 # Plan d'Action 017 — Types TS générés depuis l'OpenAPI du backend
 
 **Date création :** 2026-12-12
-**Statut :** ✅ Clos côté IHM (2026-12-12) — Phases 1-4 livrées, PR #826 fusionnée ; reste la PR de documentation backend #281 (plan jumeau 014)
+**Statut :** ✅ Clos côté IHM (2026-12-12) — Phases 1-4 livrées, PR #826 fusionnée ; PR doc backend #281 fusionnée, plan jumeau 014 clôturé
 **Porteur :** ⚫ MAINa
 **Origine :** étude Protobuf vs OpenAPI (Gate #0 : option 2). Plan jumeau backend : 014 (prérequis : schéma publié).
 **ADR :** [ADR 011](../../docs/adr/011-types-ts-generes-depuis-openapi.md) `Acceptée`.
@@ -37,5 +37,5 @@ Gates : #1 plan → #2 code → #3 tests → #4 doc/clôture.
 | #1bis | 2026-12-12 | ✅ GO Phase 2 | 👤 « Go » ; implémentation : [`017_reports/PHASE_2_implementation.md`](./017_reports/PHASE_2_implementation.md) |
 | #2 | 2026-12-12 | ✅ GO | 👤 « Go » ; CI verte (build + dérive, lint, tests, Sonar) |
 | #3 | 2026-12-12 | ✅ (CI) | test de contrat compilé (`ApiContract.test.ts`, échec provoqué vérifié) ; tests de modèles inchangés |
-| #4 | — | ⏳ | doc livrée (`docs/ARCHITECTURE.md`, ADR 011 `Acceptée`) ; clôture à la fusion de #826 |
+| #4 | 2026-12-13 | ✅ GO | 👤 « Oui » ; doc livrée (`docs/ARCHITECTURE.md`, ADR 011 `Acceptée`), #826 et backend #281 fusionnées |
 | (ancien #1bis) | — | ⏳ | Phase 1 (spike partiel) : [`017_reports/PHASE_1_spike.md`](./017_reports/PHASE_1_spike.md) — attente GO Phase 2 (après schéma backend) |
