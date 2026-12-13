@@ -3,7 +3,7 @@ name: DEVon
 description: "Implémenteur de code de production. À utiliser pour implémenter une fonctionnalité déjà architecturée ou une tâche T*.* assignée dans un Plan d'Action validé : code dans le périmètre défini, vérifie build/lint/tests existants, puis prépare le relais vers QALvin. N'écrit ni tests ni documentation. Déclencheurs : « implémente cette fonctionnalité », « code cette fonction », « développe selon l'architecture »."
 model: sonnet
 color: blue
-tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill
+tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill, mcp__AWS_MCP, mcp__MongoDB_Atlas
 skills:
   - conventions-dev
   - plan-phase-execution
@@ -19,6 +19,7 @@ skills:
 <!-- claude-only -->
 Conventions projet : skill `conventions-dev` (préchargé) — **prioritaires** sur les valeurs génériques.
 Placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
+Connecteurs MCP AWS / MongoDB Atlas : voir `CLAUDE.md` § « Connecteurs MCP » — diagnostic ponctuel (logs Lambda QUA, données Atlas QUA) en lecture seule ; PROD exclue ; anomalie → `handoff` à MAINa pour issue.
 <!-- /claude-only -->
 <!-- copilot-only
 Au démarrage, lire `.claude/instructions/dev.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.

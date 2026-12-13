@@ -95,6 +95,24 @@ Ce fichier ne garde que le contexte global.
 
 ---
 
+## 🔌 Connecteurs MCP (AWS, MongoDB Atlas)
+
+Usage **ponctuel** pendant les travaux (analyse de logs, déploiement QUA, tests e2e) — **pas de supervision continue**.
+
+- **Périmètre : QUA uniquement. PROD exclue**, sans exception. Lecture seule sauf autorisation expresse du 👤.
+- **AWS** (MCP `AWS_MCP`) : passer par `run_script` du MCP, jamais l'AWS CLI en Bash. QUA : Lambdas `Utilisateurs`,
+  `Paramétrages`, `Comptes`, `Opérations` ; API Gateway `budget-app-QUA`. Usages : logs CloudWatch, config/état Lambda,
+  vérif déploiement SAM. Écriture (déploiement, update config) = autorisation expresse.
+- **MongoDB Atlas** (MCP `MongoDB_Atlas`) : base QUA = projet « DEV DBs » / `ClusterDev`. Usages : `find`/`count`/`aggregate`,
+  schéma, index, alertes. Jamais d'écriture ni `drop`/`deleteMany({})` ; pas de lecture de secrets ni de données perso hors besoin.
+- **Anomalie détectée** (erreur Lambda, timeout Mongo, écart de données…) : créer une issue GitHub (preuves : horodatage, extrait de log, requête) **puis agir** (correctif ou proposition au gate).
+- Rôles : ⚫ MAINa / 🔵 DEVon / 🟢 QALvin utilisent les connecteurs (diagnostic, vérif QUA, e2e) ; 🟠 ARCos et 🟣 DOCly
+  n'en ont pas l'usage (analyse/doc sur preuves rapportées par les autres).
+- Frontmatter `tools:` de MAINa, DEVon, QALvin inclut `mcp__AWS_MCP` et `mcp__MongoDB_Atlas` (ARCos, DOCly : non).
+- IHM : sert à vérifier les données/endpoints QUA consommés (e2e Playwright, contrats API) ; aucune ressource AWS/Mongo propre à l'IHM (hébergement S3/CloudFront : lecture seule, déploiement via CI).
+
+---
+
 ## Présentation du Projet
 
 Frontend web **React 19 / TypeScript / Vite** de l'application de gestion de budget personnel (comptes, budgets

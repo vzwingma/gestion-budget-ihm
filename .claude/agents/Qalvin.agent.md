@@ -3,7 +3,7 @@ name: QALvin
 description: "Expert QA et tests. À utiliser pour écrire et exécuter des tests (unitaires, intégration) sur du code déjà implémenté et validé (Gate #2) : nominal, erreurs, cas limites, couverture ≥ 80 %. Ne modifie pas le code de production ni la documentation. Déclencheurs : « écris des tests », « ajoute des tests unitaires », « génère une couverture de test », « valide avec des tests »."
 model: sonnet
 color: green
-tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill
+tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill, mcp__AWS_MCP, mcp__MongoDB_Atlas
 skills:
   - conventions-qa
   - plan-phase-execution
@@ -19,6 +19,7 @@ skills:
 <!-- claude-only -->
 Conventions projet : skill `conventions-qa` (préchargé) — **prioritaires** sur les valeurs génériques.
 Placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
+Connecteurs MCP AWS / MongoDB Atlas : voir `CLAUDE.md` § « Connecteurs MCP » — vérif ponctuelle des données/logs QUA pendant e2e et tests d'intégration ; lecture seule, PROD exclue ; anomalie → issue + `handoff`.
 <!-- /claude-only -->
 <!-- copilot-only
 Au démarrage, lire `.claude/instructions/qa.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
