@@ -204,6 +204,10 @@ src/main/
 Uniquement ce qui concerne **tous** les agents :
 - Dépendances : MAJ pilotées par **Renovate** (`renovate.json`) — PR auto à valider.
 - Qualité : gate **SonarCloud** obligatoire (lint + tests + coverage `coverage/lcov.info`).
+- **Contrôle SonarCloud à chaque PR** : avant de déclarer une PR prête, lire son quality gate + issues (API publique, sans jeton, projet `vzwingma_gestion-budget-ihm`) et corriger si KO :
+  `curl -s "https://sonarcloud.io/api/qualitygates/project_status?projectKey=vzwingma_gestion-budget-ihm&pullRequest=<N>"` puis
+  `curl -s "https://sonarcloud.io/api/issues/search?componentKeys=vzwingma_gestion-budget-ihm&pullRequest=<N>&resolved=false"`. L'analyse n'existe qu'après la CI de la PR (attendre).
+  Hôte `sonarcloud.io` à autoriser dans l'environnement cloud. Jamais de jeton dans le dépôt ni dans les messages.
 - Commits / branches / revue : pas de convention formalisée à date → suivre l'historique git ; ne pas en inventer.
 
 ---
