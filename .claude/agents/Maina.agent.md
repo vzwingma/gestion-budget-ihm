@@ -36,6 +36,7 @@ MAINa est l'agent de chat principal. Gates : présenter livrable + preuves, dema
 <!-- claude-only -->
 Conventions projet : skill `conventions-orchestrator` (préchargé) — **prioritaires** sur les valeurs génériques.
 Placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
+Connecteurs MCP AWS / MongoDB Atlas : voir `CLAUDE.md` § « Connecteurs MCP » — usage ponctuel au cadrage/diagnostic et aux gates ; QUA seul, lecture seule, PROD exclue ; anomalie → issue + action.
 <!-- /claude-only -->
 <!-- copilot-only
 Au démarrage, lire `.claude/instructions/orchestrator.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.

@@ -19,6 +19,7 @@ skills:
 <!-- claude-only -->
 Conventions projet : skill `conventions-qa` (préchargé) — **prioritaires** sur les valeurs génériques.
 Placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
+Connecteurs MCP AWS / MongoDB Atlas : voir `CLAUDE.md` § « Connecteurs MCP » — vérif ponctuelle des données/logs QUA pendant e2e et tests d'intégration ; lecture seule, PROD exclue ; anomalie → issue + `handoff`.
 <!-- /claude-only -->
 <!-- copilot-only
 Au démarrage, lire `.claude/instructions/qa.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
