@@ -23,8 +23,8 @@ user-invocable: false
 ### Wiki `gestion-budget-ihm.wiki/` (dépôt séparé, `C:\Users\vzwingma\IdeaProjects\gestion-budget-ihm.wiki\`)
 - `Home.md`, `ConceptionIHM.md` (architecture React), `Opérations-sur-AWS.md` (déploiement S3/CloudFront)
 - `Historique-de-l'Architecture.md` — changelog : nouvelle version ajoutée **en tête**
-- `schemas/*.puml` — diagrammes C4 (C2/C3) PlantUML, partagés avec le wiki serverless ; versions à maintenir :
-  React (**19.1**), Quarkus (**3.35**) — référence = `docs/ARCHITECTURE.md`
+- `schemas/*.puml` — diagrammes C4 (C2/C3) PlantUML, partagés avec le wiki serverless ; versions React / Quarkus à aligner
+  sur les `docs/ARCHITECTURE.md` de chaque dépôt (ne pas les recopier ici : MAJ Renovate)
 
 ### `.claude/skills/` (procédures partagées)
 Mettre à jour si les procédures changent (cohérence avec `.claude/PLANS.md`) :

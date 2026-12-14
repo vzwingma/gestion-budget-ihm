@@ -18,11 +18,12 @@ proposition doit rester cohérente avec l'existant et les ADR de `docs/adr/`.
 
 - **Couches** : `src/main/Components/` (UI) → `src/main/Models/contextProvider/` (état global) →
   `src/main/Services/` (HTTP + auth) → `src/main/Utils/` (constantes, enums, helpers).
-- **État partagé** : uniquement via `BudgetContextProvider.tsx` (React Context) ; pas de nouveau Context ni de
+- **État partagé** : uniquement via `BudgetContextProvider.tsx` (deux contextes : sélection et budget courant) ; pas de nouveau Context ni de
   state manager externe (Redux, Zustand…) sans décision explicite (ADR).
 - **Accès réseau / données** : toujours via `call()` de `src/main/Services/ClientHTTP.service.ts` (headers
   `X-Api-Key` + `Authorization: Bearer`), appelé depuis les `*.extservices.ts` de chaque feature ; chemins dans
-  `SERVICES_URL` (`AppTechEnums.constants.ts`) ; pas de `fetch` direct depuis un composant.
+  `SERVICES_URL` (`AppTechEnums.constants.ts`) ; pas de `fetch` direct depuis un composant. Lectures : `useFetch` + `callWithNotify` (ADR 002 TanStack Query
+  rejetée) ; types du contrat générés depuis l'OpenAPI backend (`npm run gen:api`, ADR 011).
 - **Routage / points d'entrée** : `HashRouter` (`react-router-dom` 7), routes déclarées dans `src/main/Main.tsx`.
 - **Bibliothèques autorisées** : React 19, Material-UI 9 (`@mui/material`, `@mui/icons-material`, seule lib UI),
   `react-router-dom` 7, `react-oidc-context` 3 (auth Google OIDC), Recharts 3 (graphiques), `react-toastify`
