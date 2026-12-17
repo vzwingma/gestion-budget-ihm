@@ -111,7 +111,7 @@ jobs:
       - name: Check coverage file
         run: test -f coverage/lcov.info
       - name: SonarCloud Scan
-        uses: sonarsource/sonarqube-scan-action@v8
+        uses: sonarsource/sonarqube-scan-action@v9
         with:
           projectBaseDir: /home/runner/work/gestion-budget-ihm/gestion-budget-ihm
           args: >
