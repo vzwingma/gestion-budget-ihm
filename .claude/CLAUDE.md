@@ -2,7 +2,9 @@
 
 > Config Claude Code (claude.ai/code, CLI, IDEs) — dev orchestré via 5 agents spécialisés.
 > Frontend **React/TypeScript** app Budget Management. Backend : repo compagnon [`gestion-budget-serverless`](../gestion-budget-serverless) (microservices Quarkus sur AWS Lambda).
-> Fusion de `CLAUDE.template.md` (harness agents) + contenu projet existant. Audit : `/update-harness`.
+> Harnais générique : plugin `prisme` (gabarit `CLAUDE.template.md` du plugin) + contenu projet. Agents et skills
+> génériques **uniquement** fournis par le plugin ; restent dans le dépôt : ce fichier, `PLANS.md`, `settings.json`,
+> `hooks/role-boundaries.conf`, `plans/` et les skills projet `conventions-<rôle>`. Audit : `/prisme:update-harness`.
 
 ## 🗿 Mode communication
 
@@ -41,7 +43,7 @@ Projet **gestion-budget-ihm** : architecture multi-agents orchestrée par le **�
 | 🟢 **QALvin** | Tests nominal / erreurs / limites | Tests verts, couverture ≥ 80 %, détection de régression |
 | 🟣 **DOCly** | Documentation | README, `docs/`, `docs/ARCHITECTURE.md`, ADR à jour |
 
-Détails et configuration : `.claude/agents/README.md` · vue transverse : `.claude/README.md` · historique : `.claude/CHANGELOG.md`.
+Détails et configuration : agents du plugin `prisme` (dépôt `vzwingma/prisme`) · spécificités projet par rôle : skills `conventions-<rôle>` · historique : `.claude/CHANGELOG.md`.
 Les sous-agents ne s'adressent pas au 👤 : questions + bloc `handoff` rendus à MAINa, qui les pose au gate.
 
 ---
@@ -58,18 +60,8 @@ Les sous-agents ne s'adressent pas au 👤 : questions + bloc `handoff` rendus �
 Gates : skill `gate-protocol` (preuves, `GO` / `AJUSTER` / `STOP`, journal des gates dans le plan).
 Pas de parallélisation entre phases séparées par un gate ; possible *au sein* d'une phase (skill `parallel-guide`).
 
-<!-- claude-only -->
-🚀 **Lancement** : `claude --agent MAINa` (MAINa agent principal, gates interactifs) ou `/maina <besoin>`.
-Travail ciblé : `/arcos`, `/devon`, `/qalvin`, `/docly` `<demande>` · aide : `/maina-help`.
-<!-- /claude-only -->
-<!-- copilot-only
-🚀 **Lancement** : agent **MAINa** dans le chat, ou `/maina <besoin>` · aide : `/maina-help`.
-
-**Cible vérifiée** : GitHub Copilot CLI uniquement. VS Code et cloud agent sont hors périmètre. La source
-reste `.claude/` ; la projection est générée par `scripts/sync-claude-to-github.ps1`, puis contrôlée avec
-`-Check`. Les skills sont chargées selon pertinence, donc chaque profil généré porte une consigne explicite
-de chargement.
--->
+🚀 **Lancement** : `claude --agent prisme:MAINa` (MAINa agent principal, gates interactifs) ou `/prisme:maina <besoin>`.
+Travail ciblé : `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly` `<demande>` · aide : `/prisme:maina-help`.
 
 ---
 
@@ -86,7 +78,7 @@ de chargement.
 
 Conventions détaillées projet (stack, commandes, nommage, tests, doc) : skills **`conventions-<rôle>`**
 (`.claude/skills/conventions-{orchestrator,architect,dev,qa,doc}/SKILL.md`), préchargés par chaque agent —
-remplis pour `gestion-budget-ihm` (`/init-harness`, 2026-10-23), **source de vérité**.
+seule source de vérité.
 
 Anciens fichiers `.claude/instructions/<rôle>.instructions.md` : repris dans les skills (ancien format, retrait
 possible sur décision 👤). En cas d'écart, les skills `conventions-<rôle>` priment.
@@ -109,7 +101,7 @@ Usage **ponctuel** pendant les travaux (analyse de logs, déploiement QUA, tests
 - **Anomalie détectée** (erreur Lambda, timeout Mongo, écart de données…) : créer une issue GitHub (preuves : horodatage, extrait de log, requête) **puis agir** (correctif ou proposition au gate).
 - Rôles : ⚫ MAINa / 🔵 DEVon / 🟢 QALvin utilisent les connecteurs (diagnostic, vérif QUA, e2e) ; 🟠 ARCos et 🟣 DOCly
   n'en ont pas l'usage (analyse/doc sur preuves rapportées par les autres).
-- Frontmatter `tools:` de MAINa, DEVon, QALvin inclut `mcp__AWS_MCP`, `mcp__MongoDB_Atlas` et `mcp__sonarqube` (ARCos, DOCly : non).
+- Accès : MAINa, DEVon, QALvin du plugin `prisme` héritent des outils de la session, donc de ces serveurs MCP (pas de liste `tools` fermée) ; ARCos et DOCly gardent une liste fermée, sans MCP.
 - IHM : sert à vérifier les données/endpoints QUA consommés (e2e Playwright, contrats API) ; aucune ressource AWS/Mongo propre à l'IHM (hébergement S3/CloudFront : lecture seule, déploiement via CI).
 
 ---
@@ -265,24 +257,20 @@ Tous agents respectent, sans exception ni dérogation :
 
 En cas de doute → demander confirmation au 👤 Développeur humain. Opération voulue mais bloquée → le 👤 l'exécute lui-même.
 
-<!-- claude-only -->
 **Application déterministe** (pas seulement déclarative) :
 - `.claude/settings.json` → `permissions.deny` (commandes destructives Bash/PowerShell, fichiers sensibles, chemins `.copilotignore` en `Read()`/`Edit()`) ; `ask` pour `git rm`.
-- Hook `PreToolUse` `.claude/hooks/guard.sh` → bloque les formes que les règles ne voient pas (`sh -c "rm …"`, `/bin/rm`, `git -C . reset --hard`, SQL), les écritures dans `.copilotignore`, et les **frontières de rôle** (`.claude/hooks/role-boundaries.conf`).
+- Hook `PreToolUse` `guard.sh` (fourni par le plugin) → bloque les formes que les règles ne voient pas (`sh -c "rm …"`, `/bin/rm`, `git -C . reset --hard`, SQL), les écritures dans `.copilotignore`, et les **frontières de rôle** (`.claude/hooks/role-boundaries.conf`).
 
 > État : `.claude/settings.json` porte les règles `deny` / `ask` (commandes destructives + fichiers `.env*` sensibles).
-> Le hook `guard.sh` n'y est **pas** déclaré : il est fourni par le plugin `prisme` (évite une double exécution), qui lit
-> `.claude/hooks/role-boundaries.conf` du projet. Sans le plugin (ex. session cloud), seules les règles `deny` s'appliquent.
+> `.claude/settings.json` déclare aussi le plugin `prisme` (marketplace `vzwingma`, dépôt `vzwingma/prisme`). Le hook `guard.sh`
+> n'y est **pas** déclaré : il est fourni par le plugin, qui lit `.claude/hooks/role-boundaries.conf` du projet.
+> Sans le plugin (ex. session cloud), seules les règles `deny` s'appliquent.
 > Pas de `.copilotignore` à date.
-<!-- /claude-only -->
 
 ---
 
 ## 📖 Références
 
-- [MAINa](./agents/Maina.agent.md) — Orchestration + Plan d'Action
-- [ARCos](./agents/Arcos.agent.md) — Architecture (analyse solutions)
-- [DEVon](./agents/Devon.agent.md) — Implémentation
-- [QALvin](./agents/Qalvin.agent.md) — Tests
-- [DOCly](./agents/Docly.agent.md) — Documentation
+- Agents et skills génériques : plugin `prisme` ([vzwingma/prisme](https://github.com/vzwingma/prisme))
+- Conventions projet : [`skills/conventions-<rôle>/`](./skills/)
 - [Plans d'Action](./PLANS.md) — Guide complet
