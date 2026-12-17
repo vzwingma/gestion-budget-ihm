@@ -271,7 +271,7 @@ En cas de doute → demander confirmation au 👤 Développeur humain. Opératio
 - Hook `PreToolUse` `.claude/hooks/guard.sh` → bloque les formes que les règles ne voient pas (`sh -c "rm …"`, `/bin/rm`, `git -C . reset --hard`, SQL), les écritures dans `.copilotignore`, et les **frontières de rôle** (`.claude/hooks/role-boundaries.conf`).
 
 > État : `.claude/settings.json` porte les règles `deny` / `ask` (commandes destructives + fichiers `.env*` sensibles).
-> Le hook `guard.sh` n'y est **pas** déclaré : il est fourni par le plugin `vzw-agents` (évite une double exécution), qui lit
+> Le hook `guard.sh` n'y est **pas** déclaré : il est fourni par le plugin `prisme` (évite une double exécution), qui lit
 > `.claude/hooks/role-boundaries.conf` du projet. Sans le plugin (ex. session cloud), seules les règles `deny` s'appliquent.
 > Pas de `.copilotignore` à date.
 <!-- /claude-only -->
