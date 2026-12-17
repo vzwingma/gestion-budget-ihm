@@ -35,5 +35,16 @@
       "Bash(git rm *)",
       "PowerShell(git rm *)"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "vzwingma": {
+      "source": {
+        "source": "github",
+        "repo": "vzwingma/prisme"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "prisme@vzwingma": true
   }
 }

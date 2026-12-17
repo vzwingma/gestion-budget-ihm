@@ -76,12 +76,7 @@ Guide historique associé : [`.github/PLANS.md`](../../.github/PLANS.md).
 
 ## 📚 Documentation Associée
 
-- **Guide complet des Plans d'Action** : [`.claude/PLANS.md`](../PLANS.md)
-- **Instructions agent DEVon (🔵)** : [`.claude/agents/Devon.agent.md`](../agents/Devon.agent.md)
-- **Instructions agent QALvin (🟢)** : [`.claude/agents/Qalvin.agent.md`](../agents/Qalvin.agent.md)
-- **Instructions agent DOCly (🟣)** : [`.claude/agents/Docly.agent.md`](../agents/Docly.agent.md)
-- **Instructions agent ARCos (🟠)** : [`.claude/agents/Arcos.agent.md`](../agents/Arcos.agent.md)
-- **Instructions agent MAINa (⚫)** : [`.claude/agents/Maina.agent.md`](../agents/Maina.agent.md)
+- **Agents** : plugin `prisme` ([vzwingma/prisme](https://github.com/vzwingma/prisme)) ; conventions projet : [`.claude/skills/`](../skills/)
 - **Instructions Claude globales** : [`.claude/CLAUDE.md`](../CLAUDE.md)
 
 ---
