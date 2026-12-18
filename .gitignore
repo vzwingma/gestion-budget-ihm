@@ -38,6 +38,9 @@ yarn-error.log*
 /e2e/test-results
 /e2e/playwright-report
 
-# Archify skill : sorties générées (diagrammes)
-.archify/
+# Archify : sorties générées (analyses, diagrammes) ; config d'analyse versionnée
+.archify/*
+!.archify/*.config.json
 .claude/skills/archify
+# Graphify : graphe local, régénérable (/graphify --update)
+graphify-out/

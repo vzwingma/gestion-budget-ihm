@@ -207,17 +207,27 @@ Uniquement ce qui concerne **tous** les agents :
 
 ## 🕸️ Graphify (graphe de connaissance)
 
-Graphe (code + docs + ADR + plans + images) généré dans `graphify-out/` (`graph.json`, `GRAPH_REPORT.md`, `graph.html`).
+Graphe (code + docs + ADR + plans + images) dans `graphify-out/` (`graph.json`, `GRAPH_REPORT.md`, `graph.html`).
+Règles génériques + usage par rôle : skill **`prisme:graphify-usage`** ; valeurs projet (god nodes) : `conventions-<rôle>`.
 
-- **Avant recherche manuelle large** (architecture, relations cross-fichiers, impact changement, dépendances
-  doc ↔ code) : si `graphify-out/graph.json` existe, interroger d'abord `/graphify query "<question>"` (skill
-  `graphify`) plutôt que `grep`/exploration manuelle. Recherche ciblée simple (« où est défini X ») reste
-  `grep`/`Read` direct.
-- 🟠 **ARCos** : consulter le graphe en priorité (god nodes, communautés, cycles d'import) avant proposer
-  architecture — cohérence avec existant (§ Spécificités projet de son agent).
-- Après évolution significative (fin de plan, refonte) : régénérer via `/graphify --update` (incrémental) ou
-  `/graphify --force` (reconstruction complète, ex. suppression fichiers).
-- `graphify-out/` non ignoré par git à date — vérifier avant commit ; ne pas committer sans décision 👤.
+- Question structurelle (architecture, relations cross-fichiers, impact, liens doc ↔ code) : graphe d'abord
+  (`graphify query` / `explain` / `path`). Recherche ciblée simple (« où est défini X ») → `grep`/`Read` direct.
+- Graphe = carte, pas vérité : vérifier en source ; arêtes `INFERRED` = hypothèses.
+- Graphe ancien ou évolution significative (fin de plan, refonte) : **proposer** `/graphify --update` (incrémental) ou
+  `/graphify --force` (après suppressions) ; exécution = décision 👤.
+- `graphify-out/` local, ignoré par git (comme les autres projets).
+
+---
+
+## 🏛️ Analyse d'architecture (Archify)
+
+Skill `archify` installé localement (`.claude/skills/archify/`, non versionné) ; règles + usage par rôle : skill
+**`prisme:archify-usage`** ; valeurs projet (langage `ts`, 5 couches et 4 règles) : `conventions-<rôle>`.
+
+- Santé architecture (couches, cycles d'import, couplage, complexité) → `code-analysis prepare` avec
+  `--config .archify/analysis.config.json` (versionné) ; sorties `.archify/analysis-*` locales.
+- Diagrammes (architecture, séquence, workflow…) → `finalize`, sur besoin (ADR, doc, gate).
+- Signal statique, pas preuve : vérifier en source. Modifier couches/règles = décision 👤.
 
 ---
 
