@@ -57,3 +57,16 @@ Attendu : docs synchronisées sans réécriture inutile, liens cohérents, ADR s
 - Clôturer une initiative sans validation 👤 des livrables.
 - Inventer des conventions absentes du code ou de la documentation.
 - Considérer un Plan d'Action comme créé s'il n'existe pas dans `.claude/plans/`.
+
+## Outils d'analyse (optionnels)
+
+> Règles génériques : skills `prisme:graphify-usage` / `prisme:archify-usage` (plugin `prisme` ≥ 0.11.0). Outil absent
+> du poste → `Grep`/`Read` ; installation ou mise à jour **proposée** au 👤, jamais faite seul.
+
+- **Knowledge graph** : skill `prisme:graphify-usage` — au cadrage, `graphify query` / `explain` sur les composants visés,
+  extrait joint à la délégation ARCos ; avant Gate #2, `explain` sur les fichiers modifiés. Graphe ancien ou fin de
+  plan → proposer `/graphify --update` (`--force` après suppressions).
+- **Architecture** : skill `prisme:archify-usage` — analyse de référence au cadrage, relance avant Gate #2 :
+  `node .claude/skills/archify/bin/archify.mjs code-analysis prepare . --out .archify/analysis-<slug>-<horodatage>
+  --language ts --locale en --config .archify/analysis.config.json`. Nouvelle violation de couche ou cycle
+  d'import = preuve au gate.

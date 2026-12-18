@@ -59,3 +59,13 @@ npx vitest run      # tests existants (non-régression)
 - Modifier les fichiers de test `*.test.ts`, `*.test.tsx` ni `src/setupTests.ts` (rôle 🟢 QALvin).
 - Mettre à jour `README.md`, `docs/` ou les instructions d'agents (rôle 🟣 DOCly).
 - Introduire une dépendance ou un pattern structurant sans tâche 🟠 ARCos dans le Plan d'Action.
+
+## Outils d'analyse (optionnels)
+
+> Règles génériques : skills `prisme:graphify-usage` / `prisme:archify-usage` (plugin `prisme` ≥ 0.11.0). Outil absent
+> du poste → `Grep`/`Read` ; installation ou mise à jour **proposée** au 👤, jamais faite seul.
+
+- **Knowledge graph** : skill `prisme:graphify-usage` — avant de toucher un god node (`OperationModel`,
+  `BudgetMensuelModel`, `OPERATION_ETATS_ENUM`, `call()`) : `graphify explain` / `path` ; impacts hors périmètre → `handoff`.
+- **Architecture** : skill `prisme:archify-usage` — après implémentation, relancer l'analyse (même commande que MAINa)
+  → zéro nouvelle violation `architecture/boundary` ni cycle ; `counts` avant/après dans le `handoff`.

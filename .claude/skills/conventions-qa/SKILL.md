@@ -68,3 +68,13 @@ test('charge le budget pour un compte et une date', async () => {
 - Modifier le code de production (hors fichiers de test et `src/setupTests.ts`).
 - Mettre à jour la documentation (rôle 🟣 DOCly).
 - Changer la stratégie de test globale sans validation 🟠 ARCos + 👤.
+
+## Outils d'analyse (optionnels)
+
+> Règles génériques : skills `prisme:graphify-usage` / `prisme:archify-usage` (plugin `prisme` ≥ 0.11.0). Outil absent
+> du poste → `Grep`/`Read` ; installation ou mise à jour **proposée** au 👤, jamais faite seul.
+
+- **Knowledge graph** : skill `prisme:graphify-usage` — `graphify explain "<fichier ou symbole modifié>"` → tests
+  existants et appelants à couvrir en non-régression.
+- **Architecture** : skill `prisme:archify-usage` — `complexity/function` sur une fonction modifiée = cible prioritaire
+  de tests.

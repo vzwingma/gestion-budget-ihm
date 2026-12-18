@@ -50,3 +50,16 @@ proposition doit rester cohérente avec l'existant et les ADR de `docs/adr/`.
 
 ARCos ne crée ni tâches ni plan. Il livre : analyse comparative (≥ 2 options) + recommandation, puis
 découpage **candidat** (tâches logiques + dépendances + effort) comme entrée du Plan d'Action.
+
+## Outils d'analyse (optionnels)
+
+> Règles génériques : skills `prisme:graphify-usage` / `prisme:archify-usage` (plugin `prisme` ≥ 0.11.0). Outil absent
+> du poste → `Grep`/`Read` ; installation ou mise à jour **proposée** au 👤, jamais faite seul.
+
+- **Knowledge graph** : skill `prisme:graphify-usage` — `graphify-out/GRAPH_REPORT.md` (god nodes, communautés, cycles
+  d'import) avant toute proposition. God nodes métier : `OperationModel`, `BudgetMensuelModel`,
+  `OPERATION_ETATS_ENUM`, `call()`, `debug()` (hors bibliothèques `react`, `vitest`, `@mui/material`).
+- **Architecture** : skill `prisme:archify-usage` — `.archify/analysis.config.json` (versionné) : `exclude` +
+  `modules.depth: 3`, **sans `boundaries`** à date → analyse = cycles d'import, couplage, complexité. Traduire les couches
+  ci-dessus (Components → contextProvider → Services → Utils) en `boundaries` = décision 👤 (proposition possible).
+  Chaque option annonce son effet sur les cycles et le couplage.
