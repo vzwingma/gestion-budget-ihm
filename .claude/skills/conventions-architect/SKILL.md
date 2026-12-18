@@ -59,7 +59,8 @@ découpage **candidat** (tâches logiques + dépendances + effort) comme entrée
 - **Knowledge graph** : skill `prisme:graphify-usage` — `graphify-out/GRAPH_REPORT.md` (god nodes, communautés, cycles
   d'import) avant toute proposition. God nodes métier : `OperationModel`, `BudgetMensuelModel`,
   `OPERATION_ETATS_ENUM`, `call()`, `debug()` (hors bibliothèques `react`, `vitest`, `@mui/material`).
-- **Architecture** : skill `prisme:archify-usage` — `.archify/analysis.config.json` (versionné) : `exclude` +
-  `modules.depth: 3`, **sans `boundaries`** à date → analyse = cycles d'import, couplage, complexité. Traduire les couches
-  ci-dessus (Components → contextProvider → Services → Utils) en `boundaries` = décision 👤 (proposition possible).
-  Chaque option annonce son effet sur les cycles et le couplage.
+- **Architecture** : skill `prisme:archify-usage` — `.archify/analysis.config.json` (versionné, tests exclus) :
+  couches `components` · `hooks` (dont `contextProvider/`) · `services` · `utils` · `models`. Règles : `hooks` ↛
+  components · `services` ↛ components/hooks · `utils` ↛ components/hooks/services · `models` ↛ tout (feuille).
+  Conformes au code au 2026-12-18 (0 import contraire hors tests) → toute violation = régression à justifier au gate.
+  Modifier couches/règles = décision 👤 (+ ADR). Chaque option annonce son effet sur ces règles et les cycles.

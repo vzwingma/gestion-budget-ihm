@@ -215,15 +215,14 @@ Règles génériques + usage par rôle : skill **`prisme:graphify-usage`** ; val
 - Graphe = carte, pas vérité : vérifier en source ; arêtes `INFERRED` = hypothèses.
 - Graphe ancien ou évolution significative (fin de plan, refonte) : **proposer** `/graphify --update` (incrémental) ou
   `/graphify --force` (après suppressions) ; exécution = décision 👤.
-- `graphify-out/` actuellement versionné (exception aux autres projets, qui l'ignorent) : ne pas committer de mise à
-  jour sans décision 👤.
+- `graphify-out/` local, ignoré par git (comme les autres projets).
 
 ---
 
 ## 🏛️ Analyse d'architecture (Archify)
 
 Skill `archify` installé localement (`.claude/skills/archify/`, non versionné) ; règles + usage par rôle : skill
-**`prisme:archify-usage`** ; valeurs projet (langage `ts`, couches) : `conventions-<rôle>`.
+**`prisme:archify-usage`** ; valeurs projet (langage `ts`, 5 couches et 4 règles) : `conventions-<rôle>`.
 
 - Santé architecture (couches, cycles d'import, couplage, complexité) → `code-analysis prepare` avec
   `--config .archify/analysis.config.json` (versionné) ; sorties `.archify/analysis-*` locales.

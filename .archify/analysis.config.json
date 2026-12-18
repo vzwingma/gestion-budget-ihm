@@ -17,9 +17,71 @@
     "**/_archive/**",
     "**/.claude/worktrees/**",
     "**/.claude/skills/**",
-    "**/.archify/**"
+    "**/.archify/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.testutils.ts",
+    "**/*.testutils.tsx",
+    "**/__mocks__/**",
+    "e2e/**",
+    "graphify-out/**"
   ],
   "modules": {
     "depth": 3
+  },
+  "boundaries": {
+    "layers": {
+      "components": [
+        "src/main/Components/**"
+      ],
+      "hooks": [
+        "src/main/hooks/**"
+      ],
+      "services": [
+        "src/main/Services/**"
+      ],
+      "utils": [
+        "src/main/Utils/**"
+      ],
+      "models": [
+        "src/main/Models/**"
+      ]
+    },
+    "rules": [
+      {
+        "from": "hooks",
+        "disallow": [
+          "components"
+        ],
+        "reason": "hooks et contexte (BudgetContextProvider) ne dépendent pas de l'UI"
+      },
+      {
+        "from": "services",
+        "disallow": [
+          "components",
+          "hooks"
+        ],
+        "reason": "services HTTP/auth indépendants de l'UI et de l'état React"
+      },
+      {
+        "from": "utils",
+        "disallow": [
+          "components",
+          "hooks",
+          "services"
+        ],
+        "reason": "utilitaires purs : seulement Models"
+      },
+      {
+        "from": "models",
+        "disallow": [
+          "components",
+          "hooks",
+          "services",
+          "utils"
+        ],
+        "reason": "modèles et constantes métier = couche feuille"
+      }
+    ]
   }
 }
