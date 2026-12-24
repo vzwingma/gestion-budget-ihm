@@ -43,7 +43,7 @@ npm ci --ignore-scripts
 
 ---
 
-## Démarrage local
+## Démarrage local 
 
 ```bash
 npm run start:dev     # utilise .env.dev (http://localhost:3000)
