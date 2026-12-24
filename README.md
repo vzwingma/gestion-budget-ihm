@@ -23,8 +23,7 @@
 
 ### Description
 
-Frontend React/TypeScript strict de gestion du budget personnel. L'application permet de consulter les comptes,
-analyser les operations, gerer les budgets et naviguer via `HashRouter`. Les echanges HTTP passent par
+Frontend React/TypeScript strict de gestion du budget . L'application permet de consulter les comptes, analyser les operations, gerer les budgets et naviguer via `HashRouter`. Les echanges HTTP passent par
 `ClientHTTP.service.ts`, avec etat global centralise dans `BudgetContextProvider.tsx`.
 
 ---
