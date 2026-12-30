@@ -187,7 +187,7 @@ gestion-budget-ihm/
 | Composants UI | @mui/material | 9.x | Bibliothèque UI (seule autorisée) |
 | Icônes | @mui/icons-material | 9.x | Icônes Material |
 | Routage | react-router-dom | 7.9.1 | HashRouter, navigation SPA |
-| Auth / OIDC | react-oidc-context | 3.3.0 | Google OAuth2/OIDC |
+| Auth / OIDC | react-oidc-context, oidc-client-ts | 3.3.0, 3.5.0 | Google OAuth2/OIDC |
 | Visualisation | recharts | 3.2.1 | Graphiques (AreaChart, TreeMap) |
 | Notifications | react-toastify | 11.0.5 | Toasts utilisateur |
 | UUID | uuid | 14.0.0 | Génération identifiants |
@@ -214,7 +214,6 @@ gestion-budget-ihm/
 | `VITE_CONFIG_DEBUG` | Mode debug : si renseigné, active les logs `debug()` (voir [Mode debug](#-mode-debug)) ; absent en QUA/PROD | `true` |
 | `VITE_CONFIG_OIDC_AUTHORITY` | URL autorité OIDC Google | `https://accounts.google.com/` |
 | `VITE_CONFIG_OIDC_CLIENT_ID` | Client ID Google OAuth | `0000.apps.googleusercontent.com` |
-| `VITE_CONFIG_OIDC_CLIENT_SECRET` | Secret Google OAuth | `FFFF` |
 | `VITE_CONFIG_URL_COMPTES` | URL µService gestion des comptes | `http://localhost:8092` |
 | `VITE_CONFIG_URL_OPERATIONS` | URL µService gestion des opérations | `http://localhost:8094` |
 | `VITE_CONFIG_URL_PARAMS` | URL µService paramètres | `http://localhost:8091` |
@@ -246,7 +245,7 @@ La version projet (`package.json`, `package-lock.json`) est `27.0.0`. En DEV et 
 | µService Opérations | REST (AWS Lambda) | `VITE_CONFIG_URL_OPERATIONS` | JWT Bearer + `X-Api-Key` |
 | µService Paramètres | REST (AWS Lambda) | `VITE_CONFIG_URL_PARAMS` | JWT Bearer + `X-Api-Key` |
 | µService Utilisateurs | REST (AWS Lambda) | `VITE_CONFIG_URL_UTILISATEURS` | JWT Bearer + `X-Api-Key` |
-| Google OAuth2 | OIDC | `https://accounts.google.com/` | Client ID + Secret |
+| Google OAuth2 | OIDC | `https://accounts.google.com/` | Client ID (sans secret, [ADR 012](./adr/012-connexion-google-sans-secret.md)) |
 
 Le backend est le repo [`gestion-budget-serverless`](https://github.com/vzwingma/gestion-budget-serverless) (Quarkus microservices sur AWS Lambda).
 
@@ -254,11 +253,11 @@ Le backend est le repo [`gestion-budget-serverless`](https://github.com/vzwingma
 
 ## 🔐 Sécurité
 
-- **Authentification** : Google OAuth2 via `react-oidc-context`. Tokens gérés par `Auth.service.ts`
+- **Authentification** : Google OpenID Connect via `react-oidc-context` et `UserManagerGoogle` (`Services/ConnexionGoogle.service.ts`), qui reçoit l'`id_token` directement de Google (`response_type=id_token`), sans secret client ([ADR 012](./adr/012-connexion-google-sans-secret.md)). Le retour de Google est traité dans `index.tsx`, avant le premier rendu ; le jeton est retiré de l'URL. Tokens gérés par `Auth.service.ts`
 - **Synchronisation du token** : le composant `AuthTokenSync` (`Components/shared/AuthTokenSync.component.tsx`), monté une fois à la racine dans `Main.tsx` (dans `AuthProvider`), utilise le hook `useAuthTokenSync`. Le hook écoute les événements `addUserLoaded` / `addUserUnloaded` d'oidc-client et recopie le token dans le `localStorage` via `Auth.service.ts` (y compris lors de l'`automaticSilentRenew`). Ce pont ne dépend donc plus du montage de `Profile.component.tsx`.
 - **Autorisation** : Token Bearer attaché à chaque requête HTTP sortante ; requête protégée refusée localement si le jeton est expiré, routes métier protégées par `RequireAuth` — voir [Expiration de session détectée côté client](#expiration-de-session-détectée-côté-client-plan-007)
 - **API Key AWS** : Header `X-Api-Key` injecté automatiquement par `ClientHTTP.service.ts`
-- **Données sensibles** : Jamais de secrets dans le code source. Toujours dans les fichiers `.env.*` (gitignorés). En CI, via GitHub Secrets/Variables.
+- **Données sensibles** : Jamais de secrets dans le code source, ni dans une variable `VITE_*` (publiée dans le site). Toujours dans les fichiers `.env.*` (gitignorés). En CI, via GitHub Secrets/Variables.
 - **Validation des entrées** : Typage TypeScript strict côté frontend. Saisie du montant d'une opération : valeurs non numériques (« abc ») ou ambiguës (« 2 3 ») refusées (« Le champ Montant est incorrect »)
 - **Évaluation sûre de la saisie Montant** : le champ Montant accepte une formule (ex. `12,5+3*2`). Elle est évaluée par `evaluateEquation(input): number` (`Utils/Equation.utils.ts`), parseur à descente récursive **sans** `eval` / `new Function` / `RegExp` construite depuis la saisie. Grammaire : `expression := terme (('+'|'-') terme)*` ; `terme := facteur (('*'|'/') facteur)*` ; `facteur := ('+'|'-') facteur | nombre | '(' expression ')'` ; `nombre` décimal avec `.` ou `,`. Espaces (dont insécables) ignorés. Garde-fous : 100 caractères max (`EQUATION_MAX_LENGTH`), imbrication de parenthèses max 10 (`EQUATION_MAX_DEPTH`), division par zéro et résultat non fini refusés, tout autre caractère refusé (dont `%` et `**`) ⇒ « Le champ Montant est incorrect ». Convention : toute évaluation de saisie utilisateur passe par ce parseur, jamais par `eval` / `Function`.
 - **Encodage des paramètres d'URL** : `evaluateURL` (`ClientHTTP.service.ts`) encode chaque paramètre de chemin ou de requête avec `encodeURIComponent` avant de remplacer le marqueur `{{}}` ; le remplacement se fait par fonction, donc les motifs `$&` / `$1` ne sont pas interprétés.
@@ -383,6 +382,7 @@ Qualité : SonarCloud (organisation `vzwingma-github`, projet `vzwingma_gestion-
 | 008 | [Gestion des erreurs HTTP et de la session](./adr/008-gestion-erreurs-http-et-session.md) | ✅ Acceptée | 2026-11-04 |
 | 009 | [Expiration de session et routes protégées](./adr/009-expiration-session-routes-protegees.md) | ✅ Acceptée | 2026-11-24 |
 | 010 | [Gate e2e Playwright sur la QUA avant release PROD](./adr/010-gate-e2e-qua-avant-release-prod.md) | ✅ Acceptée | 2026-12-05 |
+| 012 | [Connexion Google sans secret client](./adr/012-connexion-google-sans-secret.md) | 🟡 Proposée | 2026-12-30 |
 
 > 💡 Chaque nouvelle décision architecturale majeure doit faire l'objet d'un ADR. Voir `docs/adr/` pour les détails.
 

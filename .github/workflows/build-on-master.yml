@@ -32,12 +32,10 @@ jobs:
       - name: Update config in .env.staging
         env:
           OIDC_CLIENT_ID: ${{ secrets.OIDC_CLIENT_ID }}
-          OIDC_CLIENT_SECRET: ${{ secrets.OIDC_CLIENT_SECRET }}
           CONFIG_URL_BACKENDS: ${{ vars.CONFIG_URL_BACKENDS }}
           API_GW_API_KEY: ${{ secrets.API_GW_API_KEY }}
         run: |
           sed -i "s#__OIDC_CLIENT_ID__#$OIDC_CLIENT_ID#g" external-ressources/conf/.env.staging
-          sed -i "s#__OIDC_CLIENT_SECRET__#$OIDC_CLIENT_SECRET#g" external-ressources/conf/.env.staging
           sed -i "s#__CONFIG_URL_BACKENDS__#$CONFIG_URL_BACKENDS#g" external-ressources/conf/.env.staging
           sed -i "s#__API_GW_API_KEY__#$API_GW_API_KEY#g" external-ressources/conf/.env.staging
           VERSION_MAJEURE=$(node -p "require('./package.json').version.split('.')[0]")
