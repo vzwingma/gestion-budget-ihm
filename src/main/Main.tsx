@@ -51,7 +51,11 @@ export default class Main extends Component {
         acr_values: "Level3",
         ui_locales: "nb",
         redirect_uri: OIDC_ENUM.URL + 'login/response',
-        post_logout_redirect_uri: OIDC_ENUM.URL + 'logout/response'
+        post_logout_redirect_uri: OIDC_ENUM.URL + 'logout/response',
+        // Retire `state` et `code` de l'URL après connexion : sinon un F5 rejoue un code déjà consommé et échoue
+        onSigninCallback: () => {
+            globalThis.history.replaceState(globalThis.history.state, '', OIDC_ENUM.URL + globalThis.location.hash);
+        }
     };
 
 
