@@ -36,86 +36,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/budgets/v2/admin/compte/{idCompte}/operations/libelles/override": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Consolidate Libelles Operations
-         * @description Mise à jour des libellés des budgets d'un compte
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    idCompte: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["LibelleAvantApres"][];
-                };
-            };
-            responses: {
-                /** @description Opération réussie */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["LibelleAvantApres"];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Utilisateur non authentifié */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Opération non autorisée */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Données introuvables */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Opération en échec */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/budgets/v2/compte/{idCompte}/operations/libelles": {
         parameters: {
             query?: never;
@@ -1025,12 +945,6 @@ export interface components {
             nom: string;
             /** @description Version applicative */
             version: string;
-        };
-        LibelleAvantApres: {
-            /** @description Libellé après consolidation */
-            apres: string;
-            /** @description Libellé avant consolidation */
-            avant: string;
         };
         LigneOperation: {
             /** @description Autres infos */
