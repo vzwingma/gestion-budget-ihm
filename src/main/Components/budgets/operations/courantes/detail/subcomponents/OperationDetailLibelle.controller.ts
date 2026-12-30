@@ -38,7 +38,18 @@ export function getOperationLibelleInEdition(operation: OperationModel): string 
 }
 
 /** Séparateur du commentaire dans un libellé : tiret précédé d'un espace (même règle que `OperationsService.normaliserLibelle` du backend) */
-const SEPARATEUR_COMMENTAIRE_REGEX = /\s+-(?:\s|$)/;
+const SEPARATEUR_COMMENTAIRE_REGEX = /\s-(?:\s|$)/;
+
+/**
+ * Retire le tag [xxx] d'un libellé : du premier "[" au dernier "]"
+ * @param libelle libellé saisi ou issu de l'historique
+ * @returns libellé sans tag
+ */
+function retirerTag(libelle: string): string {
+    const debut = libelle.indexOf("[");
+    const fin = libelle.lastIndexOf("]");
+    return debut !== -1 && fin > debut ? libelle.slice(0, debut) + libelle.slice(fin + 1) : libelle;
+}
 
 /**
  * Clé de comparaison d'un libellé avec l'historique : sans tag [xxx], sans commentaire " - xxx", insensible à la casse.
@@ -47,7 +58,7 @@ const SEPARATEUR_COMMENTAIRE_REGEX = /\s+-(?:\s|$)/;
  * @returns clé de comparaison
  */
 export function getCleLibelle(libelle: string): string {
-    return libelle.replace(/\[.*]/, "").trim().split(SEPARATEUR_COMMENTAIRE_REGEX)[0].trim().toLowerCase();
+    return retirerTag(libelle).trim().split(SEPARATEUR_COMMENTAIRE_REGEX)[0].trim().toLowerCase();
 }
 
 /**

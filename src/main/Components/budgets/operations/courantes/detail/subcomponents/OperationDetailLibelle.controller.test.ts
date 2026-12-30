@@ -29,6 +29,9 @@ describe('OperationDetailLibelle.controller', () => {
         expect(getCleLibelle('Courses - mars')).toBe('courses');
         expect(getCleLibelle('[Auto] Courses -')).toBe('courses');
         expect(getCleLibelle('Coca-Cola - promo')).toBe('coca-cola');
+        expect(getCleLibelle('Courses   -   mars')).toBe('courses');
+        expect(getCleLibelle('[Auto] [Mensuel] Courses')).toBe('courses');
+        expect(getCleLibelle('Courses [Auto')).toBe('courses [auto');
         expect(getCleLibelle('')).toBe('');
     });
 
