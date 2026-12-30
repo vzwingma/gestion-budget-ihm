@@ -1,6 +1,5 @@
 import React, {JSX} from 'react'
-import {Container, Divider, Stack, useMediaQuery, useTheme} from "@mui/material";
-import { CenterComponent } from '../../shared/CenterComponent.tsx';
+import {Box, Container, Divider, Stack, useMediaQuery, useTheme} from "@mui/material";
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
 import { getHeightList } from '../../../Utils/renderers/ListData.renderer.utils.tsx';
 import { matchesPuces, PucesFiltre } from '../../../Utils/OperationsFilter.utils.ts';
@@ -76,7 +75,7 @@ function iterateOperations(
                 <Container key={"liste_" + groupKey}
                            className={"listeItemSeparator"}
                            style={style}>
-                    <CenterComponent><>{groupKey}</></CenterComponent>
+                    <Box sx={{display: "flex", justifyContent: "center"}}>{groupKey}</Box>
                 </Container>
             );
         }

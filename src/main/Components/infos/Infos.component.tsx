@@ -15,7 +15,6 @@ import {fetchInfosFromMicroServices} from "./Infos.extservices.ts";
 import MicroServicesInfos from "./MicroServicesInfos.component.tsx";
 import MsInfoModel from "../../Models/infos/MsInfo.model.ts";
 import { useFetch } from "../../hooks/useFetch.ts";
-import { CenterComponent } from "../shared/CenterComponent.tsx";
 import { toast, ToastContainer } from "react-toastify";
 import { consommerSessionExpiree } from "../../Services/Auth.service.ts";
 
@@ -44,25 +43,24 @@ export const Infos: React.FC = () => {
     /** Phase de Render à partir de la liste de statuts  **/
     return (
         <Box className="page-container infos-page-container">
-        <CenterComponent>
-            
+        <Box sx={{width: "fit-content", marginX: "auto"}}>
             <Table size={isMobile ? "small" : "medium"}>
                 <TableHead>
                     <TableRow>
                         <TableCell colSpan={2}>
-                            <CenterComponent>
+                            <Box sx={{display: "flex", justifyContent: "center"}}>
                                 {isMobile ?
                                     <Typography variant={"h3"}> Gestion mobile de budgets</Typography>
                                     :
                                     <Typography variant={"h2"}> Gestion de budgets</Typography>}
-                            </CenterComponent>
+                            </Box>
                         </TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     <TableRow>
                         <TableCell colSpan={2}>
-                            <CenterComponent>
+                            <Box sx={{display: "flex", justifyContent: "center"}}>
                                 <button 
                                     onClick={() => setInfoVersion(!infoVersion)}
                                     style={{
@@ -76,7 +74,7 @@ export const Infos: React.FC = () => {
                                          height={isMobile ? "193" : "425"} style={{margin: "10px"}}
                                          className="d-inline-block align-middle" alt="Gestion de budgets"/>
                                 </button>
-                            </CenterComponent>
+                            </Box>
                         </TableCell>
                     </TableRow>
                     {infoVersion &&
@@ -97,8 +95,7 @@ export const Infos: React.FC = () => {
                     </TableRow>
                 </TableFooter>
             </Table>
-            
-        </CenterComponent>
+        </Box>
         <ToastContainer position="bottom-left" autoClose={1000} pauseOnFocusLoss draggable pauseOnHover />
         </Box>
     )

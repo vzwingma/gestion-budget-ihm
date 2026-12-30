@@ -1,7 +1,6 @@
 import React, {JSX, useState} from "react";
-import {Button, ButtonGroup, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle} from "@mui/material";
+import {Box, Button, ButtonGroup, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle} from "@mui/material";
 import {handleModalClick, handleSelect} from "./DateRange.controller.ts";
-import { CenterComponent } from "../../shared/CenterComponent.tsx";
 
 export interface DateRangeProps {
     selectedDate: Date;
@@ -45,7 +44,7 @@ const DateRange: React.FC<DateRangeProps> = ({ selectedDate, onDateChange: handl
      */
 
     return (
-        <CenterComponent>
+        <Box sx={{display: "flex", justifyContent: "center"}}>
             <ButtonGroup onClick={e => handleSelect(e, datePreviousBudget, dateCurrentBudget, dateNextBudget, setShowModale, updateMonths)}>
                 <Button id="previous"
                     size={"small"}>{datePreviousBudget.toLocaleString('default', { month: 'long' })} {datePreviousBudget.getFullYear()}  </Button>
@@ -77,7 +76,7 @@ const DateRange: React.FC<DateRangeProps> = ({ selectedDate, onDateChange: handl
                             type="submit">Confirmer</Button>
                 </DialogActions>
             </Dialog>
-        </CenterComponent>
+        </Box>
     );
 }
 

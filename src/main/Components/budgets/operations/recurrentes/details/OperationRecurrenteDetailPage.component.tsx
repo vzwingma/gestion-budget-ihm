@@ -2,7 +2,6 @@ import React, { JSX, useEffect, useState } from 'react'
 import { Box, Button, Container, Grid, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
 
 
-import { CenterComponent } from '../../../../shared/CenterComponent.tsx';
 import { useBudgetContext } from '../../../../../hooks/contextProvider/BudgetContextProvider.tsx';
 import CompteBancaireModel from '../../../../../Models/budgets/CompteBancaire.model.ts';
 import { operationIsIntercompteFromLibelle } from '../../../../../Utils/OperationData.utils.ts';
@@ -112,7 +111,7 @@ export const OperationRecurrenteDetailPage: React.FC<OperationRecurrenteDetailPa
                     <Grid container columnSpacing={10} sx={{ width: "100%" }}>
                         <Grid size={{ md: 3, xl: 3 }}/>
                         <Grid size={{ md: 6, xl: 6 }}>
-                            <CenterComponent>
+                            <Box sx={{display: "flex", justifyContent: "center"}}>
                                 <Box sx={{
                                         width: 56,
                                         height: 56,
@@ -125,7 +124,7 @@ export const OperationRecurrenteDetailPage: React.FC<OperationRecurrenteDetailPa
                                     }}>
                                     {getCategorieIcon(operation.ssCategorie)}
                                 </Box>
-                            </CenterComponent>
+                            </Box>
 
                         </Grid>
                         <Grid size={{ md: 3, xl: 3 }} sx={{display:"flex", justifyContent:"flex-end", alignItems:"center"}}>

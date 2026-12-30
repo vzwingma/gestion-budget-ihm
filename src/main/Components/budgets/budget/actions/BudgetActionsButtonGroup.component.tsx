@@ -16,7 +16,6 @@ import { useBudgetSelection, useCurrentBudget } from '../../../../hooks/useBudge
 import { ACTIONS_BUDGET_ENUM, UTILISATEUR_DROITS } from "../../../../Models/AppBusinessEnums.constants.ts";
 import { getEventTargetId } from '../../../../Utils/OperationData.utils.ts';
 import { userHasPermission } from '../../../../Utils/UserData.utils.ts';
-import { CenterComponent } from '../../../shared/CenterComponent.tsx';
 import { callReinitBudget, callReopenCloseBudget } from './BudgetActionsButtonGroup.extservices.ts';
 import BudgetMensuelModel from "../../../../Models/budgets/BudgetMensuel.model.ts";
 
@@ -136,12 +135,12 @@ export const BudgetActionsButtonGroupComponent: React.FC<BudgetActionsButtonGrou
                         <IconButton
                             className={"buttonsActionsBudget"} sx={{ backgroundColor: '#2e7d32' }}
                             id={ACTIONS_BUDGET_ENUM.CLOSE_A_CONFIRMER}>
-                            <CenterComponent><LockOpenRounded id={ACTIONS_BUDGET_ENUM.CLOSE_A_CONFIRMER} /></CenterComponent>
+                            <LockOpenRounded id={ACTIONS_BUDGET_ENUM.CLOSE_A_CONFIRMER} />
                         </IconButton> :
                         <IconButton
                             className={"buttonsActionsBudget"} sx={{ backgroundColor: '#C70039' }}
                             id={ACTIONS_BUDGET_ENUM.CLOSE_A_CONFIRMER}>
-                            <CenterComponent><LockRounded id={ACTIONS_BUDGET_ENUM.CLOSE_A_CONFIRMER} /></CenterComponent>
+                            <LockRounded id={ACTIONS_BUDGET_ENUM.CLOSE_A_CONFIRMER} />
                         </IconButton>)}
                 </Tooltip>
             }
@@ -151,7 +150,7 @@ export const BudgetActionsButtonGroupComponent: React.FC<BudgetActionsButtonGrou
                     <IconButton
                         className={"buttonsActionsBudget"} sx={{ backgroundColor: '#EDC109' }}
                         id={ACTIONS_BUDGET_ENUM.REINIT_A_CONFIRMER}>
-                        <CenterComponent><RestartAltRounded id={ACTIONS_BUDGET_ENUM.REINIT_A_CONFIRMER} /></CenterComponent>
+                        <RestartAltRounded id={ACTIONS_BUDGET_ENUM.REINIT_A_CONFIRMER} />
                     </IconButton>
                 </Tooltip>
             }
@@ -161,7 +160,7 @@ export const BudgetActionsButtonGroupComponent: React.FC<BudgetActionsButtonGrou
                     <IconButton
                         className={"buttonsActionsBudget"} sx={{ backgroundColor: '#209ED8', marginX: '10px' }}
                         id={ACTIONS_BUDGET_ENUM.CREATE}>
-                        <CenterComponent><AddchartRounded id={ACTIONS_BUDGET_ENUM.CREATE} /></CenterComponent>
+                        <AddchartRounded id={ACTIONS_BUDGET_ENUM.CREATE} />
                     </IconButton>
                 </Tooltip>
             }

@@ -19,7 +19,6 @@ import {
     HistoryRounded
 } from "@mui/icons-material";
 import {OPERATION_ETATS_ENUM} from "../../../../../../Models/AppBusinessEnums.constants.ts";
-import { CenterComponent } from "../../../../../shared/CenterComponent.tsx";
 import { useCurrentBudget } from "../../../../../../hooks/useBudgetContext.ts";
 import { handleOperationAction } from "./OperationDetailActions.controller.ts";
 import OperationModel from "../../../../../../Models/budgets/Operation.model.ts";
@@ -73,9 +72,7 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.REALISEE}
                         id={OPERATION_ETATS_ENUM.REALISEE}>
-                        <CenterComponent>
-                            <CheckCircleOutlined id={OPERATION_ETATS_ENUM.REALISEE} />
-                        </CenterComponent>
+                        <CheckCircleOutlined id={OPERATION_ETATS_ENUM.REALISEE} />
                     </IconButton>
                 </Tooltip>
             }
@@ -84,9 +81,7 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.PREVUE}
                         id={OPERATION_ETATS_ENUM.PREVUE}>
-                        <CenterComponent>
-                            <HistoryRounded id={OPERATION_ETATS_ENUM.PREVUE} />
-                        </CenterComponent>
+                        <HistoryRounded id={OPERATION_ETATS_ENUM.PREVUE} />
                     </IconButton>
                 </Tooltip>
             }
@@ -95,9 +90,7 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.REPORTEE}
                         id={OPERATION_ETATS_ENUM.REPORTEE}>
-                        <CenterComponent>
-                            <ArrowForwardRounded id={OPERATION_ETATS_ENUM.REPORTEE} />
-                        </CenterComponent>
+                        <ArrowForwardRounded id={OPERATION_ETATS_ENUM.REPORTEE} />
                     </IconButton>
                 </Tooltip>
             }
@@ -106,9 +99,7 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.ANNULEE}
                         id={OPERATION_ETATS_ENUM.ANNULEE}>
-                        <CenterComponent>
-                            <CloseRounded id={OPERATION_ETATS_ENUM.ANNULEE} />
-                        </CenterComponent>
+                        <CloseRounded id={OPERATION_ETATS_ENUM.ANNULEE} />
                     </IconButton>
                 </Tooltip>
             }
@@ -117,9 +108,7 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.SUPPRIMEE}
                         id={"SUPPRIMEE_A_CONFIRMER"}>
-                        <CenterComponent>
-                            <DeleteForeverRounded id={"SUPPRIMEE_A_CONFIRMER"} />
-                        </CenterComponent>
+                        <DeleteForeverRounded id={"SUPPRIMEE_A_CONFIRMER"} />
                     </IconButton>
                 </Tooltip>
             }

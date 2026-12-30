@@ -16,7 +16,6 @@ import { ExpandMore, ExpandLess, KeyboardDoubleArrowUp, KeyboardDoubleArrowDown 
 import { COLUMN_WIDTHS, getCategoryTypeColor, getSortedSubCategories } from './AnalyseCategoriesListe.controller.ts';
 import OperationValue from '../../../Utils/renderers/OperationValue.renderer.tsx';
 import { getCategorieColor, getCategorieIcon } from '../../../Utils/renderers/CategorieItem.renderer.tsx';
-import { CenterComponent } from '../../shared/CenterComponent.tsx';
 import { generateDerivedColors } from '../../../Utils/renderers/DerivedColors.renderer.utils.ts';
 import { NoDataComponent } from '../../shared/NoDataComponent.tsx';
 import {
@@ -186,10 +185,12 @@ const AnalyseCategoriesListe: React.FC<AnalyseCategoriesListeProps> = ({
                                                 borderRadius: '50%',
                                                 backgroundColor: getCategorieColor(analyseCat.categorie.id),
                                                 border: (isMobile ? '1px' : '2px') + ' solid #252525',
-                                                padding: isMobile ? '3px' : '6px',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
                                                 color: '#252525'
                                             }}>
-                                            <CenterComponent>{getCategorieIcon(analyseCat.categorie)}</CenterComponent>
+                                            {getCategorieIcon(analyseCat.categorie)}
                                         </Box>
                                     </TableCell>
                                     <TableCell sx={{ paddingY: 1, fontWeight: 600, width: COLUMN_WIDTHS.libelle }}>
@@ -224,14 +225,14 @@ const AnalyseCategoriesListe: React.FC<AnalyseCategoriesListeProps> = ({
                                                 }}>
                                                 <TableCell sx={{ paddingLeft: 4, paddingY: 1, width: COLUMN_WIDTHS.expand }} />
                                                 <TableCell sx={{ paddingLeft: 3, paddingY: 1, width: COLUMN_WIDTHS.type, justifyContent: 'center', alignItems: 'center' }} >
-                                                    <CenterComponent>
+                                                    <Box sx={{display: "flex", justifyContent: "center"}}>
                                                         <Box sx={{
                                                             width: 16,
                                                             height: 16,
                                                             borderRadius: '50%',
                                                             backgroundColor: getCategoryTypeColor(analyseSubCat.ssCategorie.type)
                                                         }} title={analyseSubCat.ssCategorie.type ?? undefined} />
-                                                    </CenterComponent>
+                                                    </Box>
                                                 </TableCell>
                                                 <TableCell sx={{ paddingY: 1, paddingLeft: 4, width: COLUMN_WIDTHS.libelle }}>
                                                     <Typography variant="caption">
