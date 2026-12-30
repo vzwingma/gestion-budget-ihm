@@ -1,11 +1,12 @@
-import React, { JSX, useEffect, useState } from 'react'
+import React, { JSX, useEffect, useRef, useState } from 'react'
 import { OPERATION_EDITION_FORM } from "../OperationDetailPage.constants.ts"
 import { Autocomplete, FormControl, FormHelperText, TextField, Typography, useMediaQuery, useTheme } from '@mui/material'
 import { getOperationLibelle } from '../../../../../shared/OperationItem.renderer.component.tsx'
 import { useBudgetContext } from '../../../../../../hooks/contextProvider/BudgetContextProvider.tsx'
 import { INTERCOMPTE_LIBELLE_REGEX } from "../../../../../../Utils/OperationData.utils.ts";
+import OperationModel from "../../../../../../Models/budgets/Operation.model.ts";
 import LibelleCategorieOperationModel from "../../../../../../Models/budgets/LibelleCategorieOperation.model.ts";
-import { evaluatePendingLibelle, getOperationLibelleInEdition, prioritySort } from "./OperationDetailLibelle.controller.ts";
+import { evaluatePendingLibelle, getCleLibelle, getOperationLibelleInEdition, prioritySort } from "./OperationDetailLibelle.controller.ts";
 
 export interface OperationDetailLibelleProps {
     listeLibellesOperations: LibelleCategorieOperationModel[]
@@ -33,6 +34,8 @@ export const OperationDetailLibelle: React.FC<OperationDetailLibelleProps> = ({ 
 
     const [listeLibellesOperationsFiltered, setListeLibellesOperationsFiltered] = useState<LibelleCategorieOperationModel[]>([...listeLibellesOperations]);
     const [pendingLibelle, setPendingLibelle] = useState<string>("");
+    /** Dernier libellé dont la catégorie a été recherchée, pour l'opération en cours : évite d'écraser un choix manuel de catégorie */
+    const dernierLibelleTraite = useRef<{ operation: OperationModel, cle: string } | null>(null);
 
     const operation = currentOperation;
 
@@ -74,14 +77,16 @@ export const OperationDetailLibelle: React.FC<OperationDetailLibelleProps> = ({ 
             newLibelle = rawLibelleIntercompteParts[0].replace(rawLibelleIntercompteParts[3], newLibelle);
         }
 
-        // On supprime les tags de la catégorie
-        const libelleToFindAutocomplete = newLibelle?.split("-")[0]?.trim();
-
-        const libelleFromHistory: LibelleCategorieOperationModel | undefined =
-            [...listeLibellesOperations].reverse().find((libelle: LibelleCategorieOperationModel) => libelle.libelle.toLowerCase() === libelleToFindAutocomplete.toLowerCase());
-
-        if (libelleFromHistory !== undefined && operation.id === "-1") {
-            fillOperationForm(OPERATION_EDITION_FORM.CATEGORIE, libelleFromHistory?.ssCategorieId);
+        // Nouvelle opération : catégorie la plus fréquente du libellé, seulement si le libellé a changé
+        // (la perte de focus rappelle cette fonction : un choix manuel de catégorie ne doit pas être écrasé)
+        const cle = getCleLibelle(newLibelle);
+        const dejaTraite = dernierLibelleTraite.current?.operation === operation && dernierLibelleTraite.current.cle === cle;
+        if (operation.id === "-1" && !dejaTraite) {
+            dernierLibelleTraite.current = { operation, cle };
+            const libelleFromHistory = listeLibellesOperations.find((libelle: LibelleCategorieOperationModel) => getCleLibelle(libelle.libelle) === cle);
+            if (libelleFromHistory !== undefined) {
+                fillOperationForm(OPERATION_EDITION_FORM.CATEGORIE, libelleFromHistory.ssCategorieId);
+            }
         }
         setPendingLibelle(newLibelle);
         fillOperationForm(OPERATION_EDITION_FORM.LIBELLE, newLibelle);

@@ -37,6 +37,19 @@ export function getOperationLibelleInEdition(operation: OperationModel): string 
     return operation.libelle;
 }
 
+/** Séparateur du commentaire dans un libellé : tiret précédé d'un espace (même règle que `OperationsService.normaliserLibelle` du backend) */
+const SEPARATEUR_COMMENTAIRE_REGEX = /\s+-(?:\s|$)/;
+
+/**
+ * Clé de comparaison d'un libellé avec l'historique : sans tag [xxx], sans commentaire " - xxx", insensible à la casse.
+ * Les tirets internes (« Coca-Cola ») sont conservés.
+ * @param libelle libellé saisi ou issu de l'historique
+ * @returns clé de comparaison
+ */
+export function getCleLibelle(libelle: string): string {
+    return libelle.replace(/\[.*]/, "").trim().split(SEPARATEUR_COMMENTAIRE_REGEX)[0].trim().toLowerCase();
+}
+
 /**
  * Évalue le libellé en attente en fonction de l'événement de saisie
  * @param e L'événement de saisie

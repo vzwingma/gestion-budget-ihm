@@ -1,5 +1,6 @@
 import {
     evaluatePendingLibelle,
+    getCleLibelle,
     getOperationLibelleInEdition,
     prioritySort,
     validateDescription
@@ -22,6 +23,13 @@ describe('OperationDetailLibelle.controller', () => {
     test('extrait le libellé en mode intercompte', () => {
         expect(getOperationLibelleInEdition({libelle: '[vers Compte B]Virement'} as any)).toBe('Virement');
         expect(getOperationLibelleInEdition({libelle: 'Restaurant'} as any)).toBe('Restaurant');
+    });
+
+    test('clé de comparaison : sans tag ni commentaire, insensible à la casse, tirets internes conservés', () => {
+        expect(getCleLibelle('Courses - mars')).toBe('courses');
+        expect(getCleLibelle('[Auto] Courses -')).toBe('courses');
+        expect(getCleLibelle('Coca-Cola - promo')).toBe('coca-cola');
+        expect(getCleLibelle('')).toBe('');
     });
 
     test('évalue la saisie du libellé selon la touche', () => {
