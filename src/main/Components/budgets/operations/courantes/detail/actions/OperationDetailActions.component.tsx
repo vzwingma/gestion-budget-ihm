@@ -81,7 +81,8 @@ export const OperationDetailActions: React.FC<OperationDetailActionsProps> = ({ 
                     <IconButton
                         className={"buttonsActionsOperations color_" + OPERATION_ETATS_ENUM.PREVUE}
                         id={OPERATION_ETATS_ENUM.PREVUE}>
-                        <HistoryRounded id={OPERATION_ETATS_ENUM.PREVUE} />
+                        {/* Flèche à gauche du dessin : cadran décalé de 1px à droite, on le recentre dans le bouton */}
+                        <HistoryRounded id={OPERATION_ETATS_ENUM.PREVUE} sx={{transform: "translateX(-1px)"}} />
                     </IconButton>
                 </Tooltip>
             }
