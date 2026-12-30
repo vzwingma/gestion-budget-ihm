@@ -3,7 +3,7 @@
 ---
 
 **Date :** 2026-12-30
-**Statut :** Proposée
+**Statut :** Acceptée (validée en QUA 👤, 2026-12-30)
 **Décideurs :** 👤 Développeur humain
 
 ---
