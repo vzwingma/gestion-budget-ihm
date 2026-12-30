@@ -9,4 +9,8 @@ traiterRetourConnexion().then(afficher => {
     if (afficher) {
         root.render(<Main/>);
     }
+}).catch(e => {
+    // Afficher l'application non connectée plutôt qu'une page blanche
+    console.error("Échec du traitement du retour de connexion", e);
+    root.render(<Main/>);
 });
