@@ -142,6 +142,50 @@ describe('OperationDetailLibelle - composant', () => {
         expect(fill).toHaveBeenLastCalledWith('OPERATION_LIBELLE', 'cadeau');
     });
 
+    test('libellé contenant un tiret (Coca-Cola) : la catégorie associée est appliquée', async () => {
+        const user = userEvent.setup();
+        rendre({ libelles: [...historique(), { libelle: 'Coca-Cola', categorieId: 'cat-alim', ssCategorieId: 'ss-courses' }] },
+            { operation: buildOperation({ id: '-1', libelle: '' }) });
+
+        await user.type(description(), 'Coca-Cola - promo');
+        await user.tab();
+
+        expect(fill).toHaveBeenCalledWith('OPERATION_CATEGORIE', 'ss-courses');
+    });
+
+    test('libellé choisi au clavier parmi les suggestions : libellé complet et catégorie appliqués dès la sélection', async () => {
+        const user = userEvent.setup();
+        rendre({}, { operation: buildOperation({ id: '-1', libelle: '' }) });
+
+        await user.type(description(), 'refour');
+        await screen.findByRole('option', { name: 'Courses Carrefour' });
+        await user.keyboard('{ArrowDown}{Enter}');
+
+        expect(fill).toHaveBeenLastCalledWith('OPERATION_LIBELLE', 'Courses Carrefour');
+        expect(fill).toHaveBeenCalledWith('OPERATION_CATEGORIE', 'ss-courses');
+    });
+
+    test('repasser sur un libellé inchangé ne réapplique pas la catégorie (choix manuel conservé)', async () => {
+        const user = userEvent.setup();
+        rendre({}, { operation: buildOperation({ id: '-1', libelle: '' }) });
+
+        await user.type(description(), 'Cadeau');
+        await user.tab();
+        expect(fill).toHaveBeenCalledWith('OPERATION_CATEGORIE', 'ss-resto');
+
+        // L'utilisateur choisit une autre catégorie, puis repasse sur la description sans la modifier
+        fill.mockClear();
+        await user.click(description());
+        await user.tab();
+        expect(fill).not.toHaveBeenCalledWith('OPERATION_CATEGORIE', expect.anything());
+
+        // Un autre libellé applique de nouveau sa catégorie
+        await user.clear(description());
+        await user.type(description(), 'Banque');
+        await user.tab();
+        expect(fill).toHaveBeenCalledWith('OPERATION_CATEGORIE', 'ss-courses');
+    });
+
     test('libellé inconnu sur une nouvelle opération : aucune catégorie proposée', async () => {
         const user = userEvent.setup();
         rendre({}, { operation: buildOperation({ id: '-1', libelle: '' }) });
