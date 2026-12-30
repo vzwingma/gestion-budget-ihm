@@ -119,7 +119,9 @@ export const OperationRecurrenteDetailPage: React.FC<OperationRecurrenteDetailPa
                                         borderRadius: "50%",
                                         backgroundColor: getCategorieColor(operation.categorie.id),
                                         color: 'var(--color-white)',
-                                        padding: '15px 0px 0px 15px'
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center'
                                     }}>
                                     {getCategorieIcon(operation.ssCategorie)}
                                 </Box>

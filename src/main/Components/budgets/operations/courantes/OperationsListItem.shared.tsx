@@ -1,7 +1,6 @@
 import React, {JSX} from 'react'
 import {Box, Grid, Stack, Typography, useMediaQuery, useTheme} from "@mui/material";
 import OperationValue from "../../../../Utils/renderers/OperationValue.renderer.tsx";
-import { CenterComponent } from '../../../shared/CenterComponent.tsx';
 import {getCategorieColor, getCategorieIcon} from '../../../../Utils/renderers/CategorieItem.renderer.tsx';
 import { useBudgetSelection } from '../../../../hooks/useBudgetContext.ts';
 import {getOperationLibelle, getOperationStateLabel} from '../../../shared/OperationItem.renderer.component.tsx';
@@ -80,6 +79,9 @@ const SharedOperationItem: React.FC<SharedOperationItemProps> = ({
                                  height: 46,
                                  borderRadius: '50%',
                                  border: '3px solid ' + ringColor,
+                                 display: 'flex',
+                                 alignItems: 'center',
+                                 justifyContent: 'center',
                                  cursor: "help",
                              }}>
 
@@ -91,10 +93,12 @@ const SharedOperationItem: React.FC<SharedOperationItemProps> = ({
                                      borderRadius: '50%',
                                      backgroundColor: categorieColor,
                                      border: '3px solid black',
-                                     padding: '4px',
+                                     display: 'flex',
+                                     alignItems: 'center',
+                                     justifyContent: 'center',
                                      color: '#252525'
                                  }}>
-                                <CenterComponent>{getCategorieIcon(operation.ssCategorie)}</CenterComponent>
+                                {getCategorieIcon(operation.ssCategorie)}
                             </Box>
                         </Box>
                     </TapTooltip>

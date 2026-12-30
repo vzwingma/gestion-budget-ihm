@@ -3,7 +3,6 @@ import { Box, Grid, Stack, Typography, useMediaQuery, useTheme } from "@mui/mate
 import { useBudgetSelection } from '../../../hooks/useBudgetContext.ts';
 import OperationModel from '../../../Models/budgets/Operation.model.ts';
 import { getCategorieColor, getCategorieIcon } from '../../../Utils/renderers/CategorieItem.renderer.tsx';
-import { CenterComponent } from '../../shared/CenterComponent.tsx';
 import { getOperationLibelle } from '../../shared/OperationItem.renderer.component.tsx';
 import OperationValue from '../../../Utils/renderers/OperationValue.renderer.tsx';
 import { getLabelMonthFRFromDate } from '../../../Utils/Date.utils.ts';
@@ -39,10 +38,12 @@ const AnalyseOperationItem: React.FC<SharedOperationItemProps> = ({
                                 borderRadius: '50%',
                                 backgroundColor: getCategorieColor(operation.categorie.id),
                                 border: (isMobile ? '2px' : '3px') + ' solid black',
-                                padding: isMobile ? '3px' : '6px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
                                 color: '#252525'
                             }}>
-                            <CenterComponent>{getCategorieIcon(operation.ssCategorie)}</CenterComponent>
+                            {getCategorieIcon(operation.ssCategorie)}
                         </Box>
                     </Box>
                 </Grid>
