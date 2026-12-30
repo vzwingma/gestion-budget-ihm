@@ -382,7 +382,7 @@ Qualité : SonarCloud (organisation `vzwingma-github`, projet `vzwingma_gestion-
 | 008 | [Gestion des erreurs HTTP et de la session](./adr/008-gestion-erreurs-http-et-session.md) | ✅ Acceptée | 2026-11-04 |
 | 009 | [Expiration de session et routes protégées](./adr/009-expiration-session-routes-protegees.md) | ✅ Acceptée | 2026-11-24 |
 | 010 | [Gate e2e Playwright sur la QUA avant release PROD](./adr/010-gate-e2e-qua-avant-release-prod.md) | ✅ Acceptée | 2026-12-05 |
-| 012 | [Connexion Google sans secret client](./adr/012-connexion-google-sans-secret.md) | 🟡 Proposée | 2026-12-30 |
+| 012 | [Connexion Google sans secret client](./adr/012-connexion-google-sans-secret.md) | ✅ Acceptée | 2026-12-30 |
 
 > 💡 Chaque nouvelle décision architecturale majeure doit faire l'objet d'un ADR. Voir `docs/adr/` pour les détails.
 
