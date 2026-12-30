@@ -4,7 +4,6 @@
 export const OIDC_ENUM = {
     AUTHORITY: import.meta.env.VITE_CONFIG_OIDC_AUTHORITY,
     CLIENT_ID: import.meta.env.VITE_CONFIG_OIDC_CLIENT_ID,
-    CLIENT_SECRET: import.meta.env.VITE_CONFIG_OIDC_CLIENT_SECRET,
     // Racine du site, et non `location.href` : Google refuse un redirect_uri contenant une route (#) ou des paramètres
     URL: globalThis.location.origin + '/'
 }

@@ -103,10 +103,11 @@ Préfixe `VITE_*` (migré depuis `REACT_APP_*`, voir [ADR 001](docs/adr/001-migr
 | `VITE_CONFIG_URL_UTILISATEURS` | URL µService utilisateurs |
 | `VITE_CONFIG_OIDC_AUTHORITY` | URL autorité OIDC (Google) |
 | `VITE_CONFIG_OIDC_CLIENT_ID` | Client ID Google OAuth |
-| `VITE_CONFIG_OIDC_CLIENT_SECRET` | Secret Google OAuth |
 | `VITE_CONFIG_API_KEY` | Clé API Gateway AWS (`X-Api-Key`) |
 | `VITE_CONFIG_DEBUG` | *(optionnel)* Mode debug : si renseigné, active les logs `debug()` (voir `Utils/Debug.utils.ts`). Actif dans `.env.dev` |
 
+> Toute variable `VITE_*` utilisée par le code est publiée dans le site : n'y mettre aucun secret. La connexion Google n'en a pas besoin ([ADR 012](docs/adr/012-connexion-google-sans-secret.md)).
+>
 > Hors mode debug, seuls `console.warn` / `console.error` sont émis (règle ESLint `no-console`).
 
 ---

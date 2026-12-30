@@ -1,11 +1,12 @@
 import React from 'react';
 import { render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import type { AuthProviderProps } from 'react-oidc-context';
+import type { AuthProviderUserManagerProps } from 'react-oidc-context';
 
 /**
  * Configuration OIDC transmise à `AuthProvider` selon l'URL de chargement de la page.
  * `OIDC_ENUM.URL` est évalué au chargement du module : chaque cas réimporte `Main`.
+ * Le retour de Google (jeton retiré de l'URL) est couvert par `ConnexionGoogle.service.test.ts`.
  */
 
 const oidc = vi.hoisted(() => ({ props: undefined as unknown }));
@@ -14,12 +15,12 @@ vi.mock('react-oidc-context', () => ({
     AuthProvider: (props: unknown) => { oidc.props = props; return null; }
 }));
 
-async function chargerConfiguration(url: string): Promise<AuthProviderProps> {
+async function chargerConfiguration(url: string) {
     globalThis.history.replaceState(null, '', url);
     vi.resetModules();
     const { default: Main } = await import('./Main.tsx');
     render(<Main />);
-    return oidc.props as AuthProviderProps;
+    return (oidc.props as AuthProviderUserManagerProps).userManager?.settings;
 }
 
 describe('Main - configuration OIDC', () => {
@@ -43,11 +44,9 @@ describe('Main - configuration OIDC', () => {
         });
     });
 
-    test('après connexion : paramètres OIDC retirés de l\'URL, route conservée', async () => {
-        const config = await chargerConfiguration('/login/response?state=abc&code=xyz#/budgets');
+    test('aucun secret client dans la configuration', async () => {
+        const config = await chargerConfiguration('/');
 
-        await config.onSigninCallback?.(undefined);
-
-        expect(globalThis.location.href).toBe(origine + '/#/budgets');
+        expect(config?.client_secret).toBeUndefined();
     });
 });

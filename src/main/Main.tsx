@@ -13,7 +13,7 @@ import {
     ThemeProvider,
     Typography
 } from "@mui/material";
-import {OIDC_ENUM} from "./Utils/AppTechEnums.constants.ts";
+import {userManager} from "./Services/ConnexionGoogle.service.ts";
 import {BUSINESS_ONGLETS} from "./Models/AppBusinessEnums.constants.ts";
 import PrivateNavLinks from "./Components/menuTopBar/PrivateNavLinks.component.tsx";
 import Profile from "./Components/menuTopBar/Profile.component.tsx";
@@ -41,24 +41,6 @@ function RouteLoadingFallback() {
 /** Page principale avec le routeur **/
 export default class Main extends Component {
 
-    oidcConfig = {
-        authority: OIDC_ENUM.AUTHORITY,
-        client_id: OIDC_ENUM.CLIENT_ID,
-        client_secret: OIDC_ENUM.CLIENT_SECRET,
-        response_type: 'code',
-        automaticSilentRenew: true,
-        scope: 'openid profile email',
-        acr_values: "Level3",
-        ui_locales: "nb",
-        redirect_uri: OIDC_ENUM.URL + 'login/response',
-        post_logout_redirect_uri: OIDC_ENUM.URL + 'logout/response',
-        // Retire `state` et `code` de l'URL après connexion : sinon un F5 rejoue un code déjà consommé et échoue
-        onSigninCallback: () => {
-            globalThis.history.replaceState(globalThis.history.state, '', OIDC_ENUM.URL + globalThis.location.hash);
-        }
-    };
-
-
     render() {
         let darkTheme = createTheme({
             palette: {
@@ -70,7 +52,7 @@ export default class Main extends Component {
 
         return (
             <HashRouter>
-                <AuthProvider {...this.oidcConfig}>
+                <AuthProvider userManager={userManager} skipSigninCallback>
                     <AuthTokenSync />
                     <ThemeProvider theme={darkTheme}>
                         <CssBaseline />
