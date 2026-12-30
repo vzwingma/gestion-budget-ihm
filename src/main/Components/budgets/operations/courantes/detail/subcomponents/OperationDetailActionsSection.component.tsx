@@ -29,7 +29,11 @@ export const OperationDetailActionsSection: React.FC<OperationDetailActionsSecti
     const { currentBudget, currentOperation } = useCurrentBudget();
 
     return (
-        <Grid container sx={{ width: "90%", alignItems: "center", justifyContent: "center" }}>
+        <Grid container sx={{
+            width: "90%", alignItems: "center", justifyContent: "center",
+            // Actions et bouton « Valider » toujours visibles en bas du détail, même si le formulaire défile
+            position: "sticky", bottom: 0, zIndex: 2, paddingY: 1, backgroundColor: "var(--color-dark-container)"
+        }}>
             {currentBudget?.actif &&
                 <>
                     <Grid size={{ md: 2, xl: 2 }}>
