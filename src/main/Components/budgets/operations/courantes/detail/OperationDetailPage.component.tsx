@@ -16,6 +16,9 @@ import CategorieOperationModel from "../../../../../Models/budgets/CategorieOper
 import BudgetMensuelModel from "../../../../../Models/budgets/BudgetMensuel.model.ts";
 import LibelleCategorieOperationModel from "../../../../../Models/budgets/LibelleCategorieOperation.model.ts";
 
+/** Écran de faible hauteur (ex. PC portable) : le formulaire complet n'y tient pas avec les espacements par défaut */
+const PETITE_HAUTEUR_QUERY = "(max-height: 1000px)";
+
 export interface OperationDetailPageProps {
     listeCategories: CategorieOperationModel[]
     listeLibellesOperations: LibelleCategorieOperationModel[]
@@ -42,6 +45,14 @@ export const OperationDetailPage: React.FC<OperationDetailPageProps> = ({
         useOperationEditForm({ listeCategories, onOperationChange });
 
     const isMobile = useMediaQuery(useTheme().breakpoints.down('lg'));
+    const isPetiteHauteur = useMediaQuery(PETITE_HAUTEUR_QUERY);
+    const isCompact = isMobile || isPetiteHauteur;
+    let espacement = 4;
+    if (isMobile) {
+        espacement = 1;
+    } else if (isPetiteHauteur) {
+        espacement = 2;
+    }
 
     if (!operation || !budget) {
         return <></>;
@@ -57,11 +68,18 @@ export const OperationDetailPage: React.FC<OperationDetailPageProps> = ({
         <Container id={OPERATION_EDITION_FORM.FORM}
             component="div" fixed
             onClick={handleClick}
-            onKeyUp={handleClick}>
+            onKeyUp={handleClick}
+            className="operationsListeScrollable"
+            sx={{
+                // Le détail défile dans sa colonne : aucun champ ni bouton n'est inaccessible, quelle que soit la hauteur.
+                // Mobile : la page est coupée à 93vh (application.css), en-tête compris (125px)
+                height: "100%", maxHeight: isMobile ? "calc(93vh - 125px)" : "none", overflowY: "auto"
+            }}>
 
-            <Stack direction={"column"} sx={{ justifyContent: isMobile ? "none" : "center", paddingTop: isMobile ? "15px" : "10vh" }}>
-                <Stack direction={"column"} spacing={isMobile ? 1 : 4} className="budget-page-container"
-                    sx={{ alignItems: "center", justifyContent: "center", padding: isMobile ? "15px" : "30px", backgroundColor: "var(--color-dark-container)" }}>
+            { /** Centrage vertical dans la colonne ; minHeight : un formulaire plus haut que la colonne part du haut et défile **/}
+            <Stack direction={"column"} sx={{ justifyContent: "center", minHeight: "100%" }}>
+                <Stack direction={"column"} spacing={espacement} className="budget-page-container"
+                    sx={{ alignItems: "center", justifyContent: "center", padding: isCompact ? "15px" : "30px", backgroundColor: "var(--color-dark-container)" }}>
 
                     <OperationDetailHeader editOperation={editOperation} statuts={operation.statuts} />
 
@@ -81,7 +99,7 @@ export const OperationDetailPage: React.FC<OperationDetailPageProps> = ({
                             fillOperationForm={fillOperationForm} />
                     </Grid>
 
-                    <Grid container columnSpacing={2} rowSpacing={isMobile ? 1 : 2} sx={{ width: "90%", borderTop: inCreateMode ? 'none' : '1px solid var(--color-operations-primary)', paddingTop: 2 }}>
+                    <Grid container columnSpacing={2} rowSpacing={isCompact ? 1 : 2} sx={{ width: "90%", borderTop: inCreateMode ? 'none' : '1px solid var(--color-operations-primary)', paddingTop: 2 }}>
                         { /** CATEGORIES **/}
                         <OperationDetailCategoriesSection listeCategories={listeCategories}
                             editForm={editForm} errors={errors} editOperation={editOperation}
